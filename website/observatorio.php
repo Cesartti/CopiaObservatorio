@@ -264,14 +264,16 @@ if ($pdoVisit) {
             $st = $pdoVisit->prepare('SELECT COUNT(*) FROM indicators WHERE observatory_id = ? AND content_status = "published"');
             $st->execute([$obsDbId]);
             $kpiIndicators = (int) $st->fetchColumn();
-            $st = $pdoVisit->prepare('SELECT COUNT(*) FROM news WHERE observatory_id = ? AND content_status = "published"');
-            $st->execute([$obsDbId]);
+            // también cuentan las noticias de otro observatorio (o generales)
+            // vinculadas a este en news_observatory_links
+            $st = $pdoVisit->prepare('SELECT COUNT(*) FROM news WHERE (observatory_id = ? OR id IN (SELECT news_id FROM news_observatory_links WHERE observatory_id = ?)) AND content_status = "published"');
+            $st->execute([$obsDbId, $obsDbId]);
             $kpiNews = (int) $st->fetchColumn();
             $st = $pdoVisit->prepare('SELECT COUNT(*) FROM documents WHERE observatory_id = ? AND content_status = "published"');
             $st->execute([$obsDbId]);
             $kpiDocs = (int) $st->fetchColumn();
-            $st = $pdoVisit->prepare('SELECT title, slug, summary, image_url, source, published_at FROM news WHERE observatory_id = ? AND content_status = "published" ORDER BY published_at DESC LIMIT 5');
-            $st->execute([$obsDbId]);
+            $st = $pdoVisit->prepare('SELECT title, slug, summary, image_url, source, published_at FROM news WHERE (observatory_id = ? OR id IN (SELECT news_id FROM news_observatory_links WHERE observatory_id = ?)) AND content_status = "published" ORDER BY published_at DESC LIMIT 5');
+            $st->execute([$obsDbId, $obsDbId]);
             $latestNewsRows = $st->fetchAll(PDO::FETCH_ASSOC);
         }
     } catch (Throwable $e) {

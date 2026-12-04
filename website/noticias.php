@@ -21,8 +21,9 @@ if ($pdo) {
         if ($obsFilter === 'general') {
             $where[] = 'n.observatory_id IS NULL';
         } elseif ($obsFilter !== '') {
-            $where[] = 'o.slug = ?';
-            $params[] = $obsFilter;
+            // la noticia es de ese observatorio o está vinculada a él
+            $where[] = '(o.slug = ? OR n.id IN (SELECT l.news_id FROM news_observatory_links l JOIN observatories o2 ON o2.id = l.observatory_id WHERE o2.slug = ?))';
+            array_push($params, $obsFilter, $obsFilter);
         }
         if ($q !== '') {
             $where[] = '(n.title LIKE ? OR n.summary LIKE ? OR n.source LIKE ?)';
