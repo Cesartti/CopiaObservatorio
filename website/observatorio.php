@@ -787,6 +787,7 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
             <?php endif; ?>
             <?php if ($ambienteMode): ?>
             <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-fenomenos" type="button"><i class="fa-solid fa-cloud-sun-rain me-1" aria-hidden="true"></i> Fenómenos en Boyacá</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-areas-protegidas" type="button"><i class="fa-solid fa-tree me-1" aria-hidden="true"></i> Áreas protegidas</button></li>
             <?php endif; ?>
             <?php if ($economicoMode): ?>
             <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-hidrocarburos" type="button"><i class="fa-solid fa-oil-well me-1" aria-hidden="true"></i> Hidrocarburos en Boyacá</button></li>
@@ -928,6 +929,9 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                         <?php if ($ambienteMode): ?>
             <div class="tab-pane fade" id="p-fenomenos">
                 <?php require __DIR__ . '/include/fenomenos-tab.php'; ?>
+            </div>
+            <div class="tab-pane fade" id="p-areas-protegidas">
+                <?php require __DIR__ . '/include/areas-protegidas-tab.php'; ?>
             </div>
             <?php endif; ?>
             <?php if ($economicoMode): ?>

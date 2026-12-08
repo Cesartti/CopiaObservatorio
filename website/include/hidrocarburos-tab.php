@@ -116,7 +116,7 @@ $hcOpNombre = $hcOperadorTop ? (string) array_key_first($hcOperadorTop) : '';
 
 <?php if ($hcRes): ?>
 <?php if (empty($GLOBALS['etl_mapa_js'])): $GLOBALS['etl_mapa_js'] = true; ?>
-<script src="assets/js/etl-mapa.js?v=1" defer></script>
+<script src="assets/js/etl-mapa.js?v=2" defer></script>
 <?php endif; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

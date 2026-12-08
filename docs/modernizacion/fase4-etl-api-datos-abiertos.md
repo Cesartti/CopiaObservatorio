@@ -79,11 +79,37 @@ el filtro `DEPARTAMENTOS LIKE` distingue mayúsculas (`'%Boyac%'`), algunos text
 llegan con doble codificación UTF-8 (se reparan en `etl_texto()`), y la etapa
 viene en minúsculas mientras la modalidad viene en mayúsculas.
 
+## Tercera entrega (8-dic-2026): áreas protegidas y cruces
+
+| Pieza | Qué quedó |
+|---|---|
+| Nueva fuente: RUNAP | `pnn_runap` (Parques Nacionales, `mapas.parquesnacionales.gov.co/arcgis/rest/services/pnn/runap/MapServer/0`), semanal. Migración 042. 85 áreas con territorio en Boyacá (≈401.500 ha, 69 municipios): 2 PNN, 1 santuario, 4 reservas forestales protectoras nacionales, 7 parques regionales, 3 reservas forestales protectoras regionales, 14 DRMI y 54 reservas de la sociedad civil. |
+| Cruce con minería e hidrocarburos | En el resumen de `pnn_runap`: 70 títulos mineros vigentes se superponen con 18 áreas (≈8.139 ha); 23 tocan categorías excluibles de la minería según el Código de Minas (PNN, santuarios, parques regionales, reservas forestales protectoras). 3 bloques con contrato de la ANH (Muisca, Mundo Nuevo, Catleya) se superponen con áreas. |
+| Pestaña | «Áreas protegidas» en el micrositio de Medio Ambiente (`include/areas-protegidas-tab.php`): mapa con las áreas por categoría y, opcionales, los títulos (ANM) y bloques (ANH); tablas de superposición con la marca «zona excluible». |
+| API | `api/v1/areas-protegidas.php` (resumen + cruces) y `?capa=areas` (GeoJSON). `etl-mapa.js` admite capas de otra fuente (`fuente`, `capa` por capa). |
+| Asistente | 158 fichas nuevas en `api/v1/conocimiento.php` con dimensión «Ambiental»: resumen, áreas más extensas, cruce con minería, cruce con hidrocarburos, una por área y una por municipio (294 en total). |
+
+Cómo se calcula, sin librerías geográficas (`lib/etl.php`):
+- Cada área se muestrea con una rejilla regular (hasta 3.000 puntos); la parte en Boyacá es la proporción de puntos que caen en
+  algún municipio × el área oficial. Se descartan las que solo rozan el límite (menos del 2 % y menos de 100 ha).
+- La superposición de un título o bloque con un área es la proporción de su rejilla que cae dentro del área × sus hectáreas;
+  se exige un mínimo de dos puntos para no contar el roce de bordes.
+- Punto en polígono con índice de bordes por franjas horizontales (`etl_geo_indice`): el cruce pasó de 92 s a 0,6 s.
+- La nota de la página advierte que la superposición es aproximada y no prueba una infracción (el título puede ser anterior
+  al área; en DRMI y reservas de la sociedad civil los usos dependen de la zonificación). Los páramos delimitados no están en
+  el RUNAP y no se incluyen.
+
+Hallazgos técnicos del RUNAP: el servidor (ArcGIS 10.51) responde 403 a clientes sin agente de usuario y, con
+`maxAllowableOffset`, el GeoJSON sale con coordenadas redondeadas a grados enteros. Por eso la capa usa `'formato' => 'esri'`:
+se pide Esri JSON y `etl_esri_a_geojson()` lo convierte (anillos horarios = exteriores, huecos al exterior que los contiene).
+El motor sube `memory_limit` a 512 MB durante la corrida.
+
 ## Pendiente
 
-1. **Programar la corrida diaria** en el servidor (crontab de root; requiere acceso SSH desde la red interna):
+1. ~~Programar la corrida diaria~~ **Hecho el 8 de diciembre de 2026.** Crontab de root en el servidor:
    `15 3 * * * php /opt/observatorios/repo/scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca >> /var/log/observatorios_etl.log 2>&1`
-   Mientras tanto el sitio usa la copia semilla del repositorio; para refrescarla sin cron: `php scripts/etl_runner.php --todas --semilla` en local y commit.
+   Primera corrida en producción: ANH 3.264 registros (7,1 s) y ANM 1.924 (3,2 s), ambas `ok`. La semilla del repositorio
+   sigue siendo el respaldo si una corrida falla; para refrescarla: `php scripts/etl_runner.php --todas --semilla` en local y commit.
 2. Envío de alertas por correo, cuando el sitio tenga un módulo de correo (SMTP institucional).
 3. Más capas: área potencial disponible de la ANH, amenaza sísmica y geología del SGC (`srvags.sgc.gov.co`), predios del IGAC.
-4. Cruces entre fuentes: títulos mineros y áreas de hidrocarburos frente a páramos y áreas protegidas.
+4. ~~Cruce con áreas protegidas~~ hecho (tercera entrega). Falta el cruce con **páramos delimitados** (MinAmbiente; su servidor `sig.minambiente.gov.co` respondía 503 el 8-dic-2026).

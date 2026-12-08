@@ -33,7 +33,7 @@ $GLOBALS['etl_estilos_impresos'] = true;
     .etl-lista{list-style:none;padding:0;margin:.4rem 0 0}
     .etl-lista li{display:flex;justify-content:space-between;gap:.75rem;padding:.35rem 0;border-bottom:1px dashed #e6ecf6;font-size:.86rem}
     .etl-lista li:last-child{border-bottom:none}
-    .etl-lista li b{color:var(--obs-color,#0d6efd);font-variant-numeric:tabular-nums}
+    .etl-lista li b{color:var(--obs-color,#0d6efd);font-variant-numeric:tabular-nums;white-space:nowrap}
     .etl-nota{font-size:.78rem;color:#5d6b80}
     .etl-pop{font-size:.82rem;line-height:1.35}
     .etl-pop b{display:block;font-size:.9rem;margin-bottom:.15rem}

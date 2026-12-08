@@ -1,0 +1,1083 @@
+{
+    "fuente": "Parques Nacionales Naturales de Colombia (RUNAP)",
+    "visor": "https://runap.parquesnacionales.gov.co/",
+    "generado": "2026-12-08T11:37:26-05:00",
+    "estado": "ok",
+    "capas": {
+        "areas": {
+            "titulo": "Áreas protegidas inscritas en el RUNAP",
+            "registros": 85,
+            "estado": "ok",
+            "servicio": "https://mapas.parquesnacionales.gov.co/arcgis/rest/services/pnn/runap/MapServer/0"
+        }
+    },
+    "indicadores": {
+        "areas": 85,
+        "hectareas_boyaca": 401500,
+        "municipios_con_areas": 69,
+        "areas_nacionales": 7,
+        "areas_regionales": 24,
+        "reservas_sociedad_civil": 54,
+        "titulos_superpuestos": 70,
+        "hectareas_mineras_superpuestas": 8139,
+        "titulos_en_zonas_excluibles": 23,
+        "areas_con_titulos": 18,
+        "bloques_hidrocarburos_superpuestos": 3
+    },
+    "por_categoria": {
+        "Parque Nacional Natural": {
+            "areas": 2,
+            "hectareas": 164823
+        },
+        "Distritos Regionales de Manejo Integrado": {
+            "areas": 14,
+            "hectareas": 109409
+        },
+        "Parques Naturales Regionales": {
+            "areas": 7,
+            "hectareas": 107553
+        },
+        "Reservas Forestales Protectoras Nacionales": {
+            "areas": 4,
+            "hectareas": 8593
+        },
+        "Santuario de Fauna y Flora": {
+            "areas": 1,
+            "hectareas": 6867
+        },
+        "Reservas Forestales Protectoras Regionales": {
+            "areas": 3,
+            "hectareas": 2564
+        },
+        "Reserva Natural de la Sociedad Civil": {
+            "areas": 54,
+            "hectareas": 1691
+        }
+    },
+    "por_municipio": {
+        "GACHANTIVÁ": 18,
+        "ARCABUCO": 13,
+        "VILLA DE LEYVA": 9,
+        "RÁQUIRA": 5,
+        "MACANAL": 4,
+        "MONGUA": 3,
+        "MONIQUIRA": 3,
+        "PUERTO BOYACÁ": 3,
+        "MIRAFLORES": 3,
+        "SAMACÁ": 3,
+        "VENTAQUEMADA": 3,
+        "SOGAMOSO": 3,
+        "TUTA": 3,
+        "TIBANA": 3,
+        "SANTA MARÍA": 3
+    },
+    "areas_mayores": [
+        {
+            "nombre": "El Cocuy",
+            "categoria": "Parque Nacional Natural",
+            "hectareas_boyaca": 129678,
+            "municipios": "GÜICÁN, CHISCAS, CUBARÁ, EL COCUY",
+            "titulos_mineros": 0
+        },
+        {
+            "nombre": "Unidad Biogeográfica de Siscuncí Oceta",
+            "categoria": "Parques Naturales Regionales",
+            "hectareas_boyaca": 49768,
+            "municipios": "AQUITANIA, MONGUA, SOGAMOSO, MONGUÌ, PAJARITO",
+            "titulos_mineros": 10
+        },
+        {
+            "nombre": "Pisba",
+            "categoria": "Parque Nacional Natural",
+            "hectareas_boyaca": 35145,
+            "municipios": "SOCOTÁ, MONGUA, TASCO, PISBA, SOCHA",
+            "titulos_mineros": 4
+        },
+        {
+            "nombre": "Páramo Mamapacha y Bijagual",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 25099,
+            "municipios": "GARAGOA, RAMIRIQUÍ, CHINAVITA, VIRACACHÁ, TIBANA, CIÉNEGA, MIRAFLORES, ZETAQUIRÁ",
+            "titulos_mineros": 2
+        },
+        {
+            "nombre": "Serranía de las Quinchas",
+            "categoria": "Parques Naturales Regionales",
+            "hectareas_boyaca": 21228,
+            "municipios": "PUERTO BOYACÁ, OTANCHE",
+            "titulos_mineros": 3
+        },
+        {
+            "nombre": "Cuchillas Negra y Guanaque",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 19301,
+            "municipios": "SANTA MARÍA, CHIVOR, MACANAL, CAMPOHERMOSO",
+            "titulos_mineros": 7
+        },
+        {
+            "nombre": "Cortadera",
+            "categoria": "Parques Naturales Regionales",
+            "hectareas_boyaca": 16504,
+            "municipios": "RONDÓN, TOCA, SIACHOQUE, PESCA, TUTA",
+            "titulos_mineros": 2
+        },
+        {
+            "nombre": "Bosques Secos del Chicamocha",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 12628,
+            "municipios": "BOAVITA, SOATÁ, TIPACOQUE",
+            "titulos_mineros": 3
+        },
+        {
+            "nombre": "Páramo de Cristales, Castillejo o Guachaneque",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 11572,
+            "municipios": "UMBITA, TURMEQUÉ, LA CAPILLA, PACHAVITA, TIBANA",
+            "titulos_mineros": 2
+        },
+        {
+            "nombre": "Pan de Azucar el Consuelo",
+            "categoria": "Parques Naturales Regionales",
+            "hectareas_boyaca": 10771,
+            "municipios": "SANTA ROSA DE VITERBO, BELÉN, TUTAZÁ, CERINZA",
+            "titulos_mineros": 0
+        },
+        {
+            "nombre": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 8124,
+            "municipios": "PAIPA, TUTA, FIRAVITOBA",
+            "titulos_mineros": 21
+        },
+        {
+            "nombre": "Cuchilla San Cayetano",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 7779,
+            "municipios": "GUAYATÁ, CHIVOR, ALMEIDA, SOMONDOCO, MACANAL",
+            "titulos_mineros": 3
+        },
+        {
+            "nombre": "Iguaque",
+            "categoria": "Santuario de Fauna y Flora",
+            "hectareas_boyaca": 6867,
+            "municipios": "VILLA DE LEYVA, CHÍQUIZA, ARCABUCO",
+            "titulos_mineros": 0
+        },
+        {
+            "nombre": "Páramo Rabanal",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 6629,
+            "municipios": "VENTAQUEMADA, SAMACÁ",
+            "titulos_mineros": 4
+        },
+        {
+            "nombre": "Cuchilla Buenavista",
+            "categoria": "Distritos Regionales de Manejo Integrado",
+            "hectareas_boyaca": 6585,
+            "municipios": "CAMPOHERMOSO, MACANAL, MIRAFLORES",
+            "titulos_mineros": 0
+        }
+    ],
+    "cruce_mineria": {
+        "corte": "2026-12-08T11:12:28-05:00",
+        "por_area": {
+            "Lago de Sochagota y la cuenca hidrográfica que lo alimenta": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 21,
+                "hectareas": 1405
+            },
+            "Unidad Biogeográfica de Siscuncí Oceta": {
+                "categoria": "Parques Naturales Regionales",
+                "titulos": 10,
+                "hectareas": 906
+            },
+            "Cuchillas Negra y Guanaque": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 7,
+                "hectareas": 1610
+            },
+            "Pisba": {
+                "categoria": "Parque Nacional Natural",
+                "titulos": 4,
+                "hectareas": 177
+            },
+            "Páramo Rabanal": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 4,
+                "hectareas": 167
+            },
+            "Serranía de las Quinchas": {
+                "categoria": "Parques Naturales Regionales",
+                "titulos": 3,
+                "hectareas": 1076
+            },
+            "Páramo de Rabanal": {
+                "categoria": "Parques Naturales Regionales",
+                "titulos": 3,
+                "hectareas": 1033
+            },
+            "Bosques Secos del Chicamocha": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 3,
+                "hectareas": 453
+            },
+            "Cuchilla San Cayetano": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 3,
+                "hectareas": 50
+            },
+            "Páramo de Cristales, Castillejo o Guachaneque": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 2,
+                "hectareas": 540
+            },
+            "Páramo Mamapacha y Bijagual": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 2,
+                "hectareas": 209
+            },
+            "Cortadera": {
+                "categoria": "Parques Naturales Regionales",
+                "titulos": 2,
+                "hectareas": 69
+            },
+            "Conjunto de Reservas Naturales de Sumicol S.A. La Cabaña": {
+                "categoria": "Reserva Natural de la Sociedad Civil",
+                "titulos": 2,
+                "hectareas": 41
+            },
+            "La Zambera": {
+                "categoria": "Reserva Natural de la Sociedad Civil",
+                "titulos": 1,
+                "hectareas": 225
+            },
+            "Peña Bonita": {
+                "categoria": "Reserva Natural de la Sociedad Civil",
+                "titulos": 1,
+                "hectareas": 90
+            },
+            "Cuchilla Mesa Alta": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 1,
+                "hectareas": 49
+            },
+            "Cuchilla El Varal": {
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "titulos": 1,
+                "hectareas": 24
+            },
+            "Cuenca del Río Cravo Sur": {
+                "categoria": "Reservas Forestales Protectoras Nacionales",
+                "titulos": 1,
+                "hectareas": 17
+            }
+        },
+        "titulos": [
+            {
+                "expediente": "9457",
+                "titular": "ACERIAS PAZ DEL RIO S A",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "1993-12-17",
+                "area": "Páramo de Rabanal",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 985.2
+            },
+            {
+                "expediente": "EG9-131",
+                "titular": "Z COLOMBIA COAL LTD SUCURSAL",
+                "minerales": "CARBÓN, DEMAS_CONCESIBLES",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2005-10-14",
+                "area": "Serranía de las Quinchas",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 925
+            },
+            {
+                "expediente": "10376",
+                "titular": "Persona natural",
+                "minerales": "MINERAL DE ANTIMONIO, MINERAL DE COBRE, MINERAL DE HIERRO, MINERAL DE MERCURIO, MINERAL DE MOLIBDENO, MINERAL DE PLATA, MINERAL DE PLOMO, MINERAL DE ZINC, NIQUEL",
+                "familia": "Hierro",
+                "etapa": "Explotación",
+                "inscripcion": "1990-11-22",
+                "area": "Cuchillas Negra y Guanaque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2015-07-29",
+                "hectareas": 570.1
+            },
+            {
+                "expediente": "GD7-103",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2008-01-15",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 502.8
+            },
+            {
+                "expediente": "IEH-09431",
+                "titular": "Persona natural",
+                "minerales": "ESMERALDA",
+                "familia": "Esmeraldas",
+                "etapa": "Explotación",
+                "inscripcion": "2009-06-03",
+                "area": "Cuchillas Negra y Guanaque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2015-07-29",
+                "hectareas": 467.2
+            },
+            {
+                "expediente": "HBM-141",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2007-04-19",
+                "area": "Páramo de Cristales, Castillejo o Guachaneque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2013-02-05",
+                "hectareas": 410.7
+            },
+            {
+                "expediente": "18073",
+                "titular": "COMPANIA MINERA EL SINAI S.A",
+                "minerales": "MINERAL DE COBRE",
+                "familia": "Metales preciosos y básicos",
+                "etapa": "Explotación",
+                "inscripcion": "2000-04-24",
+                "area": "Cuchillas Negra y Guanaque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2015-07-29",
+                "hectareas": 320.3
+            },
+            {
+                "expediente": "FFB-081",
+                "titular": "AMERICANA DE MINERALES DE EXPORTACION SOCIEDAD POR ACCIONES SIMPLIFICADA - AMERALEX S.A.S.",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2007-05-24",
+                "area": "Bosques Secos del Chicamocha",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2026-10-29",
+                "hectareas": 316.5
+            },
+            {
+                "expediente": "00764-15",
+                "titular": "SERVICIOS Y PRODUCTOS MINEROS S.A.S. \"SERPROMIN\" S.A.S.",
+                "minerales": "ROCAS DE ORIGEN VOLCÁNICO, PUZOLANA, BASALTO",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2007-02-28",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 297.3
+            },
+            {
+                "expediente": "01-004-96",
+                "titular": "SOCIEDAD DE MINAS VILLARICA LTDA, SOCIEDAD DE MINAS MORALES LTDA, COOPERATIVA AGROMINERA MULTIACTIVA DE PAIPA LTDA - COAGROMIN",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2002-10-08",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 271.2
+            },
+            {
+                "expediente": "15713",
+                "titular": "Persona natural",
+                "minerales": "MINERAL DE COBRE, MINERAL DE ORO, MINERAL DE PLATA",
+                "familia": "Metales preciosos y básicos",
+                "etapa": "Explotación",
+                "inscripcion": "1993-02-11",
+                "area": "Cuchillas Negra y Guanaque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2015-07-29",
+                "hectareas": 229.6
+            },
+            {
+                "expediente": "FCF-142",
+                "titular": "COLOMBIA CLEAN POWER S.A.S.",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO, DEMAS_CONCESIBLES",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2006-04-20",
+                "area": "La Zambera",
+                "categoria": "Reserva Natural de la Sociedad Civil",
+                "area_inscrita": "2016-09-14",
+                "hectareas": 225.3
+            },
+            {
+                "expediente": "FEI-112",
+                "titular": "SANOHA MINERIA, MEDIO AMBIENTE Y FORESTAL S.A.S. EN REORGANIZACION",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2005-08-11",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 189
+            },
+            {
+                "expediente": "GD4-112",
+                "titular": "MINANDES S.A.",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2007-06-14",
+                "area": "Pisba",
+                "categoria": "Parque Nacional Natural",
+                "area_inscrita": "2011-07-13",
+                "hectareas": 167
+            },
+            {
+                "expediente": "JHT-10182X",
+                "titular": "Persona natural",
+                "minerales": "PUZOLANA",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2010-11-22",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 164.6
+            },
+            {
+                "expediente": "FCF-142",
+                "titular": "COLOMBIA CLEAN POWER S.A.S.",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO, DEMAS_CONCESIBLES",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2006-04-20",
+                "area": "Serranía de las Quinchas",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 148.6
+            },
+            {
+                "expediente": "FIT-152",
+                "titular": "MINERALES INDUSTRIALES DE COLOMBIA-COLMINERALES S.A.S., PRODUCTORA DE MINERALES Y OBRAS CIVILES LTDA",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2012-09-13",
+                "area": "Bosques Secos del Chicamocha",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2026-10-29",
+                "hectareas": 131.6
+            },
+            {
+                "expediente": "ICQ-08561",
+                "titular": "Persona natural",
+                "minerales": "MINERAL DE HIERRO, ROCAS DE ORIGEN VOLCÁNICO, PUZOLANA, BASALTO",
+                "familia": "Hierro",
+                "etapa": "Explotación",
+                "inscripcion": "2008-08-05",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 131
+            },
+            {
+                "expediente": "HF5-081",
+                "titular": "INVERSIONES POVEDA RODRIGUEZ LTDA",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2009-02-24",
+                "area": "Páramo de Cristales, Castillejo o Guachaneque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2013-02-05",
+                "hectareas": 129
+            },
+            {
+                "expediente": "GCM-08322X",
+                "titular": "CONTINENTAL DE CARBONES S.A.S.",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2011-02-03",
+                "area": "Páramo Mamapacha y Bijagual",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2017-07-31",
+                "hectareas": 125.5
+            },
+            {
+                "expediente": "FJ5-112",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2007-03-09",
+                "area": "Páramo Rabanal",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 124.8
+            },
+            {
+                "expediente": "01490-15",
+                "titular": "Persona natural",
+                "minerales": "ROCA O PIEDRA CALIZA",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "2009-03-10",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 96.7
+            },
+            {
+                "expediente": "GAJ-151",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2008-12-17",
+                "area": "Peña Bonita",
+                "categoria": "Reserva Natural de la Sociedad Civil",
+                "area_inscrita": "2026-07-02",
+                "hectareas": 89.6
+            },
+            {
+                "expediente": "FF8-091",
+                "titular": "COMPANIA COLOMBIANA DE MINERALES ESTRATEGICOS LIMITADA",
+                "minerales": "CARBÓN, DEMAS_CONCESIBLES",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2006-04-20",
+                "area": "Páramo Mamapacha y Bijagual",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2017-07-31",
+                "hectareas": 83
+            },
+            {
+                "expediente": "FKH-121",
+                "titular": "Persona natural",
+                "minerales": "ROCAS DE ORIGEN VOLCÁNICO, PUZOLANA, BASALTO",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2009-05-29",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 74.8
+            },
+            {
+                "expediente": "00208-15",
+                "titular": "Persona natural",
+                "minerales": "PUZOLANA",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "1998-03-11",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 63.9
+            },
+            {
+                "expediente": "14181",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "1993-07-27",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 62.4
+            },
+            {
+                "expediente": "JAT-15091",
+                "titular": "CERAMICA SAN LORENZO COLOMBIA S.A.S.",
+                "minerales": "PUZOLANA",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2009-03-26",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 61.4
+            },
+            {
+                "expediente": "338T",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2002-11-29",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 59.6
+            },
+            {
+                "expediente": "13547",
+                "titular": "Persona natural",
+                "minerales": "MARMOL Y TRAVERTINO, ROCA O PIEDRA CALIZA",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "1991-04-12",
+                "area": "Cortadera",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2016-02-22",
+                "hectareas": 54
+            },
+            {
+                "expediente": "01-002-95",
+                "titular": "SOCIEDAD DE MINAS EL TRIUNFO LTDA, SOCIEDAD DE MINAS SANTA RITA LTDA, SOCIEDAD MINAS LA PRIMAVERA LIMITADA",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "1996-02-20",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 49.7
+            },
+            {
+                "expediente": "HKN-08071",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2008-02-07",
+                "area": "Cuchilla Mesa Alta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2020-03-12",
+                "hectareas": 48.8
+            },
+            {
+                "expediente": "7241",
+                "titular": "COOP. BOYACENSE PRODUCTORES CARBON",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "1990-04-10",
+                "area": "Páramo de Rabanal",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 44.7
+            },
+            {
+                "expediente": "945T",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2002-01-24",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 40.9
+            },
+            {
+                "expediente": "IHO-16091",
+                "titular": "Persona natural",
+                "minerales": "DEMAS_CONCESIBLES, PUZOLANA",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2008-11-19",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 38.9
+            },
+            {
+                "expediente": "00010-15",
+                "titular": "Persona natural",
+                "minerales": "PUZOLANA",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "1998-03-06",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 35.8
+            },
+            {
+                "expediente": "00773-15",
+                "titular": "EMPRESA MINERA TENCUA S.A.S.",
+                "minerales": "DEMAS_CONCESIBLES, MINERAL DE HIERRO",
+                "familia": "Hierro",
+                "etapa": "Explotación",
+                "inscripcion": "2007-05-08",
+                "area": "Cuchilla San Cayetano",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2017-08-03",
+                "hectareas": 33.3
+            },
+            {
+                "expediente": "8960",
+                "titular": "SUMINISTROS DE COLOMBIA S.A.S.",
+                "minerales": "ARCILLA COMUN (ARCILLA CERAMICA), ARCILLA MISCELANEA, ARCILLAS, ARCILLAS REFRACTARIAS",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "1990-04-25",
+                "area": "Conjunto de Reservas Naturales de Sumicol S.A. La Cabaña",
+                "categoria": "Reserva Natural de la Sociedad Civil",
+                "area_inscrita": "2017-11-10",
+                "hectareas": 33.3
+            },
+            {
+                "expediente": "GA4-141",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2009-05-13",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 31.8
+            },
+            {
+                "expediente": "JHE-10261",
+                "titular": "Persona natural",
+                "minerales": "ANHIDRITA, ANTRACITA, ARCILLA COMUN (ARCILLA CERAMICA), ARCILLAS, ARCILLAS REFRACTARIAS, ARENAS, ARENAS ARCILLOSAS, ARENAS FELDESPÁTICAS, ARENAS INDUSTRIALES, ARENAS SILICEAS, ARENISCAS, ASFALTO NATURAL, AZUFRE, BAUXITA, BENTONITA, CALCITA, CAOLIN, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO, CORINDON, CUARZO, DOLOMITA, ESMERALDA, FELDESPATOS, FLUORITA, GRAFITO, GRANATE, GRANITO, GRAVAS, MAGNESITA, MARMOL Y TRAVERTINO, MICA, MINERAL DE ALUMINIO, MINERAL DE ANTIMONIO, MINERAL DE CIRCONIO, MINERAL DE COBALTO, MINERAL DE COBRE, MINERAL DE CROMO, MINERAL DE ESTAÑO, MINERAL DE HIERRO, MINERAL DE IRIDIO, MINERAL DE MANGANESO, MINERAL DE MERCURIO, MINERAL DE MOLIBDENO, MINERAL DE ORO, MINERAL DE PLATA, MINERAL DE PLATINO, MINERAL DE PLOMO, MINERAL DE TITANIO, MINERAL DE TORIO, MINERAL DE URANIO, MINERAL DE VANADIO, MINERAL DE WOLFRAMIO (TUNGSTENO), MINERAL DE ZINC, MINERALES DE BARIO, MINERALES DE BORO, MINERALES DE LITIO , MINERALES DE POTASIO, MINERALES DE SODIO, MINERALES DE TANTALIO, MINERALES DE TIERRAS RARAS, NIQUEL, OTRAS PIEDRAS PRECIOSAS, OTRAS PIEDRAS SEMIPRECIOSAS, OTRAS ROCAS METAMÓRFICAS, OTRAS ROCAS Y MINERALES DE ORIGEN VOLCANICO, OTROS MINERALES DE ALUMINIO Y SUS CONCENTRADOS, PIEDRA POMEZ, PIRITA, PIZARRA, RECEBO, ROCA FOSFORICA, ROCA O PIEDRA CALIZA, ROCA O PIEDRA CORALINA, ROCAS DE CUARCITA, ROCAS DE ORIGEN VOLCÁNICO, PUZOLANA, BASALTO, SAL GEMA, SAL MARINA, SULFATO DE BARIO NATURAL-BARITINA, TALCO, YESO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2012-09-11",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 29
+            },
+            {
+                "expediente": "FJR-132",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2007-08-21",
+                "area": "Páramo Rabanal",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 25.3
+            },
+            {
+                "expediente": "00705-15",
+                "titular": "Persona natural",
+                "minerales": "DEMAS_CONCESIBLES, YESO",
+                "familia": "Yeso",
+                "etapa": "Explotación",
+                "inscripcion": "2006-06-13",
+                "area": "Cuchilla El Varal",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2019-05-07",
+                "hectareas": 23.7
+            },
+            {
+                "expediente": "JCD-09061",
+                "titular": "CARDENAS ZEA Y CIA S EN C",
+                "minerales": "ESMERALDA, RECEBO",
+                "familia": "Esmeraldas",
+                "etapa": "Explotación",
+                "inscripcion": "2009-02-09",
+                "area": "Cuchillas Negra y Guanaque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2015-07-29",
+                "hectareas": 18
+            },
+            {
+                "expediente": "IF5-10551X",
+                "titular": "Persona natural",
+                "minerales": "SAL GEMA, SAL MARINA",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2007-11-14",
+                "area": "Cuenca del Río Cravo Sur",
+                "categoria": "Reservas Forestales Protectoras Nacionales",
+                "area_inscrita": "2011-11-24",
+                "hectareas": 17
+            },
+            {
+                "expediente": "009-91",
+                "titular": "HUMITROPIC LTDA",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "1991-08-16",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 15.5
+            },
+            {
+                "expediente": "01537-15",
+                "titular": "Persona natural",
+                "minerales": "ARENAS, ARENISCAS, ASFALTO NATURAL, BASALTO, DIABASA, GRAVAS, RECEBO, ROCA O PIEDRA CALIZA, ROCAS DE ORIGEN VOLCÁNICO, PUZOLANA, BASALTO",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "2007-08-09",
+                "area": "Cortadera",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2016-02-22",
+                "hectareas": 15.1
+            },
+            {
+                "expediente": "JHE-15493X",
+                "titular": "Persona natural",
+                "minerales": "DEMAS_CONCESIBLES, PUZOLANA",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2009-10-23",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 15
+            },
+            {
+                "expediente": "01035-15",
+                "titular": "Persona natural",
+                "minerales": "RECEBO",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "2013-04-15",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 14.4
+            },
+            {
+                "expediente": "PHC-12011",
+                "titular": "Persona natural",
+                "minerales": "ARCILLAS, ARENAS, CAOLIN, CUARZO, DOLOMITA, ESMERALDA, GRAVAS, MINERALES DE COBRE Y SUS CONCENTRADOS, MINERALES DE HIERRO Y SUS CONCENTRADOS, OTRAS ROCAS Y MINERALES DE ORIGEN VOLCANICO, ROCA O PIEDRA CALIZA",
+                "familia": "Esmeraldas",
+                "etapa": "Exploración",
+                "inscripcion": "2021-11-14",
+                "area": "Cuchilla San Cayetano",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2017-08-03",
+                "hectareas": 13.3
+            },
+            {
+                "expediente": "ED3-152",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2015-04-14",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 13.2
+            },
+            {
+                "expediente": "00281-15",
+                "titular": "GRUPO COMERCIAL ATLANTIS LTDA",
+                "minerales": "RECEBO, ROCAS DE ORIGEN VOLCÁNICO, PUZOLANA, BASALTO",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "1997-11-21",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 12.9
+            },
+            {
+                "expediente": "FI9-161A",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2007-06-22",
+                "area": "Páramo Rabanal",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 12.5
+            },
+            {
+                "expediente": "01-100-96",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2001-09-26",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 11.9
+            },
+            {
+                "expediente": "EIF-081",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2015-04-14",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 8.5
+            },
+            {
+                "expediente": "14585",
+                "titular": "SUMINISTROS DE COLOMBIA S.A.S.",
+                "minerales": "ARCILLA COMUN (ARCILLA CERAMICA), ARCILLA MISCELANEA, ARCILLAS, ARCILLAS REFRACTARIAS, ARENISCAS, MINERAL DE HIERRO",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "1990-11-08",
+                "area": "Conjunto de Reservas Naturales de Sumicol S.A. La Cabaña",
+                "categoria": "Reserva Natural de la Sociedad Civil",
+                "area_inscrita": "2017-11-10",
+                "hectareas": 7.2
+            },
+            {
+                "expediente": "01004-15",
+                "titular": "Persona natural",
+                "minerales": "ARENAS",
+                "familia": "Materiales de construcción",
+                "etapa": "Explotación",
+                "inscripcion": "2012-01-27",
+                "area": "Bosques Secos del Chicamocha",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2026-10-29",
+                "hectareas": 5
+            },
+            {
+                "expediente": "EEC-151",
+                "titular": "Persona natural",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2005-01-27",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 4.8
+            },
+            {
+                "expediente": "KDH-08072X",
+                "titular": "Persona natural",
+                "minerales": "ROCAS DE ORIGEN VOLCÁNICO, PUZOLANA, BASALTO",
+                "familia": "Otros minerales",
+                "etapa": "Explotación",
+                "inscripcion": "2012-06-25",
+                "area": "Lago de Sochagota y la cuenca hidrográfica que lo alimenta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 4.6
+            },
+            {
+                "expediente": "806T",
+                "titular": "CARBONES DEL BOSQUE LIMITADA - CARBOSQUE LTDA",
+                "minerales": "ANTRACITA, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2002-01-24",
+                "area": "Páramo Rabanal",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "area_inscrita": "2011-09-20",
+                "hectareas": 4.4
+            },
+            {
+                "expediente": "GD4-112A",
+                "titular": "MINANDES S.A.",
+                "minerales": "ANTRACITA, CARBÓN, CARBÓN METALÚRGICO, CARBÓN TÉRMICO",
+                "familia": "Carbón",
+                "etapa": "Explotación",
+                "inscripcion": "2007-06-15",
+                "area": "Pisba",
+                "categoria": "Parque Nacional Natural",
+                "area_inscrita": "2011-07-13",
+                "hectareas": 4.4
+            }
+        ]
+    },
+    "cruce_hidrocarburos": {
+        "corte": "2026-12-08T10:33:39-05:00",
+        "bloques": [
+            {
+                "contrato": "MUISCA",
+                "operador": "MAUREL AND PROM COLOMBIA B.V.",
+                "estado": "EXPLORACION",
+                "area": "Páramo Mamapacha y Bijagual",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "hectareas": 7284
+            },
+            {
+                "contrato": "MUISCA",
+                "operador": "MAUREL AND PROM COLOMBIA B.V.",
+                "estado": "EXPLORACION",
+                "area": "Unidad Biogeográfica de Siscuncí Oceta",
+                "categoria": "Parques Naturales Regionales",
+                "hectareas": 5628
+            },
+            {
+                "contrato": "MUISCA",
+                "operador": "MAUREL AND PROM COLOMBIA B.V.",
+                "estado": "EXPLORACION",
+                "area": "Páramo de Cristales, Castillejo o Guachaneque",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "hectareas": 4966
+            },
+            {
+                "contrato": "MUISCA",
+                "operador": "MAUREL AND PROM COLOMBIA B.V.",
+                "estado": "EXPLORACION",
+                "area": "Cortadera",
+                "categoria": "Parques Naturales Regionales",
+                "hectareas": 2980
+            },
+            {
+                "contrato": "MUNDO NUEVO",
+                "operador": "HOCOL S.A.",
+                "estado": "EXPLORACION",
+                "area": "El Cocuy",
+                "categoria": "Parque Nacional Natural",
+                "hectareas": 2647
+            },
+            {
+                "contrato": "MUISCA",
+                "operador": "MAUREL AND PROM COLOMBIA B.V.",
+                "estado": "EXPLORACION",
+                "area": "Páramo Rabanal",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "hectareas": 1324
+            },
+            {
+                "contrato": "MUISCA",
+                "operador": "MAUREL AND PROM COLOMBIA B.V.",
+                "estado": "EXPLORACION",
+                "area": "Páramo de Rabanal",
+                "categoria": "Reservas Forestales Protectoras Regionales",
+                "hectareas": 662
+            },
+            {
+                "contrato": "MUISCA",
+                "operador": "MAUREL AND PROM COLOMBIA B.V.",
+                "estado": "EXPLORACION",
+                "area": "Cuchilla Mesa Alta",
+                "categoria": "Distritos Regionales de Manejo Integrado",
+                "hectareas": 662
+            },
+            {
+                "contrato": "CATLEYA",
+                "operador": "ECOPETROL S.A.",
+                "estado": "EXPLORACION",
+                "area": "El Cocuy",
+                "categoria": "Parque Nacional Natural",
+                "hectareas": 325
+            }
+        ]
+    },
+    "zonas_excluibles": [
+        "Parque Nacional Natural",
+        "Santuario de Fauna y Flora",
+        "Parques Naturales Regionales",
+        "Reservas Forestales Protectoras Nacionales",
+        "Reservas Forestales Protectoras Regionales"
+    ],
+    "nota": "Áreas del Registro Único Nacional de Áreas Protegidas con territorio en Boyacá. Las hectáreas en Boyacá y las superposiciones son aproximadas: se calculan por muestreo sobre geometrías simplificadas. Una superposición no prueba una infracción: el título puede ser anterior a la declaratoria del área y en los distritos de manejo integrado y las reservas de la sociedad civil los usos dependen de su zonificación. Los páramos delimitados no hacen parte del RUNAP y no están incluidos."
+}

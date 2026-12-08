@@ -44,6 +44,7 @@ function etl_fuentes_codigo(): array
 {
     $anh = 'https://geovisor.anh.gov.co/server/rest/services';
     $anm = 'https://geo.anm.gov.co/webgis/rest/services/ANM';
+    $pnn = 'https://mapas.parquesnacionales.gov.co/arcgis/rest/services';
     // Polígono con el que se recortan todas las capas de todas las fuentes.
     $recorte = [
         'capa' => $anh . '/GEOVISOR_v32/ANH_ENTIDADES_TERRIT/MapServer/0',
@@ -155,6 +156,37 @@ function etl_fuentes_codigo(): array
                 ],
             ],
         ],
+        // Va después de ANH y ANM: su resumen cruza las áreas protegidas con
+        // los títulos mineros y los bloques de hidrocarburos ya descargados.
+        'pnn_runap' => [
+            'nombre' => 'RUNAP · áreas protegidas en Boyacá',
+            'entidad' => 'Parques Nacionales Naturales de Colombia (RUNAP)',
+            'tipo' => 'arcgis_rest',
+            'url' => $pnn,
+            'visor' => 'https://runap.parquesnacionales.gov.co/',
+            'frecuencia_horas' => 24 * 7,
+            'observatorio' => 'ambiente',
+            'resumen' => 'etl_runap_resumen',
+            'recorte' => $recorte,
+            'capas' => [
+                'areas' => [
+                    'titulo' => 'Áreas protegidas inscritas en el RUNAP',
+                    'capa' => $pnn . '/pnn/runap/MapServer/0',
+                    'geometria' => 'poligono',
+                    'simplificar' => 0.0012,
+                    'formato' => 'esri',
+                    'campos' => [
+                        'ap_nombre' => 'nombre', 'ap_categoria' => 'categoria',
+                        'organizacion' => 'autoridad', 'condicion' => 'condicion',
+                        'area_ha_total_geografica' => 'hectareas', 'fecha_inscrita' => 'inscrita',
+                    ],
+                    'fechas' => ['inscrita'],
+                    // Municipios y hectáreas dentro de Boyacá; descarta las que
+                    // solo rozan el límite departamental.
+                    'enriquecer' => 'etl_runap_enriquecer',
+                ],
+            ],
+        ],
     ];
 }
 
@@ -250,11 +282,27 @@ function etl_refrescar_despues_de_responder(string $fuente): void
  *
  * @return array{estado:string,registros:int,bytes:int,capas:array,mensaje:string}
  */
+/** «128M» → bytes; -1 (sin límite) se trata como infinito. */
+function etl_bytes_ini(string $v): float
+{
+    $v = trim($v);
+    if ($v === '' || $v === '-1') {
+        return INF;
+    }
+    $n = (float) $v;
+
+    return $n * (['k' => 1024, 'm' => 1048576, 'g' => 1073741824][strtolower(substr($v, -1))] ?? 1);
+}
+
 function etl_ejecutar(string $fuente, string $disparador = 'cli', bool $forzar = false): array
 {
     $def = etl_fuentes_codigo()[$fuente] ?? null;
     if (!$def) {
         return ['estado' => 'error', 'registros' => 0, 'bytes' => 0, 'capas' => [], 'mensaje' => 'Fuente desconocida: ' . $fuente];
+    }
+    // Las capas poligonales grandes (RUNAP) no caben en 128 MB al decodificarse.
+    if (etl_bytes_ini((string) ini_get('memory_limit')) < 512 * 1024 * 1024) {
+        @ini_set('memory_limit', '512M');
     }
     $dir = ETL_CACHE_DIR . '/' . etl_nombre_seguro($fuente);
     if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
@@ -501,18 +549,74 @@ function etl_arcgis_capa(array $capa, array $recorte): array
             ))),
             'returnGeometry' => 'true',
             'outSR' => '4326',
-            'f' => 'geojson',
+            // Algunos servidores viejos (10.x) dañan el GeoJSON simplificado: con
+            // 'formato' => 'esri' se pide Esri JSON y se convierte aquí.
+            'f' => ($capa['formato'] ?? '') === 'esri' ? 'json' : 'geojson',
         ];
         if (!empty($capa['simplificar'])) {
             $params['maxAllowableOffset'] = (string) $capa['simplificar'];
         }
         $d = etl_json(etl_http($capa['capa'] . '/query', $params, 90), 'registros');
+        if ($params['f'] === 'json') {
+            $d['features'] = etl_esri_a_geojson($d);
+        }
         foreach ($d['features'] ?? [] as $f) {
             $features[(string) ($f['id'] ?? count($features))] = $f;
         }
     }
 
     return array_values($features);
+}
+
+/**
+ * Esri JSON → GeoJSON. Puntos y polígonos: en Esri los anillos exteriores van
+ * en sentido horario y los huecos al revés; cada hueco se asigna al exterior
+ * que lo contiene.
+ */
+function etl_esri_a_geojson(array $d): array
+{
+    $oid = $d['objectIdFieldName'] ?? null;
+    $salida = [];
+    foreach ($d['features'] ?? [] as $f) {
+        $a = $f['attributes'] ?? [];
+        $g = $f['geometry'] ?? null;
+        $geo = null;
+        if (isset($g['x'], $g['y'])) {
+            $geo = ['type' => 'Point', 'coordinates' => [$g['x'], $g['y']]];
+        } elseif (!empty($g['rings'])) {
+            $ext = [];
+            $huecos = [];
+            foreach ($g['rings'] as $r) {
+                $s = 0.0;
+                for ($i = 0, $n = count($r), $j = $n - 1; $i < $n; $j = $i++) {
+                    $s += ($r[$i][0] - $r[$j][0]) * ($r[$i][1] + $r[$j][1]);
+                }
+                if ($s > 0) {
+                    $ext[] = [$r];   // horario: exterior
+                } else {
+                    $huecos[] = $r;
+                }
+            }
+            foreach ($huecos as $h) {
+                foreach ($ext as $k => $p) {
+                    if (etl_geo_en($h[0][0], $h[0][1], etl_geo_indice([$p], 8))) {
+                        $ext[$k][] = $h;
+                        break;
+                    }
+                }
+            }
+            if ($ext) {
+                $geo = count($ext) === 1 ? ['type' => 'Polygon', 'coordinates' => $ext[0]]
+                    : ['type' => 'MultiPolygon', 'coordinates' => $ext];
+            }
+        } elseif (!empty($g['paths'])) {
+            $geo = count($g['paths']) === 1 ? ['type' => 'LineString', 'coordinates' => $g['paths'][0]]
+                : ['type' => 'MultiLineString', 'coordinates' => $g['paths']];
+        }
+        $salida[] = ['type' => 'Feature', 'id' => $oid ? ($a[$oid] ?? null) : null, 'properties' => $a, 'geometry' => $geo];
+    }
+
+    return $salida;
 }
 
 /** Límite del departamento para el mapa (máscara que atenúa lo de fuera). */
@@ -696,6 +800,9 @@ function etl_arcgis_ejecutar(string $fuente, array $def, string $dir): array
     foreach ($def['capas'] as $clave => $capa) {
         try {
             $feat = etl_transformar(etl_arcgis_capa($capa, $recorte), $capa);
+            if (!empty($capa['enriquecer']) && is_callable($capa['enriquecer'])) {
+                $feat = ($capa['enriquecer'])($feat);
+            }
             // Regla de integridad: una capa vacía no reemplaza la anterior.
             if ($feat === []) {
                 throw new RuntimeException('la capa llegó vacía; se conserva la copia anterior');
@@ -975,6 +1082,395 @@ function etl_anm_resumen(array $def, array $datos, array $res): array
 }
 
 /* ------------------------------------------------------------------ */
+/*  Geometría sencilla (sin librerías): muestreo en rejilla            */
+/* ------------------------------------------------------------------ */
+
+/** Polígonos de una geometría GeoJSON: lista de polígonos, cada uno con sus anillos. */
+function etl_geo_poligonos(?array $g): array
+{
+    $t = $g['type'] ?? '';
+    if ($t === 'Polygon') {
+        return [$g['coordinates']];
+    }
+
+    return $t === 'MultiPolygon' ? $g['coordinates'] : [];
+}
+
+function etl_geo_caja(array $polis): array
+{
+    $c = [INF, INF, -INF, -INF];
+    foreach ($polis as $p) {
+        foreach ($p[0] ?? [] as $pt) {
+            $c = [min($c[0], $pt[0]), min($c[1], $pt[1]), max($c[2], $pt[0]), max($c[3], $pt[1])];
+        }
+    }
+
+    return $c;
+}
+
+function etl_geo_cruzan(array $a, array $b): bool
+{
+    return $a[0] <= $b[2] && $b[0] <= $a[2] && $a[1] <= $b[3] && $b[1] <= $a[3];
+}
+
+/**
+ * Índice de bordes por franjas horizontales: la prueba punto-en-polígono solo
+ * revisa los bordes de la franja del punto. Paridad global de cruces (vale
+ * para polígonos con huecos y multipolígonos sin solapes).
+ */
+function etl_geo_indice(array $polis, int $franjas = 512): array
+{
+    $c = etl_geo_caja($polis);
+    $ix = ['caja' => $c, 'n' => $franjas, 'alto' => max(1e-12, ($c[3] - $c[1]) / $franjas), 'f' => []];
+    if (!is_finite($c[0])) {
+        return $ix;
+    }
+    foreach ($polis as $p) {
+        foreach ($p as $a) {
+            $n = count($a);
+            for ($i = 0, $j = $n - 1; $i < $n; $j = $i++) {
+                [$x1, $y1] = $a[$j];
+                [$x2, $y2] = $a[$i];
+                if ($y1 === $y2) {
+                    continue;
+                }
+                $b0 = max(0, (int) floor((min($y1, $y2) - $c[1]) / $ix['alto']));
+                $b1 = min($franjas - 1, (int) floor((max($y1, $y2) - $c[1]) / $ix['alto']));
+                for ($b = $b0; $b <= $b1; $b++) {
+                    $ix['f'][$b][] = [$x1, $y1, $x2, $y2];
+                }
+            }
+        }
+    }
+
+    return $ix;
+}
+
+function etl_geo_en(float $x, float $y, array $ix): bool
+{
+    [$x0, $y0, $x1, $y1] = $ix['caja'];
+    if ($x < $x0 || $x > $x1 || $y < $y0 || $y > $y1) {
+        return false;
+    }
+    $dentro = false;
+    foreach ($ix['f'][min($ix['n'] - 1, (int) floor(($y - $y0) / $ix['alto']))] ?? [] as [$ax, $ay, $bx, $by]) {
+        if (($ay > $y) !== ($by > $y) && $x < ($bx - $ax) * ($y - $ay) / ($by - $ay) + $ax) {
+            $dentro = !$dentro;
+        }
+    }
+
+    return $dentro;
+}
+
+/**
+ * Puntos de una rejilla regular que caen dentro de los polígonos. El paso se
+ * ajusta para no pasar de $max puntos en la caja. Devuelve [puntos, paso].
+ */
+function etl_geo_rejilla(array $polis, int $max = 4000, float $minimo = 0.0005): array
+{
+    $ix = etl_geo_indice($polis);
+    $c = $ix['caja'];
+    if (!is_finite($c[0])) {
+        return [[], $minimo];
+    }
+    $paso = max($minimo, sqrt((($c[2] - $c[0]) * ($c[3] - $c[1])) / $max));
+    $pts = [];
+    for ($y = $c[1] + $paso / 2; $y < $c[3]; $y += $paso) {
+        for ($x = $c[0] + $paso / 2; $x < $c[2]; $x += $paso) {
+            if (etl_geo_en($x, $y, $ix)) {
+                $pts[] = [$x, $y];
+            }
+        }
+    }
+
+    return [$pts, $paso];
+}
+
+/** Hectáreas de una celda de $paso grados a la latitud $lat. */
+function etl_geo_ha_celda(float $paso, float $lat): float
+{
+    return ($paso * 111.32 * cos(deg2rad($lat))) * ($paso * 110.57) * 100;
+}
+
+/* ------------------------------------------------------------------ */
+/*  RUNAP: áreas protegidas y cruce con minería e hidrocarburos        */
+/* ------------------------------------------------------------------ */
+
+/** Categorías que el Código de Minas señala como zonas excluibles de la minería. */
+function etl_runap_excluibles(): array
+{
+    return [
+        'Parque Nacional Natural', 'Santuario de Fauna y Flora',
+        'Parques Naturales Regionales',
+        'Reservas Forestales Protectoras Nacionales', 'Reservas Forestales Protectoras Regionales',
+    ];
+}
+
+function etl_runap_ambito(string $categoria): string
+{
+    if (stripos($categoria, 'Sociedad Civil') !== false) {
+        return 'privada';
+    }
+
+    return preg_match('/Nacional|Santuario/u', $categoria) ? 'nacional' : 'regional';
+}
+
+/**
+ * Para cada área: municipios de Boyacá que abarca y hectáreas dentro del
+ * departamento (proporción de la rejilla × área oficial). Descarta las que
+ * apenas rozan el límite, que entran por la consulta espacial.
+ */
+function etl_runap_enriquecer(array $feat): array
+{
+    $salida = [];
+    foreach ($feat as $f) {
+        $polis = etl_geo_poligonos($f['geometry']);
+        $p = $f['properties'];
+        $haOficial = (float) ($p['hectareas'] ?? 0);
+        [$pts, $paso] = etl_geo_rejilla($polis, 3000, 0.0005);
+        $mun = [];
+        $enBoyaca = 0;
+        foreach ($pts as [$x, $y]) {
+            if ($m = etl_municipio_de($x, $y)) {
+                $enBoyaca++;
+                $mun[$m['nombre']] = ($mun[$m['nombre']] ?? 0) + 1;
+            }
+        }
+        if ($pts === []) {
+            // Muy pequeña para la rejilla: se ubica por el promedio de sus vértices.
+            $v = $polis[0][0] ?? [];
+            if (!$v) {
+                continue;
+            }
+            $m = etl_municipio_de(array_sum(array_column($v, 0)) / count($v), array_sum(array_column($v, 1)) / count($v));
+            if (!$m) {
+                continue;
+            }
+            $mun = [$m['nombre'] => 1];
+            $frac = 1.0;
+        } else {
+            $frac = $enBoyaca / count($pts);
+        }
+        if ($haOficial <= 0 && $pts) {
+            $c = etl_geo_caja($polis);
+            $haOficial = count($pts) * etl_geo_ha_celda($paso, ($c[1] + $c[3]) / 2);
+        }
+        $haBoy = $frac >= 0.97 ? $haOficial : $frac * $haOficial;
+        // Entra por la consulta espacial pero casi no tiene territorio en Boyacá.
+        if ($mun === [] || ($frac < 0.02 && $haBoy < 100)) {
+            continue;
+        }
+        arsort($mun);
+        $p['municipios'] = implode(', ', array_keys($mun));
+        $p['hectareas_boyaca'] = round($haBoy);
+        $p['ambito'] = etl_runap_ambito((string) ($p['categoria'] ?? ''));
+        $f['properties'] = $p;
+        $salida[] = $f;
+    }
+    $cruces = etl_runap_cruces($salida);
+    $GLOBALS['etl_runap_cruces'] = $cruces;
+    foreach ($salida as $i => &$f) {
+        $f['properties']['titulos_mineros'] = $cruces['por_area'][$i]['titulos'] ?? 0;
+        $f['properties']['hectareas_mineras'] = round($cruces['por_area'][$i]['hectareas'] ?? 0);
+        $f['properties']['bloques_hidrocarburos'] = $cruces['por_area'][$i]['bloques'] ?? 0;
+    }
+    unset($f);
+
+    return $salida;
+}
+
+/**
+ * Superposición de cada polígono de $objetos con las áreas protegidas: se
+ * muestrea el objeto en rejilla y se cuenta qué parte cae en cada área.
+ *
+ * @return array<int, array<int, float>> índice del objeto → índice del área → hectáreas
+ */
+function etl_runap_superponer(array $objetos, array $areas, int $max, float $minimo): array
+{
+    $idx = [];
+    foreach ($areas as $i => $a) {
+        $polis = etl_geo_poligonos($a['geometry']);
+        $idx[$i] = etl_geo_indice($polis);
+    }
+    $r = [];
+    foreach ($objetos as $k => $o) {
+        $polis = etl_geo_poligonos($o['geometry'] ?? null);
+        $caja = etl_geo_caja($polis);
+        $cand = array_filter($idx, fn ($a) => etl_geo_cruzan($a['caja'], $caja));
+        if (!$cand) {
+            continue;
+        }
+        [$pts, $paso] = etl_geo_rejilla($polis, $max, $minimo);
+        if (!$pts) {
+            continue;
+        }
+        $ha = (float) ($o['properties']['hectareas'] ?? 0);
+        $celda = $ha > 0 ? $ha / count($pts) : etl_geo_ha_celda($paso, ($caja[1] + $caja[3]) / 2);
+        foreach ($cand as $i => $a) {
+            $n = 0;
+            foreach ($pts as [$x, $y]) {
+                if (etl_geo_en($x, $y, $a)) {
+                    $n++;
+                }
+            }
+            // Dos puntos como mínimo, para no contar el roce de los bordes.
+            if ($n >= 2 && $n * $celda >= 1) {
+                $r[$k][$i] = $n * $celda;
+            }
+        }
+    }
+
+    return $r;
+}
+
+/** Cruza las áreas protegidas con los títulos mineros (ANM) y los bloques de hidrocarburos (ANH). */
+function etl_runap_cruces(array $areas): array
+{
+    $leer = static function (string $fuente, string $capa): array {
+        $p = etl_archivo($fuente, $capa . '.geojson');
+
+        return $p ? (json_decode((string) file_get_contents($p), true)['features'] ?? []) : [];
+    };
+    $corte = static fn (string $f) => etl_resumen($f)['generado'] ?? null;
+    $out = ['por_area' => [], 'mineria' => [], 'hidrocarburos' => [],
+        'corte_mineria' => $corte('anm_mineria'), 'corte_hidrocarburos' => $corte('anh_geovisor')];
+
+    $titulos = $leer('anm_mineria', 'titulos');
+    foreach (etl_runap_superponer($titulos, $areas, 1500, 0.0003) as $k => $porArea) {
+        $t = $titulos[$k]['properties'];
+        foreach ($porArea as $i => $ha) {
+            $a = $areas[$i]['properties'];
+            $out['por_area'][$i]['titulos'] = ($out['por_area'][$i]['titulos'] ?? 0) + 1;
+            $out['por_area'][$i]['hectareas'] = ($out['por_area'][$i]['hectareas'] ?? 0) + $ha;
+            $out['mineria'][] = [
+                'expediente' => $t['expediente'] ?? null, 'titular' => $t['titular'] ?? null,
+                'minerales' => $t['minerales'] ?? null, 'familia' => $t['familia'] ?? null,
+                'etapa' => $t['etapa'] ?? null, 'inscripcion' => $t['inscripcion'] ?? null,
+                'area' => $a['nombre'] ?? null, 'categoria' => $a['categoria'] ?? null,
+                'area_inscrita' => $a['inscrita'] ?? null, 'hectareas' => round($ha, 1),
+            ];
+        }
+    }
+    usort($out['mineria'], fn ($x, $y) => $y['hectareas'] <=> $x['hectareas']);
+
+    // Solo bloques con contrato (exploración, evaluación o producción).
+    $bloques = array_values(array_filter($leer('anh_geovisor', 'areas'), fn ($f) => in_array(
+        $f['properties']['estado'] ?? '', ['EXPLORACION', 'EVALUACION', 'PRODUCCION'], true)));
+    foreach (etl_runap_superponer($bloques, $areas, 3000, 0.002) as $k => $porArea) {
+        $b = $bloques[$k]['properties'];
+        foreach ($porArea as $i => $ha) {
+            $a = $areas[$i]['properties'];
+            $out['por_area'][$i]['bloques'] = ($out['por_area'][$i]['bloques'] ?? 0) + 1;
+            $out['hidrocarburos'][] = [
+                'contrato' => $b['contrato'] ?? null, 'operador' => $b['operador'] ?? null,
+                'estado' => $b['estado'] ?? null, 'area' => $a['nombre'] ?? null,
+                'categoria' => $a['categoria'] ?? null, 'hectareas' => round($ha),
+            ];
+        }
+    }
+    usort($out['hidrocarburos'], fn ($x, $y) => $y['hectareas'] <=> $x['hectareas']);
+
+    return $out;
+}
+
+function etl_runap_resumen(array $def, array $datos, array $res): array
+{
+    $areas = $datos['areas'] ?? [];
+    $cruces = $GLOBALS['etl_runap_cruces'] ?? etl_runap_cruces($areas);
+    $excluibles = etl_runap_excluibles();
+
+    $porCat = [];
+    $porMun = [];
+    $haTotal = 0.0;
+    foreach ($areas as $f) {
+        $p = $f['properties'];
+        $cat = (string) ($p['categoria'] ?? 'Sin dato');
+        $porCat[$cat]['areas'] = ($porCat[$cat]['areas'] ?? 0) + 1;
+        $porCat[$cat]['hectareas'] = ($porCat[$cat]['hectareas'] ?? 0) + (float) ($p['hectareas_boyaca'] ?? 0);
+        $haTotal += (float) ($p['hectareas_boyaca'] ?? 0);
+        foreach (array_filter(array_map('trim', explode(',', (string) ($p['municipios'] ?? '')))) as $m) {
+            $porMun[$m] = ($porMun[$m] ?? 0) + 1;
+        }
+    }
+    uasort($porCat, fn ($a, $b) => $b['hectareas'] <=> $a['hectareas']);
+    foreach ($porCat as &$c) {
+        $c['hectareas'] = round($c['hectareas']);
+    }
+    unset($c);
+    arsort($porMun);
+
+    $mayores = array_map(fn ($f) => [
+        'nombre' => $f['properties']['nombre'] ?? null,
+        'categoria' => $f['properties']['categoria'] ?? null,
+        'hectareas_boyaca' => $f['properties']['hectareas_boyaca'] ?? 0,
+        'municipios' => $f['properties']['municipios'] ?? null,
+        'titulos_mineros' => $f['properties']['titulos_mineros'] ?? 0,
+    ], $areas);
+    usort($mayores, fn ($a, $b) => $b['hectareas_boyaca'] <=> $a['hectareas_boyaca']);
+
+    $min = $cruces['mineria'];
+    $minExcl = array_filter($min, fn ($c) => in_array($c['categoria'], $excluibles, true));
+    $porAreaMin = [];
+    foreach ($min as $c) {
+        $k = (string) $c['area'];
+        $porAreaMin[$k] = $porAreaMin[$k] ?? ['categoria' => $c['categoria'], 'titulos' => 0, 'hectareas' => 0.0];
+        $porAreaMin[$k]['titulos']++;
+        $porAreaMin[$k]['hectareas'] += $c['hectareas'];
+    }
+    uasort($porAreaMin, fn ($a, $b) => $b['titulos'] <=> $a['titulos'] ?: $b['hectareas'] <=> $a['hectareas']);
+    foreach ($porAreaMin as &$c) {
+        $c['hectareas'] = round($c['hectareas']);
+    }
+    unset($c);
+
+    $capas = [];
+    foreach ($def['capas'] as $clave => $c) {
+        $capas[$clave] = [
+            'titulo' => $c['titulo'],
+            'registros' => count($datos[$clave] ?? []),
+            'estado' => $res['capas'][$clave]['estado'] ?? 'ok',
+            'servicio' => $c['capa'],
+        ];
+    }
+    $cuenta = fn (string $ambito) => count(array_filter($areas, fn ($f) => ($f['properties']['ambito'] ?? '') === $ambito));
+
+    return [
+        'fuente' => $def['entidad'],
+        'visor' => $def['visor'] ?? $def['url'],
+        'generado' => date('c'),
+        'estado' => $res['estado'],
+        'capas' => $capas,
+        'indicadores' => [
+            'areas' => count($areas),
+            'hectareas_boyaca' => round($haTotal),
+            'municipios_con_areas' => count($porMun),
+            'areas_nacionales' => $cuenta('nacional'),
+            'areas_regionales' => $cuenta('regional'),
+            'reservas_sociedad_civil' => $cuenta('privada'),
+            'titulos_superpuestos' => count(array_unique(array_column($min, 'expediente'))),
+            'hectareas_mineras_superpuestas' => round(array_sum(array_column($min, 'hectareas'))),
+            'titulos_en_zonas_excluibles' => count(array_unique(array_column($minExcl, 'expediente'))),
+            'areas_con_titulos' => count($porAreaMin),
+            'bloques_hidrocarburos_superpuestos' => count(array_unique(array_column($cruces['hidrocarburos'], 'contrato'))),
+        ],
+        'por_categoria' => $porCat,
+        'por_municipio' => array_slice($porMun, 0, 15, true),
+        'areas_mayores' => array_slice($mayores, 0, 15),
+        'cruce_mineria' => [
+            'corte' => $cruces['corte_mineria'],
+            'por_area' => $porAreaMin,
+            'titulos' => array_slice($min, 0, 60),
+        ],
+        'cruce_hidrocarburos' => [
+            'corte' => $cruces['corte_hidrocarburos'],
+            'bloques' => $cruces['hidrocarburos'],
+        ],
+        'zonas_excluibles' => $excluibles,
+        'nota' => 'Áreas del Registro Único Nacional de Áreas Protegidas con territorio en Boyacá. Las hectáreas en Boyacá y las superposiciones son aproximadas: se calculan por muestreo sobre geometrías simplificadas. Una superposición no prueba una infracción: el título puede ser anterior a la declaratoria del área y en los distritos de manejo integrado y las reservas de la sociedad civil los usos dependen de su zonificación. Los páramos delimitados no hacen parte del RUNAP y no están incluidos.',
+    ];
+}
+
+/* ------------------------------------------------------------------ */
 /*  Alertas (para el CMS)                                              */
 /* ------------------------------------------------------------------ */
 
@@ -1035,7 +1531,7 @@ function etl_nombre_propio(string $s): string
     $t = mb_convert_case(mb_strtolower($s, 'UTF-8'), MB_CASE_TITLE, 'UTF-8');
     $t = preg_replace_callback('/(?<=\s)(De|Del|La|Las|Los|Y|E|En)(?=\s)/u', static fn ($m) => mb_strtolower($m[0], 'UTF-8'), $t) ?? $t;
 
-    return preg_replace_callback('/\b(S\.a\.s\.?|S\.a\.?|Sas|S A|Ltda|Ltd|Ag|Anh|Vmm|Cor|Lla)(?=\s|$|,|\))/u',
+    return preg_replace_callback('/\b(S\.a\.s\.?|S\.a\.?|Sas|S A|Ltda|Ltd|Ag|B\.v\.?|Anh|Vmm|Cor|Lla)(?=\s|$|,|\))/u',
         static fn ($m) => mb_strtoupper($m[0], 'UTF-8'), $t) ?? $t;
 }
 
@@ -1060,9 +1556,9 @@ function etl_conocimiento(): array
 {
     $n = static fn ($v) => number_format((float) $v, 0, ',', '.');
     $fichas = [];
-    $agregar = static function (string $id, string $actividad, string $sector, string $texto, ?float $valor, string $fuente, string $corte, string $url) use (&$fichas): void {
+    $agregar = static function (string $id, string $actividad, string $sector, string $texto, ?float $valor, string $fuente, string $corte, string $url, string $dimension = 'Económica') use (&$fichas): void {
         $fichas[] = [
-            'id' => $id, 'dimension' => 'Económica', 'actividad' => $actividad, 'sector' => $sector,
+            'id' => $id, 'dimension' => $dimension, 'actividad' => $actividad, 'sector' => $sector,
             'texto' => $texto, 'valor' => $valor, 'anio' => (int) substr($corte, 0, 4) ?: (int) date('Y'),
             'fuente' => $fuente, 'url' => $url,
         ];
@@ -1159,6 +1655,82 @@ function etl_conocimiento(): array
                 $pre . 'hay ' . $n($c) . ' títulos mineros vigentes de ' . mb_strtolower((string) $fam, 'UTF-8') . ' en Boyacá. Los municipios con más títulos de '
                 . mb_strtolower((string) $fam, 'UTF-8') . ' son ' . etl_lista_texto($munPorFam[$fam] ?? [], 8) . '. Solicitudes en trámite de '
                 . mb_strtolower((string) $fam, 'UTF-8') . ': ' . $n($r['solicitudes_por_familia'][$fam] ?? 0) . '.', (float) $c, $f, $corte, $url);
+        }
+    }
+
+    // ── Áreas protegidas (RUNAP) y su cruce con minería e hidrocarburos ──
+    if ($r = etl_resumen('pnn_runap')) {
+        $i = $r['indicadores'] ?? [];
+        $corte = (string) ($r['generado'] ?? '');
+        $f = 'Registro Único Nacional de Áreas Protegidas (RUNAP), Parques Nacionales Naturales · corte ' . etl_fecha_larga($corte);
+        $url = 'https://observatorios.boyaca.gov.co/observatorio.php?slug=ambiente#areas-protegidas';
+        // Lo específico va primero (mejor búsqueda semántica) y la fuente al final.
+        $pre = 'Áreas protegidas en Boyacá: ';
+        $fin = ' Fuente: ' . $f . '.';
+        $amb = 'Ambiental';
+        $cats = [];
+        foreach ($r['por_categoria'] ?? [] as $c => $d) {
+            $cats[] = $c . ' (' . $n($d['areas']) . ', ' . $n($d['hectareas']) . ' ha)';
+        }
+        $agregar('runap-areas', 'Áreas protegidas', 'Resumen', $pre . 'Boyacá tiene ' . $n($i['areas'] ?? 0)
+            . ' áreas protegidas inscritas en el RUNAP con territorio en ' . $n($i['municipios_con_areas'] ?? 0)
+            . ' municipios, que suman cerca de ' . $n($i['hectareas_boyaca'] ?? 0) . ' hectáreas dentro del departamento: '
+            . $n($i['areas_nacionales'] ?? 0) . ' nacionales, ' . $n($i['areas_regionales'] ?? 0) . ' regionales y '
+            . $n($i['reservas_sociedad_civil'] ?? 0) . ' reservas naturales de la sociedad civil. Por categoría: ' . implode('; ', $cats) . '.' . $fin,
+            (float) ($i['areas'] ?? 0), $f, $corte, $url, $amb);
+        $may = [];
+        foreach (array_slice($r['areas_mayores'] ?? [], 0, 8) as $a) {
+            $may[] = $a['nombre'] . ' (' . $a['categoria'] . ', ' . $n($a['hectareas_boyaca']) . ' ha)';
+        }
+        $agregar('runap-mayores', 'Áreas protegidas', 'Áreas más extensas', $pre . 'las áreas protegidas más extensas dentro de Boyacá son '
+            . implode('; ', $may) . '.' . $fin, null, $f, $corte, $url, $amb);
+        $cm = $r['cruce_mineria'] ?? [];
+        $porArea = [];
+        foreach (array_slice($cm['por_area'] ?? [], 0, 8, true) as $a => $d) {
+            $porArea[] = $a . ' (' . $d['categoria'] . ': ' . $n($d['titulos']) . ' títulos, ≈' . $n($d['hectareas']) . ' ha)';
+        }
+        $agregar('runap-mineria', 'Áreas protegidas', 'Superposición con minería', $pre . 'según el cruce del observatorio con los títulos mineros vigentes de la ANM (corte '
+            . etl_fecha_larga($cm['corte'] ?? null) . '), ' . $n($i['titulos_superpuestos'] ?? 0) . ' títulos se superponen con '
+            . $n($i['areas_con_titulos'] ?? 0) . ' áreas protegidas, en cerca de ' . $n($i['hectareas_mineras_superpuestas'] ?? 0) . ' hectáreas; '
+            . $n($i['titulos_en_zonas_excluibles'] ?? 0) . ' de ellos tocan parques, santuarios o reservas forestales protectoras, categorías que el Código de Minas señala como excluibles de la minería. '
+            . ($porArea ? 'Áreas con más títulos superpuestos: ' . implode('; ', $porArea) . '. ' : '')
+            . 'La superposición es aproximada y no prueba una infracción: el título puede ser anterior al área y en los distritos de manejo integrado los usos dependen de la zonificación.' . $fin,
+            (float) ($i['titulos_superpuestos'] ?? 0), $f, $corte, $url, $amb);
+        $bl = [];
+        foreach ($r['cruce_hidrocarburos']['bloques'] ?? [] as $b) {
+            $bl[] = 'bloque ' . etl_nombre_propio((string) $b['contrato']) . ' (' . etl_nombre_propio((string) $b['operador']) . ', '
+                . etl_nombre_propio((string) $b['estado']) . ') con ' . $b['area'] . ' (≈' . $n($b['hectareas']) . ' ha)';
+        }
+        if ($bl) {
+            $agregar('runap-hidrocarburos', 'Áreas protegidas', 'Superposición con hidrocarburos', $pre . $n($i['bloques_hidrocarburos_superpuestos'] ?? 0)
+                . ' bloques de hidrocarburos con contrato de la ANH se superponen con áreas protegidas: ' . implode('; ', $bl)
+                . '. La superposición es entre polígonos, es aproximada y no indica que haya actividades dentro del área protegida.' . $fin,
+                (float) count($bl), $f, $corte, $url, $amb);
+        }
+        // Una ficha por área y otra por municipio.
+        $p = etl_archivo('pnn_runap', 'areas.geojson');
+        $areas = $p ? (json_decode((string) file_get_contents($p), true)['features'] ?? []) : [];
+        $porMun = [];
+        foreach ($areas as $a) {
+            $q = $a['properties'];
+            $muns = array_filter(array_map('trim', explode(',', (string) ($q['municipios'] ?? ''))));
+            foreach ($muns as $m) {
+                $porMun[$m][] = $q['nombre'] . ' (' . $q['categoria'] . ')';
+            }
+            $agregar('runap-area-' . substr(etl_nombre_seguro(str_replace(' ', '-', etl_norm((string) $q['nombre']))), 0, 60) . '-' . substr(md5((string) $q['nombre'] . $q['categoria'] . ($q['municipios'] ?? '') . ($q['hectareas'] ?? '')), 0, 6),
+                'Áreas protegidas', (string) $q['categoria'], $q['nombre'] . ' (' . $q['categoria'] . ', área protegida de Boyacá): es un área inscrita en el RUNAP'
+                . (!empty($q['autoridad']) ? ', a cargo de ' . $q['autoridad'] : '') . (!empty($q['condicion']) ? ' (condición en el RUNAP: ' . mb_strtolower((string) $q['condicion'], 'UTF-8') . ')' : '')
+                . '. Tiene ' . $n($q['hectareas'] ?? 0) . ' hectáreas en total, cerca de ' . $n($q['hectareas_boyaca'] ?? 0) . ' en Boyacá, en '
+                . (count($muns) === 1 ? 'el municipio de ' : 'los municipios de ') . implode(', ', array_map('etl_nombre_propio', $muns)) . '.'
+                . (!empty($q['titulos_mineros']) ? ' Se le superponen ' . $n($q['titulos_mineros']) . ' títulos mineros vigentes (≈' . $n($q['hectareas_mineras'] ?? 0) . ' ha).' : '')
+                . (!empty($q['bloques_hidrocarburos']) ? ' Se le superponen ' . $n($q['bloques_hidrocarburos']) . ' bloques de hidrocarburos con contrato.' : '') . $fin,
+                (float) ($q['hectareas_boyaca'] ?? 0), $f, $corte, $url, $amb);
+        }
+        ksort($porMun);
+        foreach ($porMun as $m => $lista) {
+            $agregar('runap-mun-' . etl_nombre_seguro(etl_norm((string) $m)), 'Áreas protegidas', 'Áreas por municipio',
+                'Áreas protegidas del municipio de ' . etl_nombre_propio((string) $m) . ' (Boyacá): hay ' . (count($lista) === 1 ? 'un área protegida inscrita' : $n(count($lista)) . ' áreas protegidas inscritas')
+                . ' en el RUNAP: ' . implode('; ', $lista) . '.' . $fin, (float) count($lista), $f, $corte, $url, $amb);
         }
     }
 

@@ -12,7 +12,8 @@
  *     fuente: 'anh_geovisor', interruptores: '#idGrupoDeCasillas',
  *     orden: ['areas', 'pozos'],
  *     capas: { areas: { estilo: fn(feature), popup: fn(props) },
- *              pozos: { punto: fn(feature, latlng), popup: fn(props) } }
+ *              pozos: { punto: fn(feature, latlng), popup: fn(props) },
+ *              otra: { fuente: 'anm_mineria', capa: 'titulos', … } }   // capa de otra fuente
  *   });
  */
 (function () {
@@ -75,7 +76,10 @@
             if (st.capas[nombre]) { st.capas[nombre].addTo(st.mapa); reordenar(); return; }
             if (st.cargando[nombre]) { return; }
             st.cargando[nombre] = true;
-            fetch(api + encodeURIComponent(nombre))
+            var def = cfg.capas[nombre] || {};
+            fetch(def.fuente || def.capa
+                ? 'api/v1/capas.php?fuente=' + encodeURIComponent(def.fuente || cfg.fuente) + '&capa=' + encodeURIComponent(def.capa || nombre)
+                : api + encodeURIComponent(nombre))
                 .then(function (r) { return r.json(); })
                 .then(function (j) {
                     st.cargando[nombre] = false;

@@ -18,6 +18,7 @@ Carpeta de trabajo del motor ETL (`website/lib/etl.php`).
 |---|---|---|---|
 | `anh_geovisor` | Agencia Nacional de Hidrocarburos | `areas`, `pozos`, `sismica2d`, `sismica3d`, `rezumaderos` (+ `limite`) | 24 h |
 | `anm_mineria` | Agencia Nacional de Minería | `titulos`, `solicitudes` (+ `limite`) | 24 h |
+| `pnn_runap` | Parques Nacionales Naturales (RUNAP) | `areas` (+ `limite`); el resumen cruza con `anm_mineria` y `anh_geovisor` | 7 días |
 
 Privacidad (ANM): el nombre del titular o solicitante solo se publica si es una
 empresa (NIT); las personas naturales aparecen como «Persona natural» y nunca se
