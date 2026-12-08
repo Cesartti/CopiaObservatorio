@@ -45,6 +45,7 @@ $role = htmlspecialchars($u['role'] ?? '');
                 <a href="<?= htmlspecialchars(app_url('website/cms/fenomenos.php')) ?>" class="<?= ($cmsNav ?? '') === 'fenomenos' ? 'active' : '' ?>"><i class="fa-solid fa-cloud-sun-rain me-2"></i>Fenómenos · reportes y bomberos</a>
             <?php endif; ?>
             <?php if (auth_can('charts', false)): ?>
+                <a href="<?= htmlspecialchars(app_url('website/cms/tableros-datos.php')) ?>" class="<?= in_array($cmsNav ?? '', ['td', 'td_editor'], true) ? 'active' : '' ?>"><i class="fa-solid fa-chart-pie me-2"></i>Tableros de datos</a>
                 <a href="<?= htmlspecialchars(app_url('website/cms/tableros.php')) ?>" class="<?= ($cmsNav ?? '') === 'charts' ? 'active' : '' ?>"><i class="fa-solid fa-chart-column me-2"></i>Tableros y gráficos</a>
                 <a href="<?= htmlspecialchars(app_url('website/cms/indicators.php')) ?>" class="<?= ($cmsNav ?? '') === 'indicators' ? 'active' : '' ?>"><i class="fa-solid fa-list-check me-2"></i>Indicadores · Hoja de vida</a>
                 <a href="<?= htmlspecialchars(app_url('website/cms/indicadores-carga.php')) ?>" class="<?= ($cmsNav ?? '') === 'ind_carga' ? 'active' : '' ?>"><i class="fa-solid fa-file-arrow-up me-2"></i>Cargar / actualizar indicadores</a>

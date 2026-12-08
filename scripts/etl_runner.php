@@ -10,6 +10,9 @@
  *   php scripts/etl_runner.php --sin-correo    # no avisa por correo las alertas
  *   php scripts/etl_runner.php --probar-correo # solo manda un correo de prueba y termina
  *
+ * En las corridas generales también refresca los conjuntos de los tableros
+ * de datos que vienen de una URL o del motor ETL (td_refrescar_vencidos).
+ *
  *   php scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca
  *                                              # trabaja sobre el docroot publicado
  *
@@ -91,6 +94,17 @@ foreach ($fuentes as $f) {
             copy($a, $dest . '/' . basename($a));
         }
         echo "      semilla actualizada en data/etl/semilla/{$f}/\n";
+    }
+}
+// Conjuntos de los tableros de datos con origen URL o ETL (solo en corridas
+// generales: después de las fuentes, para tomar las capas recién descargadas).
+if ($nombres === [] && is_file(dirname($lib) . '/tableros.php')) {
+    require_once dirname($lib) . '/tableros.php';
+    $pdo = cms_pdo();
+    if ($pdo && td_tablas_listas($pdo)) {
+        foreach (td_refrescar_vencidos($pdo, $todas) as $linea) {
+            echo date('c') . '  tablero · ' . $linea . "\n";
+        }
     }
 }
 if (!in_array('--sin-correo', $args, true)) {

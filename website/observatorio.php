@@ -18,6 +18,24 @@ $cmsTableroDashSlug = $obs['cms_tablero_slug'] ?? 'principal';
 // Tablero oficial de Power BI de la dimensión (reemplaza al tablero demo del CMS).
 $pbiDashboards = is_file(__DIR__ . '/config/dashboards_powerbi.php') ? (require __DIR__ . '/config/dashboards_powerbi.php') : [];
 $pbiUrl = trim((string) ($pbiDashboards[$slug] ?? ''));
+// Tablero nativo (CMS › Tableros de datos): si está publicado y marcado para el
+// micrositio, la pestaña muestra sus categorías en lugar del Power BI.
+$tdMicrositio = null;
+if (is_file(__DIR__ . '/lib/tableros.php')) {
+    require_once __DIR__ . '/lib/tableros.php';
+    try {
+        $tdPdo = cms_pdo();
+        if ($tdPdo && td_tablas_listas($tdPdo)) {
+            td_instalar_semilla($tdPdo, $slug);
+            $tdEst = td_estructura($tdPdo, $slug);
+            if ($tdEst && (int) $tdEst['en_micrositio'] && $tdEst['categorias']) {
+                $tdMicrositio = $tdEst;
+            }
+        }
+    } catch (Throwable $e) {
+        $tdMicrositio = null;
+    }
+}
 $tableroEmbedSrc = $pdoVisit ? cms_microsite_tablero_embed_src($pdoVisit, $slug, $cmsTableroDashSlug) : null;
 $tableroCmsFull = $tableroEmbedSrc !== null
     ? cms_microsite_tablero_public_url($slug, $cmsTableroDashSlug)
@@ -831,7 +849,24 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                 <?php if (!$genderMode): /* Género usa solo los tableros Power BI */ ?>
                 <article class="content-card">
                     <h3>Tablero de datos</h3>
-                    <?php if ($pbiUrl !== ''): ?>
+                    <?php if ($tdMicrositio): ?>
+                        <p class="small text-muted mb-3"><?= htmlspecialchars($tdMicrositio['descripcion'] ?: 'Explore los datos del observatorio por categoría: cada página tiene filtros, gráficos interactivos y descarga de datos abiertos.') ?></p>
+                        <div class="row g-3">
+                            <?php foreach ($tdMicrositio['categorias'] as $tdC): $tdP0 = $tdC['paginas'][0]; ?>
+                                <div class="col-sm-6 col-lg-4">
+                                    <a class="d-flex gap-3 align-items-start h-100 p-3 rounded-3 border bg-white text-decoration-none" href="tablero.php?obs=<?= htmlspecialchars(rawurlencode($slug)) ?>&amp;cat=<?= htmlspecialchars(rawurlencode($tdC['slug'])) ?>&amp;pag=<?= htmlspecialchars(rawurlencode($tdP0['slug'])) ?>">
+                                        <span class="d-inline-grid flex-shrink-0 rounded-3" style="width:44px;height:44px;place-items:center;background:<?= htmlspecialchars($obs['color']) ?>;color:#fff"><i class="fa-solid <?= htmlspecialchars($tdC['icono']) ?>" aria-hidden="true"></i></span>
+                                        <span><b class="d-block text-body"><?= htmlspecialchars($tdC['nombre']) ?></b>
+                                            <small class="text-muted"><?= htmlspecialchars(implode(' · ', array_slice(array_column($tdC['paginas'], 'titulo'), 0, 4))) ?><?= count($tdC['paginas']) > 4 ? '…' : '' ?></small></span>
+                                    </a>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+                            <a class="btn btn-dark btn-sm" href="tablero.php?obs=<?= htmlspecialchars(rawurlencode($slug)) ?>"><i class="fa-solid fa-chart-pie me-1" aria-hidden="true"></i> Abrir el tablero completo</a>
+                            <a class="btn btn-outline-secondary btn-sm" href="api/v1/tableros.php?observatorio=<?= htmlspecialchars(rawurlencode($slug)) ?>"><i class="fa-solid fa-code me-1" aria-hidden="true"></i> Datos abiertos (API)</a>
+                        </div>
+                    <?php elseif ($pbiUrl !== ''): ?>
                         <p class="small text-muted mb-2">Tablero oficial en Power BI de la <?= htmlspecialchars($obs['name']) ?>.</p>
                         <div class="obs-tablero-embed-wrap">
                             <iframe class="obs-tablero-iframe" title="Tablero Power BI · <?= htmlspecialchars($obs['name']) ?>" src="<?= htmlspecialchars($pbiUrl) ?>" loading="lazy" allowfullscreen style="min-height:600px"></iframe>

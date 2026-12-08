@@ -76,3 +76,10 @@ website/data/etl/cache/
 
 # correo saliente (credenciales SMTP)
 website/config/correo.local.php
+
+# Tableros nativos: las semillas de Social y Género traen microdatos (violencias,
+# salud). El repositorio es público: viajan al servidor por scp, no por git.
+website/data/tableros/semilla/social.json.php
+website/data/tableros/semilla/genero.json.php
+website/data/tableros/semilla/datasets/soc_*
+website/data/tableros/semilla/datasets/gen_*

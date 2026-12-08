@@ -12,3 +12,6 @@
 *.xlsx binary
 *.woff binary
 *.woff2 binary
+
+# Semillas de tableros: guarda PHP + datos; git no debe tocar sus finales de línea
+website/data/tableros/semilla/** -text

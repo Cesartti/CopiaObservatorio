@@ -14,9 +14,9 @@
  *
  * Solo corre por línea de comandos, nunca por web.
  *
- * Uso, en el servidor y dentro del docroot:
- *     php scripts/restablecer_clave_cms.php            (lista los usuarios)
- *     php scripts/restablecer_clave_cms.php correo@dominio
+ * Uso, en el servidor (desde cualquier carpeta; busca el docroot solo):
+ *     php /opt/observatorios/repo/scripts/restablecer_clave_cms.php            (lista los usuarios)
+ *     php /opt/observatorios/repo/scripts/restablecer_clave_cms.php correo@dominio
  */
 
 if (PHP_SAPI !== 'cli') {
@@ -31,15 +31,20 @@ if (PHP_SAPI !== 'cli') {
    `config/database.local.php`, que NO se versiona y solo existe en el docroot,
    así que el script debe ejecutarse allí. */
 $candidatos = [];
-foreach ([__DIR__, dirname(__DIR__), getcwd()] as $base) {
+foreach ([getcwd(), '/var/www/html/observatorioboyaca', __DIR__, dirname(__DIR__)] as $base) {
     $candidatos[] = $base . '/config/database.php';
     $candidatos[] = $base . '/website/config/database.php';
 }
+/* Primero la configuración que tiene credenciales reales (database.local.php):
+   en el servidor el clon del repositorio (/opt/observatorios/repo) también
+   tiene config/database.php, pero sin ellas. */
 $config = null;
-foreach ($candidatos as $c) {
-    if (is_file($c)) {
-        $config = $c;
-        break;
+foreach ([true, false] as $exigirLocal) {
+    foreach ($candidatos as $c) {
+        if (is_file($c) && (!$exigirLocal || is_file(dirname($c) . '/database.local.php'))) {
+            $config = $c;
+            break 2;
+        }
     }
 }
 if ($config === null) {

@@ -21,6 +21,9 @@ api_ok([
         ['ruta' => 'api/v1/amenaza-sismica.php', 'descripcion' => 'Amenaza sísmica por municipio (PGA y nivel NSR-10, SGC) y fallas geológicas'],
         ['ruta' => 'api/v1/amenaza-sismica.php?capa={amenaza|fallas}', 'descripcion' => 'Municipios con su amenaza y fallas geológicas (GeoJSON WGS84)'],
         ['ruta' => 'api/v1/capas.php?fuente={clave}&capa={capa}', 'descripcion' => 'Cualquier capa de las fuentes gestionadas por el motor ETL'],
+        ['ruta' => 'api/v1/tableros.php', 'descripcion' => 'Tableros de datos publicados y sus conjuntos de datos (con enlaces JSON y CSV)'],
+        ['ruta' => 'api/v1/tableros.php?observatorio={slug}', 'descripcion' => 'Categorías y páginas del tablero de un observatorio'],
+        ['ruta' => 'api/v1/tableros.php?dataset={slug}[&formato=csv]', 'descripcion' => 'Filas de un conjunto de datos del tablero (JSON o CSV)'],
     ],
     'contrato' => [
         'exito' => '{"data": ..., "meta": {...}}',
