@@ -355,13 +355,12 @@ function etl_ejecutar(string $fuente, string $disparador = 'cli', bool $forzar =
         @ini_set('memory_limit', '512M');
     }
     $dir = ETL_CACHE_DIR . '/' . etl_nombre_seguro($fuente);
-    if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
-        // Sin permiso de escritura (p. ej. SELinux en el docroot): queda registrado
-        // en el catálogo para que se vea en «Estado de datos», sin reintentar cada visita.
-        $msg = 'Sin permiso de escritura en data/etl/cache; se sigue usando la copia semilla';
-        etl_marcar_fuente(cms_pdo(), $fuente, 'error', $msg, $disparador);
-
-        return ['estado' => 'error', 'registros' => 0, 'bytes' => 0, 'capas' => [], 'mensaje' => $msg];
+    if ((!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) || !is_writable($dir)) {
+        // Sin permiso de escritura (en producción el servidor web no escribe en el
+        // docroot): no es una falla de la fuente, así que no se marca como error.
+        // Las descargas las hace la tarea programada de root (etl_runner.php).
+        return ['estado' => 'sin_permiso', 'registros' => 0, 'bytes' => 0, 'capas' => [],
+            'mensaje' => 'El servidor web no puede escribir en data/etl/cache: esta fuente se actualiza con la tarea programada del servidor.'];
     }
     if (!$forzar && $disparador === 'web' && !etl_vencida($fuente)) {
         return ['estado' => 'omitida', 'registros' => 0, 'bytes' => 0, 'capas' => [], 'mensaje' => 'Caché vigente'];

@@ -36,7 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         @set_time_limit(300);
         $r = etl_ejecutar($clave, 'cms', true);
-        if ($r['estado'] === 'ok') {
+        if ($r['estado'] === 'sin_permiso') {
+            $error = $r['mensaje'];
+        } elseif ($r['estado'] === 'ok') {
             $message = 'Descarga completa: ' . number_format($r['registros'], 0, ',', '.') . ' registros en ' . ($r['segundos'] ?? '?') . ' s.';
         } elseif ($r['estado'] === 'parcial') {
             $message = 'Descarga parcial: ' . $r['mensaje'];
@@ -97,7 +99,7 @@ require __DIR__ . '/includes/header.php';
 
 <?php if (!$escribible): ?>
     <div class="alert alert-warning small">
-        <b>El servidor web no puede escribir en <code>data/etl/cache</code></b>, así que el botón «Descargar ahora» no actualiza los archivos:
+        <b>El servidor web no puede escribir en <code>data/etl/cache</code></b>, así que aquí no hay botón «Descargar ahora»:
         las descargas las hace la tarea programada del servidor (crontab de root, todos los días a las 3:15 a. m.):
         <pre class="mb-0 mt-2 small bg-light p-2 rounded">15 3 * * * php /opt/observatorios/repo/scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca &gt;&gt; /var/log/observatorios_etl.log 2&gt;&amp;1</pre>
     </div>
@@ -126,7 +128,7 @@ require __DIR__ . '/includes/header.php';
                     <td><span class="badge text-bg-<?= $color ?>"><?= $et ?></span></td>
                     <td class="text-end"><?= $f['ultimos_registros'] !== null ? number_format($f['ultimos_registros'], 0, ',', '.') : '—' ?></td>
                     <td class="text-end">
-                        <?php if ($f['gestionada'] && $puedeEjecutar): ?>
+                        <?php if ($f['gestionada'] && $puedeEjecutar && $escribible): ?>
                         <form method="post" class="d-inline" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').innerHTML='Descargando…';">
                             <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
                             <input type="hidden" name="fuente" value="<?= htmlspecialchars($f['clave']) ?>">

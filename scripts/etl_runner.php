@@ -79,10 +79,10 @@ foreach ($fuentes as $f) {
     foreach ($r['capas'] as $c => $d) {
         printf("      - %-12s %s%s\n", $c, $d['estado'], isset($d['registros']) ? ' · ' . $d['registros'] : ' · ' . ($d['mensaje'] ?? ''));
     }
-    if ($r['estado'] === 'error') {
+    if (in_array($r['estado'], ['error', 'sin_permiso'], true)) {
         $falla = true;
     }
-    if ($semilla && $r['estado'] !== 'error') {
+    if ($semilla && !in_array($r['estado'], ['error', 'sin_permiso'], true)) {
         $dest = ETL_SEMILLA_DIR . '/' . etl_nombre_seguro($f);
         if (!is_dir($dest)) {
             mkdir($dest, 0775, true);
