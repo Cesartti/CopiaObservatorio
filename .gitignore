@@ -69,3 +69,7 @@ scripts/__pycache__/
 
 # Sobrescritura local de la tarjeta de observatorios externos (no va a producción)
 website/config/observatorios_externos.local.php
+
+# Espejo del historial viejo de GitLab (232 MB). No va al repo.
+migracion-gitlab/
+website/data/etl/cache/

@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * API v1 · índice de recursos disponibles.
+ */
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/_respuesta.php';
+
+api_ok([
+    'recursos' => [
+        ['ruta' => 'api/v1/fuentes.php', 'descripcion' => 'Catálogo de fuentes de datos y estado de su última descarga'],
+        ['ruta' => 'api/v1/hidrocarburos.php', 'descripcion' => 'Resumen de hidrocarburos en Boyacá (ANH)'],
+        ['ruta' => 'api/v1/hidrocarburos.php?capa={areas|pozos|sismica2d|sismica3d|rezumaderos}', 'descripcion' => 'Capas GeoJSON WGS84 recortadas a Boyacá'],
+    ],
+    'contrato' => [
+        'exito' => '{"data": ..., "meta": {...}}',
+        'error' => '{"error": {"code", "message", "details"}}',
+    ],
+], [], 3600);

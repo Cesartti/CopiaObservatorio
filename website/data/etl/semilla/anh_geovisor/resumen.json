@@ -1,0 +1,106 @@
+{
+    "fuente": "Agencia Nacional de Hidrocarburos (ANH)",
+    "visor": "https://geovisor.anh.gov.co/",
+    "generado": "2026-12-08T10:33:39-05:00",
+    "estado": "ok",
+    "capas": {
+        "areas": {
+            "titulo": "Áreas del mapa de tierras",
+            "registros": 29,
+            "estado": "ok",
+            "servicio": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_TIERRAS_EGDB_ATTACH/MapServer/0"
+        },
+        "pozos": {
+            "titulo": "Pozos",
+            "registros": 2717,
+            "estado": "ok",
+            "servicio": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/1"
+        },
+        "sismica2d": {
+            "titulo": "Sísmica 2D",
+            "registros": 406,
+            "estado": "ok",
+            "servicio": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/2"
+        },
+        "sismica3d": {
+            "titulo": "Sísmica 3D",
+            "registros": 19,
+            "estado": "ok",
+            "servicio": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/3"
+        },
+        "rezumaderos": {
+            "titulo": "Rezumaderos",
+            "registros": 93,
+            "estado": "ok",
+            "servicio": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/0"
+        }
+    },
+    "indicadores": {
+        "pozos": 2717,
+        "municipios_con_pozos": 25,
+        "areas": 29,
+        "areas_produccion": 11,
+        "areas_exploracion": 10,
+        "areas_disponibles": 2,
+        "sismica2d_lineas": 406,
+        "sismica2d_km": 6818,
+        "sismica3d_programas": 19,
+        "rezumaderos": 93
+    },
+    "areas_por_estado": {
+        "PRODUCCION": 11,
+        "EXPLORACION": 10,
+        "EVALUACION": 3,
+        "ESTUDIO ANH": 2,
+        "AMBIENTAL": 1,
+        "BASAMENTO CRISTALINO": 1,
+        "SIN ASIGNAR": 1
+    },
+    "areas_por_clasificacion": {
+        "ASIGNADA": 24,
+        "RESERVADA": 3,
+        "DISPONIBLE": 2
+    },
+    "areas_por_cuenca": {
+        "VMM": 12,
+        "COR": 11,
+        "LLA": 3,
+        "NO APLICA": 3
+    },
+    "operadores": {
+        "ECOPETROL S.A.": 9,
+        "AGENCIA NACIONAL DE HIDROCARBUROS": 5,
+        "NIKOIL ENERGY CORP": 3,
+        "COMTROL COLOMBIA S A": 2,
+        "PAREX RESOURCES (COLOMBIA) AG": 2,
+        "TPL COLOMBIA LTD SUCURSAL COLOMBIA": 2,
+        "HOCOL S.A.": 1,
+        "MANSAROVAR ENERGY COLOMBIA LTD": 1,
+        "LAS QUINCHAS RESOURCES CORP": 1,
+        "MAUREL AND PROM COLOMBIA B.V.": 1
+    },
+    "pozos_por_municipio": {
+        "PUERTO BOYACÁ": 2640,
+        "CORRALES": 23,
+        "TÓPAGA": 16,
+        "PAYA": 7,
+        "SAN LUIS DE GACENO": 7,
+        "CAMPOHERMOSO": 2,
+        "VENTAQUEMADA": 2,
+        "PESCA": 2,
+        "TUNJA": 2,
+        "BELÉN": 1,
+        "CHIVATÁ": 1,
+        "TOTA": 1,
+        "IZA": 1,
+        "SOGAMOSO": 1,
+        "SAMACÁ": 1
+    },
+    "pozos_por_cuenca": {
+        "VALLE MEDIO DEL MAGDALENA": 2641,
+        "CORDILLERA-ORIENTAL": 63,
+        "LLANOS ORIENTALES": 8,
+        "CORDILLERA ORIENTAL": 5
+    },
+    "nota": "Áreas, líneas sísmicas y programas 3D que tocan el territorio de Boyacá, aunque parte de ellos esté en departamentos vecinos. Pozos y rezumaderos se asignan al municipio donde cae el punto."
+}

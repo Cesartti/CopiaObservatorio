@@ -19,6 +19,6 @@ La modernización se plantea en **dos velocidades**:
 1. Migrar noticias/documentos/datasets reales a tablas SQL.
 2. Conectar formularios de administración (CRUD + workflow).
 3. Unificar diseño de todas las páginas legadas a componentes del nuevo sistema.
-4. Integrar ETL para actualización automatizada de series.
+4. Integrar ETL para actualización automatizada de series. *(En marcha desde dic-2026: motor ETL, catálogo de fuentes y API v1 — ver `docs/modernizacion/fase4-etl-api-datos-abiertos.md`.)*
 5. Habilitar mapas territoriales y filtros avanzados por municipio/provincia.
 6. Fortalecer seguridad (CSRF, rate limit, política de contraseñas, recuperación segura).

@@ -1,0 +1,86 @@
+<?php
+
+/**
+ * Ejecutor de línea de comandos del motor ETL (website/lib/etl.php).
+ *
+ *   php scripts/etl_runner.php                 # todas las fuentes vencidas
+ *   php scripts/etl_runner.php anh_geovisor    # una fuente, aunque no esté vencida
+ *   php scripts/etl_runner.php --todas         # todas, aunque no estén vencidas
+ *   php scripts/etl_runner.php --semilla       # además copia el resultado a data/etl/semilla
+ *
+ *   php scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca
+ *                                              # trabaja sobre el docroot publicado
+ *
+ * Programación sugerida en el servidor (crontab de root, todos los días 3:15 a. m.):
+ *   15 3 * * * php /opt/observatorios/repo/scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca >> /var/log/observatorios_etl.log 2>&1
+ *
+ * Código de salida: 0 si todo salió bien, 1 si alguna fuente quedó en error.
+ */
+
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+// --sitio=/ruta/al/docroot hace que lea y escriba en la copia publicada del
+// sitio (en producción el repositorio y el docroot son carpetas distintas).
+$sitio = null;
+foreach ($argv as $a) {
+    if (str_starts_with($a, '--sitio=')) {
+        $sitio = rtrim(substr($a, 8), '/\\');
+    }
+}
+$lib = null;
+foreach ($sitio ? [$sitio . '/lib/etl.php'] : [__DIR__ . '/../website/lib/etl.php'] as $p) {
+    if (is_file($p)) {
+        $lib = $p;
+        break;
+    }
+}
+if (!$lib) {
+    fwrite(STDERR, "No se encontró lib/etl.php\n");
+    exit(1);
+}
+date_default_timezone_set('America/Bogota');
+require_once $lib;
+
+$args = array_slice($argv, 1);
+$todas = in_array('--todas', $args, true);
+$semilla = in_array('--semilla', $args, true);
+$nombres = array_values(array_filter($args, fn ($a) => !str_starts_with($a, '--')));
+
+$fuentes = $nombres ?: array_keys(etl_fuentes_codigo());
+$falla = false;
+foreach ($fuentes as $f) {
+    $forzar = $todas || $nombres !== [];
+    if (!$forzar && !etl_vencida($f)) {
+        echo date('c') . "  {$f}: caché vigente, no se descarga\n";
+        continue;
+    }
+    $r = etl_ejecutar($f, 'cli', true);
+    printf("%s  %s: %s · %d registros · %s KB · %s s%s\n",
+        date('c'), $f, strtoupper($r['estado']), $r['registros'], number_format($r['bytes'] / 1024, 0, ',', '.'),
+        $r['segundos'] ?? '?', $r['mensaje'] !== '' ? ' · ' . $r['mensaje'] : '');
+    foreach ($r['capas'] as $c => $d) {
+        printf("      - %-12s %s%s\n", $c, $d['estado'], isset($d['registros']) ? ' · ' . $d['registros'] : ' · ' . ($d['mensaje'] ?? ''));
+    }
+    if ($r['estado'] === 'error') {
+        $falla = true;
+    }
+    if ($semilla && $r['estado'] !== 'error') {
+        $dest = ETL_SEMILLA_DIR . '/' . etl_nombre_seguro($f);
+        if (!is_dir($dest)) {
+            mkdir($dest, 0775, true);
+        }
+        foreach (glob(ETL_CACHE_DIR . '/' . etl_nombre_seguro($f) . '/*.{geojson,json}', GLOB_BRACE) ?: [] as $a) {
+            if (basename($a) === 'recorte.json') { // el contorno ya va en limite.geojson
+                continue;
+            }
+            copy($a, $dest . '/' . basename($a));
+        }
+        echo "      semilla actualizada en data/etl/semilla/{$f}/\n";
+    }
+}
+exit($falla ? 1 : 0);

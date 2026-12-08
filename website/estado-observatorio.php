@@ -5,6 +5,9 @@ $pageDescription = 'Catálogo de indicadores disponibles en la Red de Observator
 $themeColor = '#0b2744';
 $themeAccent = '#23a9b8';
 include 'include/site-header.php';
+require_once __DIR__ . '/lib/etl.php';
+$etlFuentes = etl_estado_fuentes();
+$etlObs = ['economico' => 'Económico', 'social' => 'Social', 'ambiente' => 'Ambiental', 'cti' => 'CTeI', 'genero' => 'Género'];
 ?>
 <style>
     .estado{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a}
@@ -35,6 +38,14 @@ include 'include/site-header.php';
     .ind-card .ic-id{margin-left:auto;background:#f1f5f9;color:#475569;border-radius:6px;padding:.05rem .4rem;font-size:.7rem}
     .estado-empty{grid-column:1/-1;text-align:center;color:#64748b;border:1px dashed #e2e8f0;background:#fafafa;border-radius:14px;padding:2.5rem}
     .estado-count{color:#5d6b80;font-size:.9rem;margin-bottom:.75rem}
+    .fuentes{background:#fff;border:1px solid #e7ecf3;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 8px 22px rgba(2,6,23,.05);margin-bottom:1.5rem}
+    .fuentes h2{font-size:1.1rem;font-weight:800;color:#0b2744;margin:0 0 .2rem}
+    .fuentes p{font-size:.85rem;color:#5d6b80;margin:0 0 .8rem}
+    .fuentes table{font-size:.85rem;margin:0}
+    .fuentes th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700}
+    .fte-estado{display:inline-block;border-radius:999px;padding:.1rem .55rem;font-size:.72rem;font-weight:700}
+    .fte-ok{background:#dcfce7;color:#166534}.fte-parcial{background:#fef3c7;color:#92400e}
+    .fte-error{background:#fee2e2;color:#991b1b}.fte-modulo{background:#e0f2fe;color:#075985}
 </style>
 
 <div class="estado">
@@ -55,6 +66,40 @@ include 'include/site-header.php';
                 <div class="stat-card" style="--c:#1847b7"><div class="n" id="stCti">—</div><div class="l">CTI</div></div>
                 <div class="stat-card" style="--c:#7d2d91"><div class="n" id="stGen">—</div><div class="l">Género</div></div>
             </div>
+
+            <?php if ($etlFuentes): ?>
+            <section class="fuentes" aria-labelledby="fuentesTitulo">
+                <h2 id="fuentesTitulo"><i class="fa-solid fa-arrows-rotate me-1" aria-hidden="true"></i> Fuentes que se actualizan solas</h2>
+                <p>Datos que el portal descarga de forma automática de entidades nacionales e internacionales. Catálogo abierto en <a href="api/v1/fuentes.php">api/v1/fuentes.php</a>.</p>
+                <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead><tr><th>Fuente</th><th>Entidad</th><th>Observatorio</th><th>Cada</th><th>Estado</th></tr></thead>
+                    <tbody>
+                    <?php foreach ($etlFuentes as $f):
+                        $cada = $f['frecuencia_horas'] >= 24 ? round($f['frecuencia_horas'] / 24) . ' d' : $f['frecuencia_horas'] . ' h';
+                        if ($f['gestionada']) {
+                            $est = (string) ($f['ultimo_estado'] ?? '');
+                            $clase = in_array($est, ['ok', 'parcial', 'error'], true) ? 'fte-' . $est : 'fte-modulo';
+                            $al = $f['datos_al'] ?? $f['ultimo_exito'] ?? null;
+                            $txt = ($est === 'ok' ? 'Al día' : ($est === 'parcial' ? 'Parcial' : ($est === 'error' ? 'Con error' : 'Pendiente')))
+                                . ($al ? ' · ' . date('d/m/Y', strtotime((string) $al)) : '');
+                        } else {
+                            $clase = 'fte-modulo';
+                            $txt = 'En línea';
+                        } ?>
+                        <tr>
+                            <td><b><?= htmlspecialchars((string) $f['nombre']) ?></b></td>
+                            <td><?= htmlspecialchars((string) $f['entidad']) ?></td>
+                            <td><?= htmlspecialchars($etlObs[$f['observatorio'] ?? ''] ?? 'Red') ?></td>
+                            <td><?= htmlspecialchars($cada) ?></td>
+                            <td><span class="fte-estado <?= $clase ?>"><?= htmlspecialchars($txt) ?></span></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+                </div>
+            </section>
+            <?php endif; ?>
 
             <div class="estado-controls">
                 <div class="dim-filter" id="dimFilter" role="group" aria-label="Filtrar por dimensión">
