@@ -17,6 +17,9 @@ api_ok([
         ['ruta' => 'api/v1/mineria.php?capa={titulos|solicitudes}', 'descripcion' => 'Títulos y solicitudes mineras (GeoJSON WGS84, sin datos personales)'],
         ['ruta' => 'api/v1/areas-protegidas.php', 'descripcion' => 'Áreas protegidas en Boyacá (RUNAP) y su superposición con títulos mineros y bloques de hidrocarburos'],
         ['ruta' => 'api/v1/areas-protegidas.php?capa=areas', 'descripcion' => 'Polígonos de las áreas protegidas (GeoJSON WGS84)'],
+        ['ruta' => 'api/v1/areas-protegidas.php?capa=paramos', 'descripcion' => 'Páramos delimitados con territorio en Boyacá (GeoJSON WGS84)'],
+        ['ruta' => 'api/v1/amenaza-sismica.php', 'descripcion' => 'Amenaza sísmica por municipio (PGA y nivel NSR-10, SGC) y fallas geológicas'],
+        ['ruta' => 'api/v1/amenaza-sismica.php?capa={amenaza|fallas}', 'descripcion' => 'Municipios con su amenaza y fallas geológicas (GeoJSON WGS84)'],
         ['ruta' => 'api/v1/capas.php?fuente={clave}&capa={capa}', 'descripcion' => 'Cualquier capa de las fuentes gestionadas por el motor ETL'],
     ],
     'contrato' => [

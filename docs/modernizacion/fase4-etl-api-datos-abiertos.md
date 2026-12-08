@@ -104,12 +104,20 @@ Hallazgos técnicos del RUNAP: el servidor (ArcGIS 10.51) responde 403 a cliente
 se pide Esri JSON y `etl_esri_a_geojson()` lo convierte (anillos horarios = exteriores, huecos al exterior que los contiene).
 El motor sube `memory_limit` a 512 MB durante la corrida.
 
+## Cuarta entrega (8-dic-2026): páramos, amenaza sísmica y avisos por correo
+
+| Pieza | Qué quedó |
+|---|---|
+| Páramos delimitados | Nueva capa `paramos` de `pnn_runap`, desde la cuenta oficial de datos abiertos del Ministerio de Ambiente en ArcGIS Online (`services6.arcgis.com/hxAwRYAu9QHliJ8T/.../Páramos_Delimitados/FeatureServer/0`; el servidor propio `sig.minambiente.gov.co` respondía 503). Las partes de cada complejo se unen por código. 7 complejos con territorio en Boyacá (≈453.000 ha, 76 municipios); 44 títulos mineros vigentes (≈6.341 ha) y 1 bloque de hidrocarburos (Muisca) se superponen con ellos. El páramo de Pisba no figura en la capa oficial. Se ven en la pestaña, ahora «Áreas protegidas y páramos». |
+| Amenaza sísmica y fallas (SGC) | Fuente `sgc_amenazas` (mensual, migración 043): PGA y nivel NSR-10 por municipio del Modelo Nacional de Amenaza Sísmica (un punto por cabecera, publicado como polígono del municipio) y 319 fallas del Mapa Geológico de Colombia 2015 (≈2.493 km dentro de Boyacá). 82 municipios en amenaza alta y 41 intermedia; PGA de 150 a 370 gal. Pestaña «Amenaza sísmica» en Medio Ambiente y `api/v1/amenaza-sismica.php`. |
+| Avisos por correo | `lib/correo.php` (SMTP sin dependencias, TLS implícito o STARTTLS, certificado verificado) y `etl_avisar_alertas()`: después de cada corrida del cron avisa las alertas nuevas, las fuentes recuperadas y un recordatorio semanal si siguen sin resolverse. Configuración privada en `config/correo.local.php` (no se versiona; plantilla `config/correo.local.php.example`). Probado contra un servidor SMTP falso local; **en producción falta crear el archivo con una cuenta**. Prueba: `php scripts/etl_runner.php --probar-correo --sitio=…`. |
+| Asistente | 428 fichas en `api/v1/conocimiento.php` (antes 294): 9 de páramos y 125 de amenaza sísmica (resumen, fallas y una por municipio). |
+| Descartado | Área potencial disponible de la ANH (`GDB_Area_Potencial_Disponible`): son polígonos de cuenca para CO₂ y geotermia más círculos sin atributos; no aporta a escala departamental. |
+
 ## Pendiente
 
-1. ~~Programar la corrida diaria~~ **Hecho el 8 de diciembre de 2026.** Crontab de root en el servidor:
-   `15 3 * * * php /opt/observatorios/repo/scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca >> /var/log/observatorios_etl.log 2>&1`
-   Primera corrida en producción: ANH 3.264 registros (7,1 s) y ANM 1.924 (3,2 s), ambas `ok`. La semilla del repositorio
-   sigue siendo el respaldo si una corrida falla; para refrescarla: `php scripts/etl_runner.php --todas --semilla` en local y commit.
-2. Envío de alertas por correo, cuando el sitio tenga un módulo de correo (SMTP institucional).
-3. Más capas: área potencial disponible de la ANH, amenaza sísmica y geología del SGC (`srvags.sgc.gov.co`), predios del IGAC.
-4. ~~Cruce con áreas protegidas~~ hecho (tercera entrega). Falta el cruce con **páramos delimitados** (MinAmbiente; su servidor `sig.minambiente.gov.co` respondía 503 el 8-dic-2026).
+1. ~~Programar la corrida diaria~~ hecho el 8-dic-2026 (crontab de root, 3:15 a. m.).
+2. ~~Avisos por correo~~ módulo listo; falta crear `config/correo.local.php` en el servidor con una cuenta SMTP (contraseña de aplicación) y correr `--probar-correo`.
+3. ~~Más capas~~ páramos y amenaza sísmica hechos; quedan predios del IGAC y geología por unidades si se necesitan.
+4. ~~Cruces con áreas protegidas y páramos~~ hechos.
+5. Asistente: el modelo de búsqueda (all-MiniLM-L6-v2, inglés) recupera mal preguntas generales en español; conviene uno multilingüe.

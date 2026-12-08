@@ -73,3 +73,6 @@ website/config/observatorios_externos.local.php
 # Espejo del historial viejo de GitLab (232 MB). No va al repo.
 migracion-gitlab/
 website/data/etl/cache/
+
+# correo saliente (credenciales SMTP)
+website/config/correo.local.php

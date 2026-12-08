@@ -7,6 +7,8 @@
  *   php scripts/etl_runner.php anh_geovisor    # una fuente, aunque no esté vencida
  *   php scripts/etl_runner.php --todas         # todas, aunque no estén vencidas
  *   php scripts/etl_runner.php --semilla       # además copia el resultado a data/etl/semilla
+ *   php scripts/etl_runner.php --sin-correo    # no avisa por correo las alertas
+ *   php scripts/etl_runner.php --probar-correo # solo manda un correo de prueba y termina
  *
  *   php scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca
  *                                              # trabaja sobre el docroot publicado
@@ -47,6 +49,14 @@ date_default_timezone_set('America/Bogota');
 require_once $lib;
 
 $args = array_slice($argv, 1);
+if (in_array('--probar-correo', $args, true)) {
+    require_once dirname($lib) . '/correo.php';
+    $error = correo_enviar('Prueba de correo · Red de Observatorios de Boyacá',
+        "Este es un correo de prueba del motor de datos de la Red de Observatorios de Boyacá.\n\n"
+        . "Si lo recibe, las alertas de fuentes de datos llegarán a esta dirección.\n\nMensaje automático; no responda.");
+    echo $error === '' ? "Correo de prueba enviado.\n" : "No se pudo enviar: {$error}\n";
+    exit($error === '' ? 0 : 1);
+}
 $todas = in_array('--todas', $args, true);
 $semilla = in_array('--semilla', $args, true);
 $nombres = array_values(array_filter($args, fn ($a) => !str_starts_with($a, '--')));
@@ -82,5 +92,8 @@ foreach ($fuentes as $f) {
         }
         echo "      semilla actualizada en data/etl/semilla/{$f}/\n";
     }
+}
+if (!in_array('--sin-correo', $args, true)) {
+    echo date('c') . '  correo: ' . etl_avisar_alertas() . "\n";
 }
 exit($falla ? 1 : 0);

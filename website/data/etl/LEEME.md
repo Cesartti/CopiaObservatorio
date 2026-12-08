@@ -18,7 +18,8 @@ Carpeta de trabajo del motor ETL (`website/lib/etl.php`).
 |---|---|---|---|
 | `anh_geovisor` | Agencia Nacional de Hidrocarburos | `areas`, `pozos`, `sismica2d`, `sismica3d`, `rezumaderos` (+ `limite`) | 24 h |
 | `anm_mineria` | Agencia Nacional de Minería | `titulos`, `solicitudes` (+ `limite`) | 24 h |
-| `pnn_runap` | Parques Nacionales Naturales (RUNAP) | `areas` (+ `limite`); el resumen cruza con `anm_mineria` y `anh_geovisor` | 7 días |
+| `pnn_runap` | Parques Nacionales Naturales (RUNAP) y Minambiente (páramos) | `areas`, `paramos` (+ `limite`); el resumen cruza con `anm_mineria` y `anh_geovisor` | 7 días |
+| `sgc_amenazas` | Servicio Geológico Colombiano | `amenaza` (municipios), `fallas` (+ `limite`) | 30 días |
 
 Privacidad (ANM): el nombre del titular o solicitante solo se publica si es una
 empresa (NIT); las personas naturales aparecen como «Persona natural» y nunca se
@@ -72,3 +73,10 @@ filas, marcadas `tipo_precio = 'etl'`).
 - Escritura atómica (archivo temporal + `rename`).
 - Tres intentos por petición con espera creciente; TLS siempre verificado.
 - Si una capa falla, la corrida queda `parcial` y el sitio sigue mostrando la última copia buena.
+
+## Avisos por correo
+
+Después de cada corrida, `scripts/etl_runner.php` llama a `etl_avisar_alertas()`. Solo
+envía si existe `config/correo.local.php` (no versionado; ver la plantilla `.example`).
+El estado de lo ya avisado queda en `cache/alertas_avisadas.json`. `--sin-correo` lo
+omite y `--probar-correo` manda un correo de prueba.

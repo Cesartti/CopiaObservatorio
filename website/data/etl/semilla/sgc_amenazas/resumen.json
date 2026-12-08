@@ -1,0 +1,1036 @@
+{
+    "fuente": "Servicio Geológico Colombiano (SGC)",
+    "visor": "https://amenazasismica.sgc.gov.co/",
+    "generado": "2026-12-08T11:51:27-05:00",
+    "estado": "ok",
+    "capas": {
+        "amenaza": {
+            "titulo": "Amenaza sísmica por municipio (PGA, Modelo Nacional 2018)",
+            "registros": 123,
+            "estado": "ok",
+            "servicio": "https://srvags.sgc.gov.co/arcgis/rest/services/Amenaza_Sismica/Mapa_Amenaza_Sismica_Nacional_PGA475/MapServer/0"
+        },
+        "fallas": {
+            "titulo": "Fallas geológicas (Mapa Geológico de Colombia 2015)",
+            "registros": 319,
+            "estado": "ok",
+            "servicio": "https://srvags.sgc.gov.co/arcgis/rest/services/Mapa_Geologico_Colombia_2015/Mapa_Geologico_Colombia_2015/MapServer/18"
+        }
+    },
+    "indicadores": {
+        "municipios": 123,
+        "municipios_amenaza_alta": 82,
+        "municipios_amenaza_intermedia": 41,
+        "municipios_amenaza_baja": 0,
+        "pga475_max": 370,
+        "pga475_min": 150,
+        "fallas": 319,
+        "fallas_km": 2493,
+        "fallas_con_nombre": 51
+    },
+    "municipios": [
+        {
+            "municipio": "Campohermoso",
+            "dane": "15135",
+            "nivel": "Alta",
+            "pga475": 370,
+            "aa": 0.3,
+            "av": 0.25
+        },
+        {
+            "municipio": "Páez",
+            "dane": "15514",
+            "nivel": "Alta",
+            "pga475": 370,
+            "aa": 0.3,
+            "av": 0.25
+        },
+        {
+            "municipio": "Aquitania",
+            "dane": "15047",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Berbeo",
+            "dane": "15090",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Chivor",
+            "dane": "15236",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Labranza Grande",
+            "dane": "15377",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.3,
+            "av": 0.25
+        },
+        {
+            "municipio": "Macanal",
+            "dane": "15425",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Miraflores",
+            "dane": "15455",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Pajarito",
+            "dane": "15518",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.3,
+            "av": 0.25
+        },
+        {
+            "municipio": "Paya",
+            "dane": "15533",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.35,
+            "av": 0.25
+        },
+        {
+            "municipio": "Pisba",
+            "dane": "15550",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.3,
+            "av": 0.25
+        },
+        {
+            "municipio": "San Eduardo",
+            "dane": "15660",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "San Luis de Gaceno",
+            "dane": "15667",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.35,
+            "av": 0.3
+        },
+        {
+            "municipio": "Santa María",
+            "dane": "15690",
+            "nivel": "Alta",
+            "pga475": 360,
+            "aa": 0.3,
+            "av": 0.25
+        },
+        {
+            "municipio": "Almeida",
+            "dane": "15022",
+            "nivel": "Alta",
+            "pga475": 350,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Chita",
+            "dane": "15183",
+            "nivel": "Alta",
+            "pga475": 350,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Cubará",
+            "dane": "15223",
+            "nivel": "Alta",
+            "pga475": 340,
+            "aa": 0.3,
+            "av": 0.3
+        },
+        {
+            "municipio": "Garagoa",
+            "dane": "15299",
+            "nivel": "Alta",
+            "pga475": 340,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Mongua",
+            "dane": "15464",
+            "nivel": "Alta",
+            "pga475": 340,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Somondoco",
+            "dane": "15761",
+            "nivel": "Alta",
+            "pga475": 340,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Zetaquirá",
+            "dane": "15897",
+            "nivel": "Alta",
+            "pga475": 340,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Cuìtiva",
+            "dane": "15226",
+            "nivel": "Alta",
+            "pga475": 330,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Guayatá",
+            "dane": "15325",
+            "nivel": "Alta",
+            "pga475": 330,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Monguì",
+            "dane": "15466",
+            "nivel": "Alta",
+            "pga475": 330,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tota",
+            "dane": "15822",
+            "nivel": "Alta",
+            "pga475": 330,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Gameza",
+            "dane": "15296",
+            "nivel": "Alta",
+            "pga475": 320,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Guateque",
+            "dane": "15322",
+            "nivel": "Alta",
+            "pga475": 320,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Jericó",
+            "dane": "15368",
+            "nivel": "Alta",
+            "pga475": 320,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Sutatenza",
+            "dane": "15778",
+            "nivel": "Alta",
+            "pga475": 320,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tópaga",
+            "dane": "15820",
+            "nivel": "Alta",
+            "pga475": 320,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Güicán",
+            "dane": "15332",
+            "nivel": "Alta",
+            "pga475": 310,
+            "aa": 0.3,
+            "av": 0.3
+        },
+        {
+            "municipio": "Iza",
+            "dane": "15362",
+            "nivel": "Alta",
+            "pga475": 310,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Socotá",
+            "dane": "15755",
+            "nivel": "Alta",
+            "pga475": 310,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Tenza",
+            "dane": "15798",
+            "nivel": "Alta",
+            "pga475": 310,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Chinavita",
+            "dane": "15172",
+            "nivel": "Alta",
+            "pga475": 300,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "El Cocuy",
+            "dane": "15244",
+            "nivel": "Alta",
+            "pga475": 300,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Pachavita",
+            "dane": "15511",
+            "nivel": "Alta",
+            "pga475": 300,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Rondón",
+            "dane": "15621",
+            "nivel": "Alta",
+            "pga475": 300,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "La Capilla",
+            "dane": "15380",
+            "nivel": "Alta",
+            "pga475": 290,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Pesca",
+            "dane": "15542",
+            "nivel": "Alta",
+            "pga475": 290,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Socha",
+            "dane": "15757",
+            "nivel": "Alta",
+            "pga475": 290,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Corrales",
+            "dane": "15215",
+            "nivel": "Alta",
+            "pga475": 280,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Panqueba",
+            "dane": "15522",
+            "nivel": "Alta",
+            "pga475": 280,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Sogamoso",
+            "dane": "15759",
+            "nivel": "Alta",
+            "pga475": 280,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tasco",
+            "dane": "15790",
+            "nivel": "Alta",
+            "pga475": 280,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Firavitoba",
+            "dane": "15272",
+            "nivel": "Alta",
+            "pga475": 270,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "La Victoria",
+            "dane": "15401",
+            "nivel": "Intermedia",
+            "pga475": 270,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Otanche",
+            "dane": "15507",
+            "nivel": "Intermedia",
+            "pga475": 270,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Quípama",
+            "dane": "15580",
+            "nivel": "Intermedia",
+            "pga475": 270,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "San Pablo de Borbur",
+            "dane": "15681",
+            "nivel": "Intermedia",
+            "pga475": 270,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Betéitiva",
+            "dane": "15092",
+            "nivel": "Alta",
+            "pga475": 260,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Briceño",
+            "dane": "15106",
+            "nivel": "Intermedia",
+            "pga475": 260,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Muzo",
+            "dane": "15480",
+            "nivel": "Intermedia",
+            "pga475": 260,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Pauna",
+            "dane": "15531",
+            "nivel": "Intermedia",
+            "pga475": 260,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Paz de Río",
+            "dane": "15537",
+            "nivel": "Alta",
+            "pga475": 260,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tununguá",
+            "dane": "15832",
+            "nivel": "Intermedia",
+            "pga475": 260,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Busbanzá",
+            "dane": "15114",
+            "nivel": "Alta",
+            "pga475": 250,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "La Uvita",
+            "dane": "15403",
+            "nivel": "Alta",
+            "pga475": 250,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Maripí",
+            "dane": "15442",
+            "nivel": "Intermedia",
+            "pga475": 250,
+            "aa": 0.2,
+            "av": 0.15
+        },
+        {
+            "municipio": "Nobsa",
+            "dane": "15491",
+            "nivel": "Alta",
+            "pga475": 250,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Coper",
+            "dane": "15212",
+            "nivel": "Intermedia",
+            "pga475": 240,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Guacamayas",
+            "dane": "15317",
+            "nivel": "Alta",
+            "pga475": 240,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "San José de Pare",
+            "dane": "15664",
+            "nivel": "Intermedia",
+            "pga475": 240,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Sativasur",
+            "dane": "15723",
+            "nivel": "Alta",
+            "pga475": 240,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Boavita",
+            "dane": "15097",
+            "nivel": "Alta",
+            "pga475": 230,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "El Espino",
+            "dane": "15248",
+            "nivel": "Alta",
+            "pga475": 230,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "San Mateo",
+            "dane": "15673",
+            "nivel": "Alta",
+            "pga475": 230,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Buenavista",
+            "dane": "15109",
+            "nivel": "Intermedia",
+            "pga475": 220,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Ciénega",
+            "dane": "15189",
+            "nivel": "Alta",
+            "pga475": 220,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Saboyá",
+            "dane": "15632",
+            "nivel": "Intermedia",
+            "pga475": 220,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Santana",
+            "dane": "15686",
+            "nivel": "Intermedia",
+            "pga475": 220,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Sativanorte",
+            "dane": "15720",
+            "nivel": "Alta",
+            "pga475": 220,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tibasosa",
+            "dane": "15806",
+            "nivel": "Alta",
+            "pga475": 220,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Caldas",
+            "dane": "15131",
+            "nivel": "Intermedia",
+            "pga475": 210,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Chiquinquirá",
+            "dane": "15176",
+            "nivel": "Intermedia",
+            "pga475": 210,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Floresta",
+            "dane": "15276",
+            "nivel": "Alta",
+            "pga475": 210,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Moniquira",
+            "dane": "15469",
+            "nivel": "Intermedia",
+            "pga475": 210,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Toca",
+            "dane": "15814",
+            "nivel": "Alta",
+            "pga475": 210,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Umbita",
+            "dane": "15842",
+            "nivel": "Alta",
+            "pga475": 210,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Chiscas",
+            "dane": "15180",
+            "nivel": "Alta",
+            "pga475": 200,
+            "aa": 0.25,
+            "av": 0.3
+        },
+        {
+            "municipio": "Chitaraque",
+            "dane": "15185",
+            "nivel": "Intermedia",
+            "pga475": 200,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Ramiriquí",
+            "dane": "15599",
+            "nivel": "Alta",
+            "pga475": 200,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Siachoque",
+            "dane": "15740",
+            "nivel": "Alta",
+            "pga475": 200,
+            "aa": 0.15,
+            "av": 0.25
+        },
+        {
+            "municipio": "Susacón",
+            "dane": "15774",
+            "nivel": "Alta",
+            "pga475": 200,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tibana",
+            "dane": "15804",
+            "nivel": "Alta",
+            "pga475": 200,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Togüí",
+            "dane": "15816",
+            "nivel": "Intermedia",
+            "pga475": 200,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Viracachá",
+            "dane": "15879",
+            "nivel": "Alta",
+            "pga475": 200,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Jenesano",
+            "dane": "15367",
+            "nivel": "Alta",
+            "pga475": 190,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Puerto Boyacá",
+            "dane": "15572",
+            "nivel": "Intermedia",
+            "pga475": 190,
+            "aa": 0.15,
+            "av": 0.15
+        },
+        {
+            "municipio": "Soatá",
+            "dane": "15753",
+            "nivel": "Alta",
+            "pga475": 190,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Belén",
+            "dane": "15087",
+            "nivel": "Alta",
+            "pga475": 180,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Duitama",
+            "dane": "15238",
+            "nivel": "Alta",
+            "pga475": 180,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Santa Rosa de Viterbo",
+            "dane": "15693",
+            "nivel": "Alta",
+            "pga475": 180,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tutazá",
+            "dane": "15839",
+            "nivel": "Alta",
+            "pga475": 180,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Boyacá",
+            "dane": "15104",
+            "nivel": "Intermedia",
+            "pga475": 170,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Cerinza",
+            "dane": "15162",
+            "nivel": "Alta",
+            "pga475": 170,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Chivatá",
+            "dane": "15187",
+            "nivel": "Alta",
+            "pga475": 170,
+            "aa": 0.15,
+            "av": 0.25
+        },
+        {
+            "municipio": "Covarachia",
+            "dane": "15218",
+            "nivel": "Alta",
+            "pga475": 170,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Gachantivá",
+            "dane": "15293",
+            "nivel": "Intermedia",
+            "pga475": 170,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Nuevo Colón",
+            "dane": "15494",
+            "nivel": "Intermedia",
+            "pga475": 170,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Paipa",
+            "dane": "15516",
+            "nivel": "Alta",
+            "pga475": 170,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Santa Sofía",
+            "dane": "15696",
+            "nivel": "Intermedia",
+            "pga475": 170,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Soracá",
+            "dane": "15764",
+            "nivel": "Alta",
+            "pga475": 170,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Tipacoque",
+            "dane": "15810",
+            "nivel": "Alta",
+            "pga475": 170,
+            "aa": 0.25,
+            "av": 0.25
+        },
+        {
+            "municipio": "Turmequé",
+            "dane": "15835",
+            "nivel": "Intermedia",
+            "pga475": 170,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Combita",
+            "dane": "15204",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Cucaita",
+            "dane": "15224",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Motavita",
+            "dane": "15476",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Oicata",
+            "dane": "15500",
+            "nivel": "Alta",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Samacá",
+            "dane": "15646",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Sotaquirá",
+            "dane": "15763",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Sutamarchàn",
+            "dane": "15776",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Tunja",
+            "dane": "15001",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Tuta",
+            "dane": "15837",
+            "nivel": "Alta",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.25
+        },
+        {
+            "municipio": "Ventaquemada",
+            "dane": "15861",
+            "nivel": "Intermedia",
+            "pga475": 160,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Arcabuco",
+            "dane": "15051",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Chíquiza",
+            "dane": "15232",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Ráquira",
+            "dane": "15600",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "San Miguel de Sema",
+            "dane": "15676",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Sora",
+            "dane": "15762",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Sáchica",
+            "dane": "15638",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.2,
+            "av": 0.2
+        },
+        {
+            "municipio": "Tinjacá",
+            "dane": "15808",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.15,
+            "av": 0.2
+        },
+        {
+            "municipio": "Villa de Leyva",
+            "dane": "15407",
+            "nivel": "Intermedia",
+            "pga475": 150,
+            "aa": 0.2,
+            "av": 0.2
+        }
+    ],
+    "por_nivel": {
+        "Alta": 82,
+        "Intermedia": 41
+    },
+    "fallas_principales": {
+        "Falla de Soápaga": 143,
+        "Falla de Tesalia": 66,
+        "Falla de Boyacá": 62,
+        "Falla de Chivatá": 52,
+        "Falla de La Salina": 52,
+        "Falla de San Eduardo": 51,
+        "Falla de Río Minero": 42,
+        "Falla de Puente Tabla": 37,
+        "Falla de Bucaramanga": 35,
+        "Falla del Río Fuche": 34,
+        "Falla de Sácama": 34,
+        "Falla de Santa María": 34
+    },
+    "nota": "Amenaza sísmica del Modelo Nacional de Amenaza Sísmica de Colombia (SGC, 2018): PGA es la aceleración máxima del terreno en roca, en cm/s² (gal), con 10 % de probabilidad de ser excedida en 50 años (periodo de retorno de 475 años), calculada en la cabecera municipal. El nivel de amenaza y los coeficientes Aa y Av son los del reglamento NSR-10. Fallas del Mapa Geológico de Colombia 2015 a escala 1:1.000.000; la longitud cuenta solo los tramos dentro de Boyacá."
+}

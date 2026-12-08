@@ -85,10 +85,20 @@ require __DIR__ . '/includes/header.php';
     <div class="alert alert-<?= $a['nivel'] ?> py-2 small"><i class="fa-solid fa-triangle-exclamation me-1"></i><b><?= htmlspecialchars($a['nombre']) ?>:</b> <?= htmlspecialchars($a['motivo']) ?></div>
 <?php endforeach; ?>
 
+<?php require_once __DIR__ . '/../lib/correo.php'; $correoCfg = correo_config(); ?>
+<div class="alert alert-<?= $correoCfg ? 'light border' : 'secondary' ?> py-2 small">
+    <i class="fa-solid fa-envelope me-1"></i>
+    <?php if ($correoCfg): ?>
+        Avisos por correo activos: las alertas nuevas, las fuentes recuperadas y un recordatorio semanal se envían a <?= count($correoCfg['destinatarios']) ?> destinatario(s) después de cada corrida programada.
+    <?php else: ?>
+        Avisos por correo desactivados. Para activarlos, cree <code>config/correo.local.php</code> en el servidor a partir de <code>config/correo.local.php.example</code> (cuenta SMTP con contraseña de aplicación) y pruebe con <code>php scripts/etl_runner.php --probar-correo --sitio=…</code>.
+    <?php endif; ?>
+</div>
+
 <?php if (!$escribible): ?>
     <div class="alert alert-warning small">
-        <b>El servidor web no puede escribir en <code>data/etl/cache</code>.</b> El sitio sigue mostrando la copia semilla del repositorio.
-        Para que los datos se actualicen solos, programe en el servidor (crontab de root):
+        <b>El servidor web no puede escribir en <code>data/etl/cache</code></b>, así que el botón «Descargar ahora» no actualiza los archivos:
+        las descargas las hace la tarea programada del servidor (crontab de root, todos los días a las 3:15 a. m.):
         <pre class="mb-0 mt-2 small bg-light p-2 rounded">15 3 * * * php /opt/observatorios/repo/scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca &gt;&gt; /var/log/observatorios_etl.log 2&gt;&amp;1</pre>
     </div>
 <?php endif; ?>

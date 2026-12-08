@@ -1,0 +1,25 @@
+<?php
+/**
+ * Correo saliente del sitio (alertas del motor ETL).
+ *
+ * Copie este archivo como correo.local.php en el servidor y complete los
+ * datos. correo.local.php NO se versiona. Use una contraseña de aplicación,
+ * nunca la contraseña personal de la cuenta.
+ *
+ *   Gmail / Google Workspace:  host smtp.gmail.com,   puerto 465, seguridad 'ssl'
+ *   Office 365 institucional:  host smtp.office365.com, puerto 587, seguridad 'tls'
+ *
+ * Probar el envío (manda un correo a los destinatarios):
+ *   php scripts/etl_runner.php --probar-correo --sitio=/var/www/html/observatorioboyaca
+ */
+return [
+    'host' => 'smtp.gmail.com',
+    'puerto' => 465,
+    'seguridad' => 'ssl',
+    'usuario' => 'cuenta@ejemplo.com',
+    'clave' => 'CONTRASEÑA_DE_APLICACIÓN',
+    'remitente' => 'cuenta@ejemplo.com',
+    'nombre_remitente' => 'Red de Observatorios de Boyacá',
+    // Quiénes reciben las alertas de fuentes de datos.
+    'destinatarios' => ['responsable@ejemplo.com'],
+];

@@ -45,6 +45,7 @@ function etl_fuentes_codigo(): array
     $anh = 'https://geovisor.anh.gov.co/server/rest/services';
     $anm = 'https://geo.anm.gov.co/webgis/rest/services/ANM';
     $pnn = 'https://mapas.parquesnacionales.gov.co/arcgis/rest/services';
+    $sgc = 'https://srvags.sgc.gov.co/arcgis/rest/services';
     // Polígono con el que se recortan todas las capas de todas las fuentes.
     $recorte = [
         'capa' => $anh . '/GEOVISOR_v32/ANH_ENTIDADES_TERRIT/MapServer/0',
@@ -159,8 +160,8 @@ function etl_fuentes_codigo(): array
         // Va después de ANH y ANM: su resumen cruza las áreas protegidas con
         // los títulos mineros y los bloques de hidrocarburos ya descargados.
         'pnn_runap' => [
-            'nombre' => 'RUNAP · áreas protegidas en Boyacá',
-            'entidad' => 'Parques Nacionales Naturales de Colombia (RUNAP)',
+            'nombre' => 'RUNAP y páramos · áreas protegidas en Boyacá',
+            'entidad' => 'Parques Nacionales Naturales de Colombia (RUNAP) y Ministerio de Ambiente (páramos)',
             'tipo' => 'arcgis_rest',
             'url' => $pnn,
             'visor' => 'https://runap.parquesnacionales.gov.co/',
@@ -184,6 +185,55 @@ function etl_fuentes_codigo(): array
                     // Municipios y hectáreas dentro de Boyacá; descarta las que
                     // solo rozan el límite departamental.
                     'enriquecer' => 'etl_runap_enriquecer',
+                ],
+                // Páramos delimitados por resolución del Ministerio de Ambiente
+                // (cuenta oficial de datos abiertos del MADS en ArcGIS Online).
+                // Ley 1930 de 2018: no se permite minería ni hidrocarburos en ellos.
+                'paramos' => [
+                    'titulo' => 'Páramos delimitados (Minambiente)',
+                    'capa' => 'https://services6.arcgis.com/hxAwRYAu9QHliJ8T/arcgis/rest/services/P%C3%A1ramos_Delimitados/FeatureServer/0',
+                    'geometria' => 'poligono',
+                    'simplificar' => 0.0012,
+                    'campos' => [
+                        'id' => 'codigo', 'nombre' => 'nombre', 'acto_admin' => 'acto',
+                        'escala' => 'escala', 'area_ha' => 'hectareas',
+                    ],
+                    'enriquecer' => 'etl_paramos_enriquecer',
+                ],
+            ],
+        ],
+        'sgc_amenazas' => [
+            'nombre' => 'SGC · amenaza sísmica y fallas en Boyacá',
+            'entidad' => 'Servicio Geológico Colombiano (SGC)',
+            'tipo' => 'arcgis_rest',
+            'url' => $sgc,
+            'visor' => 'https://amenazasismica.sgc.gov.co/',
+            'frecuencia_horas' => 24 * 30,
+            'observatorio' => 'ambiente',
+            'resumen' => 'etl_sgc_resumen',
+            'recorte' => $recorte,
+            'capas' => [
+                // Modelo Nacional de Amenaza Sísmica (2018): un punto por cabecera
+                // municipal; se publica como polígono del municipio.
+                'amenaza' => [
+                    'titulo' => 'Amenaza sísmica por municipio (PGA, Modelo Nacional 2018)',
+                    'capa' => $sgc . '/Amenaza_Sismica/Mapa_Amenaza_Sismica_Nacional_PGA475/MapServer/0',
+                    'geometria' => 'punto',
+                    'campos' => [
+                        'NOMMUN' => 'nombre_sgc', 'NIVEL' => 'nivel', 'AA' => 'aa', 'AV' => 'av',
+                        'PGA75' => 'pga75', 'PGA225' => 'pga225', 'PGA475' => 'pga475',
+                        'PGA975' => 'pga975', 'PGA2475' => 'pga2475',
+                    ],
+                    'municipio' => true,
+                    'enriquecer' => 'etl_sgc_municipios',
+                ],
+                'fallas' => [
+                    'titulo' => 'Fallas geológicas (Mapa Geológico de Colombia 2015)',
+                    'capa' => $sgc . '/Mapa_Geologico_Colombia_2015/Mapa_Geologico_Colombia_2015/MapServer/18',
+                    'geometria' => 'linea',
+                    'simplificar' => 0.0008,
+                    'campos' => ['TIPO' => 'tipo', 'NOMBREFALLA' => 'nombre'],
+                    'enriquecer' => 'etl_sgc_fallas',
                 ],
             ],
         ],
@@ -1224,51 +1274,102 @@ function etl_runap_enriquecer(array $feat): array
 {
     $salida = [];
     foreach ($feat as $f) {
-        $polis = etl_geo_poligonos($f['geometry']);
-        $p = $f['properties'];
-        $haOficial = (float) ($p['hectareas'] ?? 0);
-        [$pts, $paso] = etl_geo_rejilla($polis, 3000, 0.0005);
-        $mun = [];
-        $enBoyaca = 0;
-        foreach ($pts as [$x, $y]) {
-            if ($m = etl_municipio_de($x, $y)) {
-                $enBoyaca++;
-                $mun[$m['nombre']] = ($mun[$m['nombre']] ?? 0) + 1;
-            }
+        if ($f = etl_ubicar_en_boyaca($f)) {
+            $f['properties']['ambito'] = etl_runap_ambito((string) ($f['properties']['categoria'] ?? ''));
+            $salida[] = $f;
         }
-        if ($pts === []) {
-            // Muy pequeña para la rejilla: se ubica por el promedio de sus vértices.
-            $v = $polis[0][0] ?? [];
-            if (!$v) {
-                continue;
-            }
-            $m = etl_municipio_de(array_sum(array_column($v, 0)) / count($v), array_sum(array_column($v, 1)) / count($v));
-            if (!$m) {
-                continue;
-            }
-            $mun = [$m['nombre'] => 1];
-            $frac = 1.0;
-        } else {
-            $frac = $enBoyaca / count($pts);
-        }
-        if ($haOficial <= 0 && $pts) {
-            $c = etl_geo_caja($polis);
-            $haOficial = count($pts) * etl_geo_ha_celda($paso, ($c[1] + $c[3]) / 2);
-        }
-        $haBoy = $frac >= 0.97 ? $haOficial : $frac * $haOficial;
-        // Entra por la consulta espacial pero casi no tiene territorio en Boyacá.
-        if ($mun === [] || ($frac < 0.02 && $haBoy < 100)) {
-            continue;
-        }
-        arsort($mun);
-        $p['municipios'] = implode(', ', array_keys($mun));
-        $p['hectareas_boyaca'] = round($haBoy);
-        $p['ambito'] = etl_runap_ambito((string) ($p['categoria'] ?? ''));
-        $f['properties'] = $p;
-        $salida[] = $f;
     }
+
+    return etl_runap_marcar_cruces($salida, 'etl_runap_cruces');
+}
+
+/**
+ * Páramos: el servicio trae cada complejo partido en varios polígonos; se unen
+ * en un multipolígono por código y se ubican en Boyacá igual que las áreas.
+ */
+function etl_paramos_enriquecer(array $feat): array
+{
+    $grupos = [];
+    foreach ($feat as $f) {
+        $p = $f['properties'];
+        $k = (string) ($p['codigo'] ?? $p['nombre'] ?? count($grupos));
+        if (!isset($grupos[$k])) {
+            $grupos[$k] = ['type' => 'Feature', 'properties' => $p + ['categoria' => 'Páramo delimitado'],
+                'geometry' => ['type' => 'MultiPolygon', 'coordinates' => []]];
+            $grupos[$k]['properties']['hectareas'] = 0.0;
+        }
+        $grupos[$k]['properties']['hectareas'] += (float) ($p['hectareas'] ?? 0);
+        foreach (etl_geo_poligonos($f['geometry']) as $poli) {
+            $grupos[$k]['geometry']['coordinates'][] = $poli;
+        }
+    }
+    $salida = [];
+    foreach ($grupos as $g) {
+        $g['properties']['hectareas'] = round($g['properties']['hectareas'], 2);
+        // La parte en Boyacá se mide sobre el complejo entero.
+        if ($g = etl_ubicar_en_boyaca($g)) {
+            $salida[] = $g;
+        }
+    }
+
+    return etl_runap_marcar_cruces($salida, 'etl_paramos_cruces');
+}
+
+/**
+ * Municipios de Boyacá que abarca un polígono y hectáreas dentro del
+ * departamento (proporción de la rejilla × área oficial). Devuelve null si
+ * apenas roza el límite (entra por la consulta espacial).
+ */
+function etl_ubicar_en_boyaca(array $f): ?array
+{
+    $polis = etl_geo_poligonos($f['geometry'] ?? null);
+    $p = $f['properties'];
+    $haOficial = (float) ($p['hectareas'] ?? 0);
+    [$pts, $paso] = etl_geo_rejilla($polis, 3000, 0.0005);
+    $mun = [];
+    $enBoyaca = 0;
+    foreach ($pts as [$x, $y]) {
+        if ($m = etl_municipio_de($x, $y)) {
+            $enBoyaca++;
+            $mun[$m['nombre']] = ($mun[$m['nombre']] ?? 0) + 1;
+        }
+    }
+    if ($pts === []) {
+        // Muy pequeño para la rejilla: se ubica por el promedio de sus vértices.
+        $v = $polis[0][0] ?? [];
+        if (!$v) {
+            return null;
+        }
+        $m = etl_municipio_de(array_sum(array_column($v, 0)) / count($v), array_sum(array_column($v, 1)) / count($v));
+        if (!$m) {
+            return null;
+        }
+        $mun = [$m['nombre'] => 1];
+        $frac = 1.0;
+    } else {
+        $frac = $enBoyaca / count($pts);
+    }
+    if ($haOficial <= 0 && $pts) {
+        $c = etl_geo_caja($polis);
+        $haOficial = count($pts) * etl_geo_ha_celda($paso, ($c[1] + $c[3]) / 2);
+    }
+    $haBoy = $frac >= 0.97 ? $haOficial : $frac * $haOficial;
+    if ($mun === [] || ($frac < 0.02 && $haBoy < 100)) {
+        return null;
+    }
+    arsort($mun);
+    $p['municipios'] = implode(', ', array_keys($mun));
+    $p['hectareas_boyaca'] = round($haBoy);
+    $f['properties'] = $p;
+
+    return $f;
+}
+
+/** Calcula el cruce, lo guarda para el resumen y anota los conteos en cada polígono. */
+function etl_runap_marcar_cruces(array $salida, string $clave): array
+{
     $cruces = etl_runap_cruces($salida);
-    $GLOBALS['etl_runap_cruces'] = $cruces;
+    $GLOBALS[$clave] = $cruces;
     foreach ($salida as $i => &$f) {
         $f['properties']['titulos_mineros'] = $cruces['por_area'][$i]['titulos'] ?? 0;
         $f['properties']['hectareas_mineras'] = round($cruces['por_area'][$i]['hectareas'] ?? 0);
@@ -1434,6 +1535,21 @@ function etl_runap_resumen(array $def, array $datos, array $res): array
     }
     $cuenta = fn (string $ambito) => count(array_filter($areas, fn ($f) => ($f['properties']['ambito'] ?? '') === $ambito));
 
+    // Páramos delimitados y su cruce.
+    $paramos = $datos['paramos'] ?? [];
+    $crP = $GLOBALS['etl_paramos_cruces'] ?? etl_runap_cruces($paramos);
+    $listaP = array_map(fn ($f) => array_intersect_key($f['properties'], array_flip([
+        'nombre', 'codigo', 'acto', 'escala', 'hectareas', 'hectareas_boyaca', 'municipios',
+        'titulos_mineros', 'hectareas_mineras', 'bloques_hidrocarburos',
+    ])), $paramos);
+    usort($listaP, fn ($a, $b) => ($b['hectareas_boyaca'] ?? 0) <=> ($a['hectareas_boyaca'] ?? 0));
+    $munP = [];
+    foreach ($paramos as $f) {
+        foreach (array_filter(array_map('trim', explode(',', (string) ($f['properties']['municipios'] ?? '')))) as $m) {
+            $munP[$m] = true;
+        }
+    }
+
     return [
         'fuente' => $def['entidad'],
         'visor' => $def['visor'] ?? $def['url'],
@@ -1452,6 +1568,19 @@ function etl_runap_resumen(array $def, array $datos, array $res): array
             'titulos_en_zonas_excluibles' => count(array_unique(array_column($minExcl, 'expediente'))),
             'areas_con_titulos' => count($porAreaMin),
             'bloques_hidrocarburos_superpuestos' => count(array_unique(array_column($cruces['hidrocarburos'], 'contrato'))),
+            'paramos' => count($paramos),
+            'hectareas_paramo_boyaca' => round(array_sum(array_column($listaP, 'hectareas_boyaca'))),
+            'municipios_con_paramo' => count($munP),
+            'titulos_en_paramos' => count(array_unique(array_column($crP['mineria'], 'expediente'))),
+            'hectareas_mineras_en_paramos' => round(array_sum(array_column($crP['mineria'], 'hectareas'))),
+            'bloques_en_paramos' => count(array_unique(array_column($crP['hidrocarburos'], 'contrato'))),
+        ],
+        'paramos' => $listaP,
+        'cruce_paramos' => [
+            'corte_mineria' => $crP['corte_mineria'],
+            'corte_hidrocarburos' => $crP['corte_hidrocarburos'],
+            'titulos' => array_slice($crP['mineria'], 0, 60),
+            'bloques' => $crP['hidrocarburos'],
         ],
         'por_categoria' => $porCat,
         'por_municipio' => array_slice($porMun, 0, 15, true),
@@ -1466,7 +1595,125 @@ function etl_runap_resumen(array $def, array $datos, array $res): array
             'bloques' => $cruces['hidrocarburos'],
         ],
         'zonas_excluibles' => $excluibles,
-        'nota' => 'Áreas del Registro Único Nacional de Áreas Protegidas con territorio en Boyacá. Las hectáreas en Boyacá y las superposiciones son aproximadas: se calculan por muestreo sobre geometrías simplificadas. Una superposición no prueba una infracción: el título puede ser anterior a la declaratoria del área y en los distritos de manejo integrado y las reservas de la sociedad civil los usos dependen de su zonificación. Los páramos delimitados no hacen parte del RUNAP y no están incluidos.',
+        'nota' => 'Áreas del Registro Único Nacional de Áreas Protegidas con territorio en Boyacá. Las hectáreas en Boyacá y las superposiciones son aproximadas: se calculan por muestreo sobre geometrías simplificadas. Una superposición no prueba una infracción: el título puede ser anterior a la declaratoria del área y en los distritos de manejo integrado y las reservas de la sociedad civil los usos dependen de su zonificación. Los páramos son los delimitados por resolución del Ministerio de Ambiente (la Ley 1930 de 2018 prohíbe en ellos la minería y los hidrocarburos); el de Pisba no figura en esa capa oficial.',
+    ];
+}
+
+/* ------------------------------------------------------------------ */
+/*  SGC: amenaza sísmica por municipio y fallas geológicas             */
+/* ------------------------------------------------------------------ */
+
+/** Kilómetros de una línea (haversine); con $soloBoyaca, solo los tramos cuyo punto medio cae en Boyacá. */
+function etl_geo_km(?array $g, bool $soloBoyaca = false): float
+{
+    $lineas = ($g['type'] ?? '') === 'LineString' ? [$g['coordinates']] : (($g['type'] ?? '') === 'MultiLineString' ? $g['coordinates'] : []);
+    $km = 0.0;
+    foreach ($lineas as $l) {
+        for ($i = 1, $n = count($l); $i < $n; $i++) {
+            [$x1, $y1] = $l[$i - 1];
+            [$x2, $y2] = $l[$i];
+            if ($soloBoyaca && !etl_municipio_de(($x1 + $x2) / 2, ($y1 + $y2) / 2)) {
+                continue;
+            }
+            $a = sin(deg2rad($y2 - $y1) / 2) ** 2 + cos(deg2rad($y1)) * cos(deg2rad($y2)) * sin(deg2rad($x2 - $x1) / 2) ** 2;
+            $km += 6371.0 * 2 * atan2(sqrt($a), sqrt(1 - $a));
+        }
+    }
+
+    return $km;
+}
+
+/** Cada cabecera con su amenaza se convierte en el polígono de su municipio (mapa de coropletas). */
+function etl_sgc_municipios(array $feat): array
+{
+    $mun = [];
+    foreach (etl_municipios_boyaca() as $m) {
+        $mun[$m['dane']] = $m;
+    }
+    $salida = [];
+    foreach ($feat as $f) {
+        $p = $f['properties'];
+        $m = $mun[$p['dane'] ?? ''] ?? null;
+        if (!$m || isset($salida[$m['dane']])) {
+            continue;   // cabecera fuera de Boyacá o repetida
+        }
+        $p['municipio'] = etl_nombre_propio($m['nombre']);
+        unset($p['nombre_sgc']);
+        $salida[$m['dane']] = [
+            'type' => 'Feature',
+            'properties' => $p,
+            'geometry' => ['type' => 'MultiPolygon', 'coordinates' => array_map(fn ($a) => [etl_redondear($a)], $m['anillos'])],
+        ];
+    }
+
+    return array_values($salida);
+}
+
+/** Fallas: longitud dentro de Boyacá; se descartan las que quedan por fuera. */
+function etl_sgc_fallas(array $feat): array
+{
+    $salida = [];
+    foreach ($feat as $f) {
+        $km = etl_geo_km($f['geometry'] ?? null, true);
+        if ($km < 0.05) {
+            continue;
+        }
+        $f['properties']['km_boyaca'] = round($km, 1);
+        $f['properties']['nombre'] = $f['properties']['nombre'] ?? null;
+        $salida[] = $f;
+    }
+
+    return $salida;
+}
+
+function etl_sgc_resumen(array $def, array $datos, array $res): array
+{
+    $am = $datos['amenaza'] ?? [];
+    $fa = $datos['fallas'] ?? [];
+    $mun = array_map(fn ($f) => [
+        'municipio' => $f['properties']['municipio'] ?? null, 'dane' => $f['properties']['dane'] ?? null,
+        'nivel' => $f['properties']['nivel'] ?? null, 'pga475' => $f['properties']['pga475'] ?? null,
+        'aa' => $f['properties']['aa'] ?? null, 'av' => $f['properties']['av'] ?? null,
+    ], $am);
+    usort($mun, fn ($a, $b) => ($b['pga475'] ?? 0) <=> ($a['pga475'] ?? 0) ?: strcmp((string) $a['municipio'], (string) $b['municipio']));
+    $pga = array_filter(array_column($mun, 'pga475'), 'is_numeric');
+    $km = 0.0;
+    $porNombre = [];
+    foreach ($fa as $f) {
+        $km += (float) $f['properties']['km_boyaca'];
+        $n = trim((string) ($f['properties']['nombre'] ?? ''));
+        if ($n !== '') {
+            $porNombre[$n] = ($porNombre[$n] ?? 0) + (float) $f['properties']['km_boyaca'];
+        }
+    }
+    arsort($porNombre);
+    $capas = [];
+    foreach ($def['capas'] as $clave => $c) {
+        $capas[$clave] = ['titulo' => $c['titulo'], 'registros' => count($datos[$clave] ?? []),
+            'estado' => $res['capas'][$clave]['estado'] ?? 'ok', 'servicio' => $c['capa']];
+    }
+
+    return [
+        'fuente' => $def['entidad'],
+        'visor' => $def['visor'] ?? $def['url'],
+        'generado' => date('c'),
+        'estado' => $res['estado'],
+        'capas' => $capas,
+        'indicadores' => [
+            'municipios' => count($mun),
+            'municipios_amenaza_alta' => count(array_filter($mun, fn ($m) => ($m['nivel'] ?? '') === 'Alta')),
+            'municipios_amenaza_intermedia' => count(array_filter($mun, fn ($m) => ($m['nivel'] ?? '') === 'Intermedia')),
+            'municipios_amenaza_baja' => count(array_filter($mun, fn ($m) => ($m['nivel'] ?? '') === 'Baja')),
+            'pga475_max' => $pga ? max($pga) : null,
+            'pga475_min' => $pga ? min($pga) : null,
+            'fallas' => count($fa),
+            'fallas_km' => round($km),
+            'fallas_con_nombre' => count($porNombre),
+        ],
+        'municipios' => $mun,
+        'por_nivel' => etl_contar($am, 'nivel'),
+        'fallas_principales' => array_map(fn ($v) => round($v), array_slice($porNombre, 0, 12, true)),
+        'nota' => 'Amenaza sísmica del Modelo Nacional de Amenaza Sísmica de Colombia (SGC, 2018): PGA es la aceleración máxima del terreno en roca, en cm/s² (gal), con 10 % de probabilidad de ser excedida en 50 años (periodo de retorno de 475 años), calculada en la cabecera municipal. El nivel de amenaza y los coeficientes Aa y Av son los del reglamento NSR-10. Fallas del Mapa Geológico de Colombia 2015 a escala 1:1.000.000; la longitud cuenta solo los tramos dentro de Boyacá.',
     ];
 }
 
@@ -1500,6 +1747,71 @@ function etl_alertas(): array
     }
 
     return $alertas;
+}
+
+/**
+ * Avisa por correo cuando aparecen alertas nuevas, cuando se resuelven y, si
+ * siguen sin resolverse, como recordatorio cada 7 días. Lo llama el ejecutor
+ * del cron. Sin config/correo.local.php no hace nada.
+ *
+ * @return string qué pasó (para el log)
+ */
+function etl_avisar_alertas(): string
+{
+    require_once __DIR__ . '/correo.php';
+    if (!correo_config()) {
+        return 'correo sin configurar (config/correo.local.php); no se avisa';
+    }
+    $archivo = ETL_CACHE_DIR . '/alertas_avisadas.json';
+    $prev = json_decode((string) @file_get_contents($archivo), true) ?: ['claves' => [], 'enviado' => null];
+    $alertas = etl_alertas();
+    $actuales = [];
+    foreach ($alertas as $a) {
+        $actuales[$a['clave'] . ':' . $a['nivel']] = $a;
+    }
+    $nuevas = array_diff_key($actuales, array_flip($prev['claves'] ?? []));
+    $resueltas = array_diff($prev['claves'] ?? [], array_keys($actuales));
+    $recordar = $actuales && !$nuevas && $prev['enviado'] && time() - (int) strtotime((string) $prev['enviado']) > 7 * 86400;
+    if (!$nuevas && !$resueltas && !$recordar) {
+        return $actuales ? 'alertas ya avisadas; sin cambios' : 'sin alertas';
+    }
+
+    $sitio = 'https://observatorios.boyaca.gov.co';
+    $l = ['Motor de datos de la Red de Observatorios de Boyacá — ' . etl_fecha_larga(date('c')) . '.', ''];
+    if ($actuales) {
+        $l[] = 'Fuentes que necesitan atención:';
+        foreach ($actuales as $k => $a) {
+            $l[] = '  • ' . $a['nombre'] . (isset($nuevas[$k]) ? ' (nueva)' : '') . ': ' . $a['motivo'];
+        }
+        $l[] = '';
+    }
+    if ($resueltas) {
+        $nombres = array_column(etl_estado_fuentes(true), 'nombre', 'clave');
+        $l[] = 'Fuentes que volvieron a la normalidad:';
+        foreach ($resueltas as $k) {
+            $c = explode(':', $k)[0];
+            $l[] = '  • ' . ($nombres[$c] ?? $c);
+        }
+        $l[] = '';
+    }
+    $l[] = 'Mientras una fuente falla, el sitio sigue mostrando su última copia buena.';
+    $l[] = 'Detalle y bitácora: ' . $sitio . '/cms/fuentes-datos.php';
+    $l[] = 'Estado público de los datos: ' . $sitio . '/estado-observatorio.php';
+    $l[] = '';
+    $l[] = 'Mensaje automático; no responda a este correo.';
+    $asunto = $actuales
+        ? 'Alerta de datos: ' . count($actuales) . ' fuente' . (count($actuales) === 1 ? '' : 's') . ' con problemas' . ($recordar ? ' (recordatorio)' : '')
+        : 'Datos: todas las fuentes volvieron a la normalidad';
+
+    $error = correo_enviar($asunto, implode("\n", $l));
+    if ($error !== '') {
+        etl_log_archivo('correo', 'error', $error);
+
+        return 'no se pudo enviar el aviso: ' . $error;
+    }
+    etl_escribir($archivo, (string) json_encode(['claves' => array_keys($actuales), 'enviado' => date('c')]));
+
+    return 'aviso enviado a ' . count(correo_config()['destinatarios']) . ' destinatario(s): ' . $asunto;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1731,6 +2043,70 @@ function etl_conocimiento(): array
             $agregar('runap-mun-' . etl_nombre_seguro(etl_norm((string) $m)), 'Áreas protegidas', 'Áreas por municipio',
                 'Áreas protegidas del municipio de ' . etl_nombre_propio((string) $m) . ' (Boyacá): hay ' . (count($lista) === 1 ? 'un área protegida inscrita' : $n(count($lista)) . ' áreas protegidas inscritas')
                 . ' en el RUNAP: ' . implode('; ', $lista) . '.' . $fin, (float) count($lista), $f, $corte, $url, $amb);
+        }
+
+        // Páramos delimitados (Minambiente).
+        if (!empty($r['paramos'])) {
+            $fp = 'Ministerio de Ambiente, páramos delimitados (datos abiertos) · corte ' . etl_fecha_larga($corte);
+            $finP = ' Fuente: ' . $fp . '.';
+            $nombres = array_map(fn ($p) => $p['nombre'] . ' (≈' . $n($p['hectareas_boyaca']) . ' ha en Boyacá)', $r['paramos']);
+            $agregar('paramos-resumen', 'Páramos', 'Resumen', 'Páramos delimitados en Boyacá: ' . $n($i['paramos'] ?? 0)
+                . ' complejos de páramo delimitados por el Ministerio de Ambiente tienen territorio en Boyacá, unas '
+                . $n($i['hectareas_paramo_boyaca'] ?? 0) . ' hectáreas en ' . $n($i['municipios_con_paramo'] ?? 0) . ' municipios: '
+                . implode('; ', $nombres) . '. El páramo de Pisba no figura en la capa oficial de páramos delimitados.' . $finP,
+                (float) ($i['paramos'] ?? 0), $fp, $corte, $url, $amb);
+            $cp = $r['cruce_paramos'] ?? [];
+            $porP = array_map(fn ($p) => $p['nombre'] . ': ' . $n($p['titulos_mineros'] ?? 0) . ' títulos (≈' . $n($p['hectareas_mineras'] ?? 0) . ' ha)',
+                array_filter($r['paramos'], fn ($p) => !empty($p['titulos_mineros'])));
+            $blP = array_map(fn ($b) => 'bloque ' . etl_nombre_propio((string) $b['contrato']) . ' (' . etl_nombre_propio((string) $b['operador']) . ') sobre ' . $b['area']
+                . ' (≈' . $n($b['hectareas']) . ' ha)', $cp['bloques'] ?? []);
+            $agregar('paramos-mineria', 'Páramos', 'Superposición con minería e hidrocarburos', 'Minería e hidrocarburos en páramos de Boyacá: '
+                . 'según el cruce del observatorio, ' . $n($i['titulos_en_paramos'] ?? 0) . ' títulos mineros vigentes de la ANM se superponen con páramos delimitados, en cerca de '
+                . $n($i['hectareas_mineras_en_paramos'] ?? 0) . ' hectáreas. Por páramo: ' . implode('; ', $porP) . '. '
+                . ($blP ? 'Bloques de hidrocarburos con contrato superpuestos: ' . implode('; ', $blP) . '. ' : '')
+                . 'La Ley 1930 de 2018 prohíbe la minería y los hidrocarburos en los páramos; muchos títulos son anteriores a la delimitación y la superposición de polígonos no indica por sí sola actividad dentro del páramo.' . $finP,
+                (float) ($i['titulos_en_paramos'] ?? 0), $fp, $corte, $url, $amb);
+            foreach ($r['paramos'] as $p) {
+                $muns = array_filter(array_map('trim', explode(',', (string) ($p['municipios'] ?? ''))));
+                $agregar('paramo-' . etl_nombre_seguro(str_replace(' ', '-', etl_norm((string) $p['nombre']))), 'Páramos', 'Páramo delimitado',
+                    'Páramo ' . $p['nombre'] . ' (páramo delimitado en Boyacá): delimitado por la ' . ($p['acto'] ?? 'resolución del Ministerio de Ambiente')
+                    . (!empty($p['escala']) ? ' a escala 1:' . $p['escala'] : '') . '. Tiene cerca de ' . $n($p['hectareas_boyaca'] ?? 0) . ' hectáreas en Boyacá, en los municipios de ' . implode(', ', array_map('etl_nombre_propio', $muns)) . '.'
+                    . (!empty($p['titulos_mineros']) ? ' Se le superponen ' . $n($p['titulos_mineros']) . ' títulos mineros vigentes (≈' . $n($p['hectareas_mineras'] ?? 0) . ' ha).' : ' No se le superponen títulos mineros vigentes.')
+                    . (!empty($p['bloques_hidrocarburos']) ? ' Se le superponen ' . $n($p['bloques_hidrocarburos']) . ' bloques de hidrocarburos con contrato.' : '') . $finP,
+                    (float) ($p['hectareas_boyaca'] ?? 0), $fp, $corte, $url, $amb);
+            }
+        }
+    }
+
+    // ── Amenaza sísmica y fallas (SGC) ──
+    if ($r = etl_resumen('sgc_amenazas')) {
+        $i = $r['indicadores'] ?? [];
+        $corte = (string) ($r['generado'] ?? '');
+        $f = 'Servicio Geológico Colombiano, Modelo Nacional de Amenaza Sísmica 2018 y Mapa Geológico de Colombia 2015 · corte ' . etl_fecha_larga($corte);
+        $fin = ' Fuente: ' . $f . '.';
+        $url = 'https://observatorios.boyaca.gov.co/observatorio.php?slug=ambiente#amenaza-sismica';
+        $amb = 'Ambiental';
+        $mun = $r['municipios'] ?? [];
+        $top = array_map(fn ($m) => $m['municipio'] . ' (' . $n($m['pga475']) . ' gal)', array_slice($mun, 0, 8));
+        $bajo = array_map(fn ($m) => $m['municipio'] . ' (' . $n($m['pga475']) . ' gal)', array_slice(array_reverse($mun), 0, 6));
+        $agregar('sgc-amenaza', 'Amenaza sísmica', 'Resumen', 'Amenaza sísmica en Boyacá: según el reglamento NSR-10, '
+            . $n($i['municipios_amenaza_alta'] ?? 0) . ' de los ' . $n($i['municipios'] ?? 0) . ' municipios de Boyacá están en zona de amenaza sísmica alta y '
+            . $n($i['municipios_amenaza_intermedia'] ?? 0) . ' en amenaza intermedia. La aceleración máxima esperada del terreno (PGA, periodo de retorno de 475 años) va de '
+            . $n($i['pga475_min'] ?? 0) . ' a ' . $n($i['pga475_max'] ?? 0) . ' gal. Los municipios con mayor aceleración son ' . implode(', ', $top)
+            . '; los de menor son ' . implode(', ', $bajo) . '.' . $fin, (float) ($i['municipios_amenaza_alta'] ?? 0), $f, $corte, $url, $amb);
+        $fal = [];
+        foreach (array_slice($r['fallas_principales'] ?? [], 0, 10, true) as $nom => $km) {
+            $fal[] = $nom . ' (' . $n($km) . ' km)';
+        }
+        $agregar('sgc-fallas', 'Amenaza sísmica', 'Fallas geológicas', 'Fallas geológicas en Boyacá: el Mapa Geológico de Colombia registra '
+            . $n($i['fallas'] ?? 0) . ' trazos de falla en el departamento, que suman unos ' . $n($i['fallas_km'] ?? 0) . ' km. Las fallas con más kilómetros en Boyacá son '
+            . implode(', ', $fal) . '.' . $fin, (float) ($i['fallas_km'] ?? 0), $f, $corte, $url, $amb);
+        foreach ($mun as $m) {
+            $agregar('sgc-mun-' . etl_nombre_seguro((string) $m['dane']), 'Amenaza sísmica', 'Amenaza por municipio',
+                'Amenaza sísmica del municipio de ' . $m['municipio'] . ' (Boyacá): nivel de amenaza ' . mb_strtolower((string) $m['nivel'], 'UTF-8')
+                . ' según el reglamento NSR-10 (Aa = ' . number_format((float) $m['aa'], 2, ',', '') . ', Av = ' . number_format((float) $m['av'], 2, ',', '')
+                . '); aceleración máxima esperada del terreno de ' . $n($m['pga475']) . ' gal para un periodo de retorno de 475 años.' . $fin,
+                (float) $m['pga475'], $f, $corte, $url, $amb);
         }
     }
 

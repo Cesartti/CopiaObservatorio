@@ -31,6 +31,8 @@ $apCategorias = [
 $apExcluibles = $apRes['zonas_excluibles'] ?? [];
 $apCruceMin = $apRes['cruce_mineria'] ?? [];
 $apCruceHc = $apRes['cruce_hidrocarburos'] ?? [];
+$apParamos = $apRes['paramos'] ?? [];
+$apCruceP = $apRes['cruce_paramos'] ?? [];
 ?>
 <?php require_once __DIR__ . '/etl-estilos.php'; ?>
 <style>
@@ -44,8 +46,8 @@ $apCruceHc = $apRes['cruce_hidrocarburos'] ?? [];
 <article class="content-card" id="areas-protegidas">
     <div class="etl-cab" style="--etl-cab:linear-gradient(135deg,#052e16,#166534 55%,#0369a1)">
         <div>
-            <h3><i class="fa-solid fa-tree me-1" aria-hidden="true"></i> Áreas protegidas de Boyacá</h3>
-            <p>Parques, santuarios, reservas y distritos de manejo inscritos en el Registro Único Nacional de Áreas Protegidas (RUNAP), con los títulos mineros y bloques de hidrocarburos que se superponen con ellos. Se actualiza de forma automática.</p>
+            <h3><i class="fa-solid fa-tree me-1" aria-hidden="true"></i> Áreas protegidas y páramos de Boyacá</h3>
+            <p>Parques, santuarios, reservas y distritos de manejo inscritos en el Registro Único Nacional de Áreas Protegidas (RUNAP) y páramos delimitados por el Ministerio de Ambiente, con los títulos mineros y bloques de hidrocarburos que se superponen con ellos. Se actualiza de forma automática.</p>
         </div>
         <div class="etl-cab__fecha"><span>Datos al</span><b><?= htmlspecialchars($apFecha($apRes['generado'] ?? null)) ?></b></div>
     </div>
@@ -62,10 +64,19 @@ $apCruceHc = $apRes['cruce_hidrocarburos'] ?? [];
         <div class="etl-kpi"><b><?= $apNum($apInd['titulos_en_zonas_excluibles'] ?? 0) ?></b><span>de ellos en parques, santuarios o reservas forestales protectoras</span></div>
         <div class="etl-kpi"><b><?= $apNum($apInd['bloques_hidrocarburos_superpuestos'] ?? 0) ?></b><span>bloques de hidrocarburos con contrato se superponen con áreas</span></div>
     </div>
+    <?php if ($apParamos): ?>
+    <div class="etl-grid">
+        <div class="etl-kpi"><b><?= $apNum($apInd['paramos'] ?? 0) ?></b><span>complejos de páramo delimitados con territorio en <?= $apNum($apInd['municipios_con_paramo'] ?? 0) ?> municipios</span></div>
+        <div class="etl-kpi"><b><?= $apNum($apInd['hectareas_paramo_boyaca'] ?? 0) ?></b><span>hectáreas de páramo delimitado en Boyacá (aprox.)</span></div>
+        <div class="etl-kpi"><b><?= $apNum($apInd['titulos_en_paramos'] ?? 0) ?></b><span>títulos mineros vigentes se superponen con páramos (≈ <?= $apNum($apInd['hectareas_mineras_en_paramos'] ?? 0) ?> ha)</span></div>
+        <div class="etl-kpi"><b><?= $apNum($apInd['bloques_en_paramos'] ?? 0) ?></b><span>bloques de hidrocarburos con contrato se superponen con páramos</span></div>
+    </div>
+    <?php endif; ?>
 
     <div class="etl-capas" id="apCapas" role="group" aria-label="Capas del mapa">
         <strong class="me-1">Capas:</strong>
         <label><input type="checkbox" data-capa="areas" checked><span><i class="etl-sim etl-sim--area" style="background:#16a34a"></i> Áreas protegidas <small>(<?= $apNum($apInd['areas'] ?? 0) ?>)</small></span></label>
+        <?php if ($apParamos): ?><label><input type="checkbox" data-capa="paramos" checked><span><i class="etl-sim etl-sim--area" style="background:repeating-linear-gradient(45deg,#7c3aed 0 2px,#ede9fe 2px 4px)"></i> Páramos delimitados <small>(<?= $apNum(count($apParamos)) ?>)</small></span></label><?php endif; ?>
         <label><input type="checkbox" data-capa="titulos"><span><i class="etl-sim etl-sim--area" style="background:#1f2937"></i> Títulos mineros vigentes</span></label>
         <label><input type="checkbox" data-capa="bloques"><span><i class="etl-sim etl-sim--area" style="background:transparent;border:2px dashed #ea580c"></i> Bloques de hidrocarburos</span></label>
     </div>
@@ -140,6 +151,45 @@ $apCruceHc = $apRes['cruce_hidrocarburos'] ?? [];
         </div>
     </div>
 
+    <?php if ($apParamos): ?>
+    <h5 class="fw-bold mt-4 mb-1"><i class="fa-solid fa-mountain-sun me-1" aria-hidden="true"></i> Páramos delimitados</h5>
+    <p class="etl-nota mb-2">Complejos de páramo delimitados por resolución del Ministerio de Ambiente. La Ley 1930 de 2018 prohíbe en ellos la exploración y explotación minera y de hidrocarburos. Muchos títulos son anteriores a la delimitación, y una superposición de polígonos no indica por sí sola que haya actividad dentro del páramo.</p>
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <table class="ap-tabla">
+                <thead><tr><th>Páramo</th><th class="num">Ha en Boyacá</th><th class="num">Títulos</th></tr></thead>
+                <tbody>
+                <?php foreach ($apParamos as $pp): ?>
+                    <tr>
+                        <td><b><?= htmlspecialchars((string) $pp['nombre']) ?></b><br><small class="text-muted"><?= htmlspecialchars((string) ($pp['acto'] ?? '')) ?></small></td>
+                        <td class="num"><?= $apNum($pp['hectareas_boyaca'] ?? 0) ?></td>
+                        <td class="num"><?= $apNum($pp['titulos_mineros'] ?? 0) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-lg-6">
+            <h6 class="fw-bold mb-1">Títulos con mayor superposición con páramos</h6>
+            <table class="ap-tabla">
+                <thead><tr><th>Título</th><th>Páramo</th><th class="num">Ha aprox.</th></tr></thead>
+                <tbody>
+                <?php foreach (array_slice($apCruceP['titulos'] ?? [], 0, 10) as $t): ?>
+                    <tr>
+                        <td><b><?= htmlspecialchars((string) $t['expediente']) ?></b> · <?= htmlspecialchars((string) ($t['familia'] ?? '')) ?><br><small class="text-muted"><?= htmlspecialchars(etl_nombre_propio((string) ($t['titular'] ?? ''))) ?> · inscrito <?= htmlspecialchars((string) ($t['inscripcion'] ?? '')) ?></small></td>
+                        <td><?= htmlspecialchars((string) $t['area']) ?></td>
+                        <td class="num"><?= $apNum($t['hectareas']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+            <?php foreach ($apCruceP['bloques'] ?? [] as $b): ?>
+                <p class="etl-nota mt-2 mb-0"><i class="fa-solid fa-oil-well me-1" aria-hidden="true"></i>Bloque <?= htmlspecialchars(etl_nombre_propio((string) $b['contrato'])) ?> (<?= htmlspecialchars(etl_nombre_propio((string) $b['operador'])) ?>, <?= htmlspecialchars(etl_nombre_propio((string) $b['estado'])) ?>): ≈ <?= $apNum($b['hectareas']) ?> ha sobre el páramo <?= htmlspecialchars((string) $b['area']) ?>.</p>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <?php if (!empty($apCruceHc['bloques'])): ?>
     <h6 class="fw-bold mt-3 mb-1">Bloques de hidrocarburos que se superponen con áreas protegidas</h6>
     <table class="ap-tabla">
@@ -160,9 +210,9 @@ $apCruceHc = $apRes['cruce_hidrocarburos'] ?? [];
 
     <p class="etl-nota mt-3 mb-1"><i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i><?= htmlspecialchars((string) ($apRes['nota'] ?? '')) ?></p>
     <p class="etl-nota mb-0">
-        Fuentes: <a href="https://runap.parquesnacionales.gov.co/" target="_blank" rel="noopener">RUNAP · Parques Nacionales Naturales de Colombia</a>,
+        Fuentes: <a href="https://runap.parquesnacionales.gov.co/" target="_blank" rel="noopener">RUNAP · Parques Nacionales Naturales de Colombia</a>, páramos delimitados del Ministerio de Ambiente (datos abiertos),
         Agencia Nacional de Minería y Agencia Nacional de Hidrocarburos. Información de referencia; no reemplaza la consulta oficial ante la autoridad ambiental.
-        Datos abiertos en <a href="api/v1/areas-protegidas.php" target="_blank" rel="noopener">api/v1/areas-protegidas.php</a> (resumen y cruces) y <code>?capa=areas</code> (GeoJSON).
+        Datos abiertos en <a href="api/v1/areas-protegidas.php" target="_blank" rel="noopener">api/v1/areas-protegidas.php</a> (resumen y cruces) y <code>?capa=areas</code>, <code>paramos</code> (GeoJSON).
     </p>
     <?php endif; ?>
 </article>
@@ -179,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
     EtlMapa({
         mapa: 'apMapa', boton: '[data-bs-target="#p-areas-protegidas"]', hash: 'areas-protegidas',
         fuente: 'pnn_runap', atribucion: 'RUNAP · PNN, ANM, ANH', interruptores: '#apCapas',
-        orden: ['areas', 'bloques', 'titulos'],
+        orden: ['areas', 'paramos', 'bloques', 'titulos'],
         capas: {
             areas: {
                 estilo: function (f) {
@@ -191,6 +241,16 @@ document.addEventListener('DOMContentLoaded', function () {
                         fila('Autoridad', p.autoridad) + fila('Hectáreas (total)', numero(Math.round(p.hectareas))) +
                         fila('Hectáreas en Boyacá (aprox.)', numero(p.hectareas_boyaca)) + fila('Municipios', titulo(p.municipios)) +
                         fila('Inscrita', fecha(p.inscrita)) +
+                        (p.titulos_mineros ? fila('Títulos mineros superpuestos', p.titulos_mineros + ' (≈ ' + numero(p.hectareas_mineras) + ' ha)') : '') +
+                        (p.bloques_hidrocarburos ? fila('Bloques de hidrocarburos superpuestos', p.bloques_hidrocarburos) : '');
+                }
+            },
+            paramos: {
+                estilo: function () { return { color: '#6d28d9', weight: 1.4, fillColor: '#8b5cf6', fillOpacity: 0.22, dashArray: '2 3' }; },
+                popup: function (p) {
+                    return '<b>Páramo ' + esc(p.nombre) + '</b>' + fila('Delimitación', p.acto) + fila('Escala', p.escala ? '1:' + p.escala : '') +
+                        fila('Hectáreas en Boyacá (aprox.)', numero(p.hectareas_boyaca)) +
+                        fila('Municipios', titulo(p.municipios)) +
                         (p.titulos_mineros ? fila('Títulos mineros superpuestos', p.titulos_mineros + ' (≈ ' + numero(p.hectareas_mineras) + ' ha)') : '') +
                         (p.bloques_hidrocarburos ? fila('Bloques de hidrocarburos superpuestos', p.bloques_hidrocarburos) : '');
                 }
