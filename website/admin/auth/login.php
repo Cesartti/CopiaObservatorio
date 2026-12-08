@@ -99,5 +99,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 </div>
+<script src="<?= htmlspecialchars(app_url('website/assets/js/ojito-clave.js')) ?>?v=1"></script>
 </body>
 </html>

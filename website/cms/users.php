@@ -130,7 +130,7 @@ require __DIR__ . '/includes/header.php';
                         <input type="hidden" name="action" value="add">
                         <div class="col-md-4"><label class="form-label">Nombre</label><input type="text" name="full_name" class="form-control" required></div>
                         <div class="col-md-4"><label class="form-label">Correo</label><input type="email" name="email" class="form-control" required></div>
-                        <div class="col-md-4"><label class="form-label">Contraseña</label><input type="password" name="password" class="form-control" required minlength="8"></div>
+                        <div class="col-md-4"><label class="form-label">Contraseña</label><input type="password" name="password" class="form-control" required minlength="8" autocomplete="new-password"></div>
                         <div class="col-md-4">
                             <label class="form-label">Rol</label>
                             <select name="role_id" class="form-select" required>
@@ -202,7 +202,7 @@ require __DIR__ . '/includes/header.php';
                                     <form method="post" class="input-group input-group-sm" style="max-width:320px">
                                         <input type="hidden" name="action" value="reset">
                                         <input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
-                                        <input type="text" name="password" class="form-control" placeholder="Nueva contraseña (8+)" minlength="8" required>
+                                        <input type="password" name="password" class="form-control" placeholder="Nueva contraseña (8+)" minlength="8" required autocomplete="new-password">
                                         <button class="btn btn-outline-primary" type="submit">Guardar</button>
                                     </form>
                                 </div>
