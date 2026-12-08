@@ -81,8 +81,14 @@ $etlObs = ['economico' => 'Económico', 'social' => 'Social', 'ambiente' => 'Amb
                             $est = (string) ($f['ultimo_estado'] ?? '');
                             $clase = in_array($est, ['ok', 'parcial', 'error'], true) ? 'fte-' . $est : 'fte-modulo';
                             $al = $f['datos_al'] ?? $f['ultimo_exito'] ?? null;
-                            $txt = ($est === 'ok' ? 'Al día' : ($est === 'parcial' ? 'Parcial' : ($est === 'error' ? 'Con error' : 'Pendiente')))
-                                . ($al ? ' · ' . date('d/m/Y', strtotime((string) $al)) : '');
+                            if ($est === 'error' && $al) {
+                                // Falló la última descarga pero hay copia buena: se dice de cuándo es.
+                                $clase = 'fte-parcial';
+                                $txt = 'Copia del ' . date('d/m/Y', strtotime((string) $al));
+                            } else {
+                                $txt = ($est === 'ok' ? 'Al día' : ($est === 'parcial' ? 'Parcial' : ($est === 'error' ? 'Con error' : 'Copia')))
+                                    . ($al ? ' · ' . date('d/m/Y', strtotime((string) $al)) : '');
+                            }
                         } else {
                             $clase = 'fte-modulo';
                             $txt = 'En línea';

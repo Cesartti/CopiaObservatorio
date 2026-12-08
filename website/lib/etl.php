@@ -157,6 +157,18 @@ function etl_vencida(string $fuente): bool
     if (is_file($intento) && time() - (int) filemtime($intento) < 3600) {
         return false;
     }
+    if (!is_dir(ETL_CACHE_DIR) || !is_writable(ETL_CACHE_DIR)) {
+        // Sin carpeta escribible: se reintenta como mucho una vez al día.
+        try {
+            $pdo = cms_pdo();
+            $st = $pdo ? $pdo->prepare('SELECT ultima_ejecucion FROM etl_fuentes WHERE clave = ?') : null;
+            if ($st && $st->execute([$fuente]) && ($u = $st->fetchColumn()) && time() - strtotime((string) $u) < 86400) {
+                return false;
+            }
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
     $res = ETL_CACHE_DIR . '/' . etl_nombre_seguro($fuente) . '/resumen.json';
 
     return !is_file($res) || time() - (int) filemtime($res) > $horas * 3600;
@@ -198,7 +210,12 @@ function etl_ejecutar(string $fuente, string $disparador = 'cli', bool $forzar =
     }
     $dir = ETL_CACHE_DIR . '/' . etl_nombre_seguro($fuente);
     if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
-        return ['estado' => 'error', 'registros' => 0, 'bytes' => 0, 'capas' => [], 'mensaje' => 'No se pudo crear ' . $dir];
+        // Sin permiso de escritura (p. ej. SELinux en el docroot): queda registrado
+        // en el catálogo para que se vea en «Estado de datos», sin reintentar cada visita.
+        $msg = 'Sin permiso de escritura en data/etl/cache; se sigue usando la copia semilla';
+        etl_marcar_fuente(cms_pdo(), $fuente, 'error', $msg, $disparador);
+
+        return ['estado' => 'error', 'registros' => 0, 'bytes' => 0, 'capas' => [], 'mensaje' => $msg];
     }
     if (!$forzar && $disparador === 'web' && !etl_vencida($fuente)) {
         return ['estado' => 'omitida', 'registros' => 0, 'bytes' => 0, 'capas' => [], 'mensaje' => 'Caché vigente'];
@@ -257,6 +274,23 @@ function etl_ejecutar(string $fuente, string $disparador = 'cli', bool $forzar =
     fclose($lock);
 
     return $res;
+}
+
+/** Deja una corrida fallida en la bitácora y el estado en el catálogo. */
+function etl_marcar_fuente(?PDO $pdo, string $clave, string $estado, string $mensaje, string $disparador): void
+{
+    $id = etl_fuente_id($pdo, $clave);
+    if (!$pdo || !$id) {
+        return;
+    }
+    try {
+        $pdo->prepare('INSERT INTO etl_corridas (fuente_id, disparador, inicio, fin, estado, mensaje) VALUES (?, ?, NOW(), NOW(), ?, ?)')
+            ->execute([$id, substr($disparador, 0, 20), $estado, mb_substr($mensaje, 0, 500)]);
+        $pdo->prepare('UPDATE etl_fuentes SET ultima_ejecucion = NOW(), ultimo_estado = ?, ultimo_mensaje = ? WHERE id = ?')
+            ->execute([$estado, mb_substr($mensaje, 0, 500), $id]);
+    } catch (Throwable $e) {
+        // la migración aún no se aplicó
+    }
 }
 
 function etl_fuente_id(?PDO $pdo, string $clave): ?int
