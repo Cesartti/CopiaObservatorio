@@ -790,6 +790,7 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
             <?php endif; ?>
             <?php if ($economicoMode): ?>
             <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-hidrocarburos" type="button"><i class="fa-solid fa-oil-well me-1" aria-hidden="true"></i> Hidrocarburos en Boyacá</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-mineria" type="button"><i class="fa-solid fa-gem me-1" aria-hidden="true"></i> Minería en Boyacá</button></li>
             <?php endif; ?>
             <?php foreach ($msTabsFirst as $msRoot):
                 $msPaneId = cms_section_pane_id($slug, $msRoot);
@@ -932,6 +933,9 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
             <?php if ($economicoMode): ?>
             <div class="tab-pane fade" id="p-hidrocarburos">
                 <?php require __DIR__ . '/include/hidrocarburos-tab.php'; ?>
+            </div>
+            <div class="tab-pane fade" id="p-mineria">
+                <?php require __DIR__ . '/include/mineria-tab.php'; ?>
             </div>
             <?php endif; ?>
 

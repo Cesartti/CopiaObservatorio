@@ -13,6 +13,9 @@ api_ok([
         ['ruta' => 'api/v1/fuentes.php', 'descripcion' => 'Catálogo de fuentes de datos y estado de su última descarga'],
         ['ruta' => 'api/v1/hidrocarburos.php', 'descripcion' => 'Resumen de hidrocarburos en Boyacá (ANH)'],
         ['ruta' => 'api/v1/hidrocarburos.php?capa={areas|pozos|sismica2d|sismica3d|rezumaderos}', 'descripcion' => 'Capas GeoJSON WGS84 recortadas a Boyacá'],
+        ['ruta' => 'api/v1/mineria.php', 'descripcion' => 'Resumen de minería en Boyacá (ANM)'],
+        ['ruta' => 'api/v1/mineria.php?capa={titulos|solicitudes}', 'descripcion' => 'Títulos y solicitudes mineras (GeoJSON WGS84, sin datos personales)'],
+        ['ruta' => 'api/v1/capas.php?fuente={clave}&capa={capa}', 'descripcion' => 'Cualquier capa de las fuentes gestionadas por el motor ETL'],
     ],
     'contrato' => [
         'exito' => '{"data": ..., "meta": {...}}',

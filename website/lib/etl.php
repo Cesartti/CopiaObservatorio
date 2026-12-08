@@ -43,6 +43,12 @@ const ETL_USER_AGENT = 'RedObservatoriosBoyaca-ETL/1.0 (+https://observatorios.b
 function etl_fuentes_codigo(): array
 {
     $anh = 'https://geovisor.anh.gov.co/server/rest/services';
+    $anm = 'https://geo.anm.gov.co/webgis/rest/services/ANM';
+    // Polígono con el que se recortan todas las capas de todas las fuentes.
+    $recorte = [
+        'capa' => $anh . '/GEOVISOR_v32/ANH_ENTIDADES_TERRIT/MapServer/0',
+        'where' => "COD_DEPART = '15'",
+    ];
 
     return [
         'anh_geovisor' => [
@@ -52,11 +58,9 @@ function etl_fuentes_codigo(): array
             'url' => $anh,
             'visor' => 'https://geovisor.anh.gov.co/',
             'frecuencia_horas' => 24,
-            // Polígono con el que se recortan todas las capas.
-            'recorte' => [
-                'capa' => $anh . '/GEOVISOR_v32/ANH_ENTIDADES_TERRIT/MapServer/0',
-                'where' => "COD_DEPART = '15'",
-            ],
+            'observatorio' => 'economico',
+            'resumen' => 'etl_anh_resumen',
+            'recorte' => $recorte,
             'capas' => [
                 'areas' => [
                     'titulo' => 'Áreas del mapa de tierras',
@@ -104,6 +108,50 @@ function etl_fuentes_codigo(): array
                     'geometria' => 'punto',
                     'campos' => ['NOMBRE' => 'nombre', 'TIPO' => 'tipo', 'Litologia' => 'litologia'],
                     'municipio' => true,
+                ],
+            ],
+        ],
+        'anm_mineria' => [
+            'nombre' => 'Geovisor ANM · minería en Boyacá',
+            'entidad' => 'Agencia Nacional de Minería (ANM)',
+            'tipo' => 'arcgis_rest',
+            'url' => $anm,
+            'visor' => 'https://www.anm.gov.co/',
+            'frecuencia_horas' => 24,
+            'observatorio' => 'economico',
+            'resumen' => 'etl_anm_resumen',
+            'recorte' => $recorte,
+            'capas' => [
+                'titulos' => [
+                    'titulo' => 'Títulos mineros vigentes',
+                    'capa' => $anm . '/ServiciosANM/MapServer/4',
+                    'geometria' => 'poligono',
+                    'simplificar' => 0.0004,
+                    'campos' => [
+                        'CODIGO_EXPEDIENTE' => 'expediente', 'AREA_HA' => 'hectareas',
+                        'FECHA_DE_INSCRIPCION' => 'inscripcion', 'FECHA_TERMINACION' => 'terminacion',
+                        'MODALIDAD' => 'modalidad', 'ETAPA' => 'etapa', 'MINERALES' => 'minerales',
+                        'INSTRUMENTO_AMBIENTAL' => 'instrumento_ambiental', 'MUNICIPIOS' => 'municipios',
+                    ],
+                    'fechas' => ['inscripcion', 'terminacion'],
+                    'familia' => true,
+                    // Privacidad: el nombre solo se publica si el titular es una
+                    // empresa (NIT). Nunca se publican números de identificación.
+                    'titular' => ['nombre' => 'NOMBRE_DE_TITULAR', 'tipo' => 'TIPO_DE_IDENTIFICACION', 'destino' => 'titular'],
+                ],
+                'solicitudes' => [
+                    'titulo' => 'Solicitudes mineras en trámite',
+                    'capa' => $anm . '/ServiciosANM/MapServer/2',
+                    'geometria' => 'poligono',
+                    'simplificar' => 0.0004,
+                    'campos' => [
+                        'CODIGO_EXPEDIENTE' => 'expediente', 'AREA_HA' => 'hectareas',
+                        'FECHA_DE_SOLICITUD' => 'radicada', 'MODALIDAD' => 'modalidad',
+                        'MINERALES' => 'minerales', 'MUNICIPIOS' => 'municipios',
+                    ],
+                    'fechas' => ['radicada'],
+                    'familia' => true,
+                    'titular' => ['nombre' => 'NOMBRE_SOLICITANTE', 'tipo' => 'TIPO_DE_IDENTIFICACION', 'destino' => 'solicitante'],
                 ],
             ],
         ],
@@ -385,6 +433,16 @@ function etl_json(string $cuerpo, string $contexto): array
 function etl_arcgis_recorte(array $def, string $dir): array
 {
     $cache = $dir . '/recorte.json';
+    // El polígono de Boyacá es el mismo para todas las fuentes: si otra ya lo
+    // descargó, se reutiliza.
+    if (!is_file($cache)) {
+        foreach (glob(ETL_CACHE_DIR . '/*/recorte.json') ?: [] as $otro) {
+            if (time() - (int) filemtime($otro) < 30 * 86400) {
+                @copy($otro, $cache);
+                break;
+            }
+        }
+    }
     if (is_file($cache) && time() - (int) filemtime($cache) < 30 * 86400) {
         $g = json_decode((string) file_get_contents($cache), true);
         if (is_array($g) && !empty($g['rings'])) {
@@ -437,7 +495,10 @@ function etl_arcgis_capa(array $capa, array $recorte): array
     foreach (array_chunk($lista, 400) as $lote) {
         $params = [
             'objectIds' => implode(',', $lote),
-            'outFields' => implode(',', array_keys($capa['campos'])),
+            'outFields' => implode(',', array_unique(array_merge(
+                array_keys($capa['campos']),
+                isset($capa['titular']) ? [$capa['titular']['nombre'], $capa['titular']['tipo']] : []
+            ))),
             'returnGeometry' => 'true',
             'outSR' => '4326',
             'f' => 'geojson',
@@ -538,6 +599,50 @@ function etl_municipio_de(float $lon, float $lat): ?array
     return null;
 }
 
+/**
+ * Limpia un texto: espacios, vacíos y la doble codificación UTF-8 que traen
+ * algunos servicios («BolÃ­var» → «Bolívar»).
+ */
+function etl_texto(string $v): ?string
+{
+    $v = trim(preg_replace('/\s+/u', ' ', $v) ?? $v);
+    if ($v === '' || $v === '********') {
+        return null;
+    }
+    if (preg_match('/Ã.|Â./u', $v)) {
+        $r = @mb_convert_encoding($v, 'Windows-1252', 'UTF-8');
+        if (is_string($r) && mb_check_encoding($r, 'UTF-8')) {
+            $v = $r;
+        }
+    }
+
+    return mb_check_encoding($v, 'UTF-8') ? $v : mb_convert_encoding($v, 'UTF-8', 'UTF-8');
+}
+
+/**
+ * Algunas personas naturales tienen NIT. Un nombre de tres o más palabras, solo
+ * letras y sin ninguna marca de empresa se trata como persona natural.
+ */
+function etl_parece_persona(string $nombre): bool
+{
+    $n = etl_norm($nombre);
+    // Siglas societarias (palabra completa) y raíces de palabras de empresa
+    // (prefijo: «CARBONES», «MINERA», «INDUSTRIAS»…).
+    if (preg_match('/\b(S\.?\s?A\.?\s?S?\.?|SAS|LTDA|LIMITADA|LTD|E\.?S\.?P|E\.?U|CIA|S\.?C\.?A|SA|BIC)\b/u', $n)
+        || preg_match('/\b(MINER|CARBON|CEMENT|INDUSTR|CONSTRUC|INGENIER|TRANSPORT|AGREGAD|INVERSION|COMERCI|CORPORACI|FUNDACI|CONCESI|GOBERNACI|ALCALD|ASOCIA|COOPERA|COOP|EMPRES|SOCIEDA|COMPANI|CONSORCI|ESMERALD|ARCILL|LADRILL|CALIZ|MATERIAL|ENERG|DESARROLL|PROYECT|SERVICI|EXPLOTA|EXPLORA|EXTRAC|TRITURA|HOLDING|SUCURSAL|NACIONAL|COLOMBIA|MUNICIPIO|DEPARTAMENTO|INSTITUTO|AGENCIA|FONDO|GRUPO|UNION|HERMANOS|HIJOS|MINAS|CANTERA|AUTOPISTA|VIAL|INTERNACIONAL|RESOURCES|MINING|GLOBAL|ANDES|ORIENTE)/u', $n)) {
+        return false;
+    }
+    $palabras = preg_split('/\s+/u', trim($n)) ?: [];
+
+    return count($palabras) >= 3 && !preg_match('/[^A-Z\s]/u', $n);
+}
+
+/** ¿El tipo de identificación corresponde a una empresa (NIT)? */
+function etl_es_empresa(string $tipo): bool
+{
+    return (bool) preg_match('/^\s*(N\b|NIT)/iu', $tipo);
+}
+
 /** Normaliza los atributos: nombres propios, textos limpios, municipio. */
 function etl_transformar(array $features, array $capa): array
 {
@@ -547,14 +652,24 @@ function etl_transformar(array $features, array $capa): array
         foreach ($capa['campos'] as $origen => $destino) {
             $v = $f['properties'][$origen] ?? null;
             if (is_string($v)) {
-                $v = trim(preg_replace('/\s+/u', ' ', $v) ?? $v);
-                if ($v === '') {
-                    $v = null;
-                }
+                $v = etl_texto($v);
             } elseif (is_float($v)) {
                 $v = round($v, 2);
             }
+            if ($v !== null && in_array($destino, $capa['fechas'] ?? [], true) && is_numeric($v)) {
+                $v = gmdate('Y-m-d', (int) floor((float) $v / 1000));
+            }
             $p[$destino] = $v;
+        }
+        if (!empty($capa['familia'])) {
+            $p['familia'] = etl_familias_mineral($p['minerales'] ?? null)[0];
+        }
+        if (isset($capa['titular'])) {
+            $t = $capa['titular'];
+            $tipo = etl_texto((string) ($f['properties'][$t['tipo']] ?? '')) ?? '';
+            $nombre = etl_texto((string) ($f['properties'][$t['nombre']] ?? ''));
+            $p[$t['destino']] = (etl_es_empresa($tipo) && $nombre !== null && !etl_parece_persona($nombre))
+                ? $nombre : ($nombre ? 'Persona natural' : null);
         }
         $geom = $f['geometry'] ?? null;
         if (!is_array($geom)) {
@@ -618,8 +733,12 @@ function etl_arcgis_ejecutar(string $fuente, array $def, string $dir): array
             $datos[$clave] = json_decode((string) file_get_contents($p), true)['features'] ?? [];
         }
     }
+    $fnResumen = $def['resumen'] ?? '';
+    if (!is_callable($fnResumen)) {
+        throw new RuntimeException('La fuente no declara función de resumen');
+    }
     $res['bytes'] += etl_escribir($dir . '/resumen.json', json_encode(
-        etl_anh_resumen($def, $datos, $res),
+        $fnResumen($def, $datos, $res),
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
     ));
 
@@ -694,7 +813,7 @@ function etl_anh_resumen(array $def, array $datos, array $res): array
 }
 
 /** Estado público de las fuentes del catálogo (sin URLs privadas ni claves). */
-function etl_estado_fuentes(): array
+function etl_estado_fuentes(bool $interno = false): array
 {
     $pdo = cms_pdo();
     if (!$pdo) {
@@ -703,7 +822,7 @@ function etl_estado_fuentes(): array
     try {
         $filas = $pdo->query(
             'SELECT f.clave, f.nombre, f.entidad, f.tipo, f.frecuencia_horas, f.gestionada, f.activa, f.modulo,
-                    f.ultima_ejecucion, f.ultimo_exito, f.ultimo_estado, f.ultimos_registros,
+                    f.ultima_ejecucion, f.ultimo_exito, f.ultimo_estado, f.ultimos_registros, f.ultimo_mensaje,
                     o.slug AS observatorio
              FROM etl_fuentes f LEFT JOIN observatories o ON o.id = f.observatorio_id
              ORDER BY f.gestionada DESC, f.nombre'
@@ -720,7 +839,328 @@ function etl_estado_fuentes(): array
         $f['activa'] = (bool) $f['activa'];
         $f['frecuencia_horas'] = (int) $f['frecuencia_horas'];
         $f['ultimos_registros'] = $f['ultimos_registros'] !== null ? (int) $f['ultimos_registros'] : null;
+        if (!$interno) {
+            unset($f['ultimo_mensaje']); // puede traer rutas del servidor: solo para el CMS
+        }
     }
 
     return $filas;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Resumen de minería (ANM)                                           */
+/* ------------------------------------------------------------------ */
+
+/** Mayúsculas sin tildes, para comparar nombres. */
+function etl_norm(string $s): string
+{
+    $s = mb_strtoupper(trim($s), 'UTF-8');
+
+    return strtr($s, ['Á' => 'A', 'É' => 'E', 'Í' => 'I', 'Ó' => 'O', 'Ú' => 'U', 'Ü' => 'U', 'Ñ' => 'N']);
+}
+
+/** Familias de minerales para leer los títulos sin perderse en 200 variantes. */
+function etl_familias_mineral(?string $minerales): array
+{
+    $m = etl_norm((string) $minerales);
+    $reglas = [
+        'Carbón' => '/CARB/',
+        'Esmeraldas' => '/ESMERALD/',
+        'Materiales de construcción' => '/ARENA|GRAVA|RECEBO|ARCILLA|CONSTRUCC|GRAVILLA|ROCA O PIEDRA|PIEDRA|AGREGAD|PETREO/',
+        'Calizas y calcáreos' => '/CALIZ|CALCAR|MARMOL|DOLOMIT|CAL\b/',
+        'Hierro' => '/HIERRO/',
+        'Roca fosfórica' => '/FOSF/',
+        'Yeso' => '/YESO/',
+        'Metales preciosos y básicos' => '/\bORO\b|PLATA|COBRE|ZINC|PLOMO|MOLIBDENO|PLATINO/',
+        'Arcillas especiales y caolín' => '/CAOLIN|BENTONIT|FELDESPAT/',
+    ];
+    $f = [];
+    foreach ($reglas as $nombre => $re) {
+        if (preg_match($re, $m)) {
+            $f[] = $nombre;
+        }
+    }
+
+    return $f ?: ($m !== '' ? ['Otros minerales'] : ['Sin dato']);
+}
+
+/** Conteo por familia de mineral (un título cuenta una vez por familia). */
+function etl_por_familia(array $features): array
+{
+    $c = [];
+    foreach ($features as $f) {
+        foreach (etl_familias_mineral($f['properties']['minerales'] ?? null) as $fam) {
+            $c[$fam] = ($c[$fam] ?? 0) + 1;
+        }
+    }
+    arsort($c);
+
+    return $c;
+}
+
+/** Conteo por municipio de Boyacá a partir del campo de texto «municipios». */
+function etl_por_municipio_texto(array $features): array
+{
+    static $nombres = null;
+    if ($nombres === null) {
+        $nombres = [];
+        foreach (etl_municipios_boyaca() as $m) {
+            $nombres[etl_norm($m['nombre'])] = $m['nombre'];
+        }
+    }
+    $c = [];
+    foreach ($features as $f) {
+        $vistos = [];
+        foreach (preg_split('/\s*[,;]\s*/u', (string) ($f['properties']['municipios'] ?? '')) ?: [] as $mun) {
+            $k = etl_norm(preg_replace('/\s*\(.*\)$/u', '', $mun) ?? $mun);
+            if (isset($nombres[$k]) && !isset($vistos[$k])) {
+                $vistos[$k] = true;
+                $c[$nombres[$k]] = ($c[$nombres[$k]] ?? 0) + 1;
+            }
+        }
+    }
+    arsort($c);
+
+    return $c;
+}
+
+function etl_anm_resumen(array $def, array $datos, array $res): array
+{
+    $tit = $datos['titulos'] ?? [];
+    $sol = $datos['solicitudes'] ?? [];
+    $ha = 0.0;
+    foreach ($tit as $f) {
+        $ha += (float) ($f['properties']['hectareas'] ?? 0);
+    }
+    $empresas = etl_contar(array_filter($tit, fn ($f) => ($f['properties']['titular'] ?? 'Persona natural') !== 'Persona natural'
+        && !empty($f['properties']['titular'])), 'titular', 10);
+    $naturales = count(array_filter($tit, fn ($f) => ($f['properties']['titular'] ?? '') === 'Persona natural'));
+    $conInstrumento = count(array_filter($tit, fn ($f) => preg_match('/^(S[IÍ]|Y)/iu', (string) ($f['properties']['instrumento_ambiental'] ?? ''))));
+    $porMun = etl_por_municipio_texto($tit);
+
+    $capas = [];
+    foreach ($def['capas'] as $clave => $c) {
+        $capas[$clave] = [
+            'titulo' => $c['titulo'],
+            'registros' => count($datos[$clave] ?? []),
+            'estado' => $res['capas'][$clave]['estado'] ?? 'ok',
+            'servicio' => $c['capa'],
+        ];
+    }
+
+    return [
+        'fuente' => $def['entidad'],
+        'visor' => $def['visor'] ?? $def['url'],
+        'generado' => date('c'),
+        'estado' => $res['estado'],
+        'capas' => $capas,
+        'indicadores' => [
+            'titulos' => count($tit),
+            'hectareas_tituladas' => round($ha),
+            'municipios_con_titulos' => count($porMun),
+            'titulos_carbon' => count(array_filter($tit, fn ($f) => in_array('Carbón', etl_familias_mineral($f['properties']['minerales'] ?? null), true))),
+            'titulos_esmeraldas' => count(array_filter($tit, fn ($f) => in_array('Esmeraldas', etl_familias_mineral($f['properties']['minerales'] ?? null), true))),
+            'titulos_persona_natural' => $naturales,
+            'titulos_con_instrumento_ambiental' => $conInstrumento,
+            'solicitudes' => count($sol),
+        ],
+        'titulos_por_familia' => etl_por_familia($tit),
+        'solicitudes_por_familia' => etl_por_familia($sol),
+        'titulos_por_municipio' => array_slice($porMun, 0, 15, true),
+        'titulos_por_modalidad' => etl_contar($tit, 'modalidad', 8),
+        'titulos_por_etapa' => etl_contar($tit, 'etapa'),
+        'titulares_empresas' => $empresas,
+        'nota' => 'Títulos y solicitudes cuyo polígono toca Boyacá. Un título puede abarcar varios municipios y cuenta en cada uno. Por privacidad no se publican nombres de personas naturales ni números de identificación.',
+    ];
+}
+
+/* ------------------------------------------------------------------ */
+/*  Alertas (para el CMS)                                              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Fuentes que necesitan atención: con error en la última descarga o con
+ * datos más viejos que el doble de su frecuencia esperada.
+ *
+ * @return list<array{clave:string,nombre:string,motivo:string,nivel:string}>
+ */
+function etl_alertas(): array
+{
+    $alertas = [];
+    foreach (etl_estado_fuentes(true) as $f) {
+        if (!$f['activa']) {
+            continue;
+        }
+        $limite = max(2 * $f['frecuencia_horas'], 6) * 3600;
+        $bueno = $f['gestionada'] ? ($f['datos_al'] ?? $f['ultimo_exito']) : $f['ultimo_exito'];
+        $edad = $bueno ? time() - (int) strtotime((string) $bueno) : null;
+        if (($f['ultimo_estado'] ?? '') === 'error') {
+            $alertas[] = ['clave' => $f['clave'], 'nombre' => $f['nombre'], 'nivel' => 'danger',
+                'motivo' => 'La última descarga falló' . ($bueno ? '; se muestra la copia del ' . date('d/m/Y', (int) strtotime((string) $bueno)) : '') . '.'];
+        } elseif ($f['gestionada'] && $edad !== null && $edad > $limite) {
+            $alertas[] = ['clave' => $f['clave'], 'nombre' => $f['nombre'], 'nivel' => 'warning',
+                'motivo' => 'Los datos tienen ' . (int) floor($edad / 86400) . ' días; se esperaba actualizar cada ' . $f['frecuencia_horas'] . ' h. ¿Está programado el cron?'];
+        }
+    }
+
+    return $alertas;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Conocimiento para el asistente (fichas en lenguaje natural)        */
+/* ------------------------------------------------------------------ */
+
+function etl_fecha_larga(?string $iso): string
+{
+    $t = $iso ? strtotime($iso) : false;
+    if (!$t) {
+        return 'sin fecha';
+    }
+    $m = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+    return (int) date('j', $t) . ' de ' . $m[(int) date('n', $t)] . ' de ' . date('Y', $t);
+}
+
+/** «PUERTO BOYACÁ» → «Puerto Boyacá»; «ECOPETROL S.A.» → «Ecopetrol S.A.»; estados de la ANH con tilde. */
+function etl_nombre_propio(string $s): string
+{
+    $fijos = ['PRODUCCION' => 'producción', 'EXPLORACION' => 'exploración', 'EVALUACION' => 'evaluación',
+        'ESTUDIO ANH' => 'estudio ANH', 'SIN ASIGNAR' => 'sin asignar', 'AMBIENTAL' => 'ambiental',
+        'BASAMENTO CRISTALINO' => 'basamento cristalino', 'ASIGNADA' => 'asignada', 'RESERVADA' => 'reservada',
+        'DISPONIBLE' => 'disponible', 'NO APLICA' => 'no aplica',
+        'VMM' => 'Valle Medio del Magdalena', 'COR' => 'Cordillera Oriental', 'LLA' => 'Llanos Orientales'];
+    if (isset($fijos[$s])) {
+        return $fijos[$s];
+    }
+    $t = mb_convert_case(mb_strtolower($s, 'UTF-8'), MB_CASE_TITLE, 'UTF-8');
+    $t = preg_replace_callback('/(?<=\s)(De|Del|La|Las|Los|Y|E|En)(?=\s)/u', static fn ($m) => mb_strtolower($m[0], 'UTF-8'), $t) ?? $t;
+
+    return preg_replace_callback('/\b(S\.a\.s\.?|S\.a\.?|Sas|S A|Ltda|Ltd|Ag|Anh|Vmm|Cor|Lla)(?=\s|$|,|\))/u',
+        static fn ($m) => mb_strtoupper($m[0], 'UTF-8'), $t) ?? $t;
+}
+
+function etl_lista_texto(array $conteos, int $max = 5): string
+{
+    $partes = [];
+    foreach (array_slice($conteos, 0, $max, true) as $k => $v) {
+        $partes[] = (preg_match('/[a-z]/', (string) $k) ? (string) $k : etl_nombre_propio((string) $k)) . ' (' . number_format((float) $v, 0, ',', '.') . ')';
+    }
+
+    return implode(', ', $partes);
+}
+
+/**
+ * Fichas de texto, cada una autosuficiente y con su fuente y fecha de corte,
+ * para que el asistente pueda responder preguntas sobre los datos del motor
+ * ETL citando de dónde salen. Se publican en api/v1/conocimiento.php.
+ *
+ * @return list<array{id:string,dimension:string,actividad:string,sector:string,texto:string,valor:?float,anio:int,fuente:string,url:string}>
+ */
+function etl_conocimiento(): array
+{
+    $n = static fn ($v) => number_format((float) $v, 0, ',', '.');
+    $fichas = [];
+    $agregar = static function (string $id, string $actividad, string $sector, string $texto, ?float $valor, string $fuente, string $corte, string $url) use (&$fichas): void {
+        $fichas[] = [
+            'id' => $id, 'dimension' => 'Económica', 'actividad' => $actividad, 'sector' => $sector,
+            'texto' => $texto, 'valor' => $valor, 'anio' => (int) substr($corte, 0, 4) ?: (int) date('Y'),
+            'fuente' => $fuente, 'url' => $url,
+        ];
+    };
+
+    // ── Hidrocarburos (ANH) ──
+    if ($r = etl_resumen('anh_geovisor')) {
+        $i = $r['indicadores'] ?? [];
+        $corte = (string) ($r['generado'] ?? '');
+        $f = 'Agencia Nacional de Hidrocarburos (ANH), Geovisor · corte ' . etl_fecha_larga($corte);
+        $url = 'https://observatorios.boyaca.gov.co/observatorio.php?slug=economico#hidrocarburos';
+        $pre = 'Hidrocarburos en Boyacá (' . $f . '): ';
+        $agregar('anh-pozos', 'Hidrocarburos', 'Pozos', $pre . 'hay ' . $n($i['pozos'] ?? 0) . ' pozos de hidrocarburos (petróleo y gas) registrados en '
+            . $n($i['municipios_con_pozos'] ?? 0) . ' municipios del departamento. Los municipios con más pozos son '
+            . etl_lista_texto($r['pozos_por_municipio'] ?? [], 6) . '.', (float) ($i['pozos'] ?? 0), $f, $corte, $url);
+        $agregar('anh-areas', 'Hidrocarburos', 'Áreas del mapa de tierras', $pre . $n($i['areas'] ?? 0) . ' áreas del mapa de tierras de la ANH tocan el territorio de Boyacá: '
+            . etl_lista_texto($r['areas_por_estado'] ?? [], 8) . ' según su estado. Por clasificación: '
+            . etl_lista_texto($r['areas_por_clasificacion'] ?? [], 4) . '. Por cuenca sedimentaria: '
+            . etl_lista_texto($r['areas_por_cuenca'] ?? [], 5) . '.', (float) ($i['areas'] ?? 0), $f, $corte, $url);
+        $agregar('anh-operadores', 'Hidrocarburos', 'Operadores', $pre . 'los operadores con más áreas de hidrocarburos en Boyacá son '
+            . etl_lista_texto($r['operadores'] ?? [], 6) . '.', null, $f, $corte, $url);
+        $agregar('anh-sismica', 'Hidrocarburos', 'Exploración sísmica', $pre . 'en Boyacá hay ' . $n($i['sismica2d_lineas'] ?? 0)
+            . ' líneas de sísmica 2D que suman ' . $n($i['sismica2d_km'] ?? 0) . ' km y ' . $n($i['sismica3d_programas'] ?? 0)
+            . ' programas de sísmica 3D, además de ' . $n($i['rezumaderos'] ?? 0) . ' rezumaderos (afloramientos naturales de hidrocarburos).',
+            (float) ($i['sismica2d_km'] ?? 0), $f, $corte, $url);
+        foreach ($r['pozos_por_municipio'] ?? [] as $mun => $cant) {
+            $agregar('anh-pozos-' . etl_nombre_seguro(etl_norm((string) $mun)), 'Hidrocarburos', 'Pozos por municipio',
+                $pre . 'en el municipio de ' . etl_nombre_propio((string) $mun)
+                . ' la ANH registra ' . ($cant == 1 ? 'un pozo' : $n($cant) . ' pozos') . ' de hidrocarburos (petróleo y gas).', (float) $cant, $f, $corte, $url);
+        }
+    }
+
+    // ── Minería (ANM) ──
+    if ($r = etl_resumen('anm_mineria')) {
+        $i = $r['indicadores'] ?? [];
+        $corte = (string) ($r['generado'] ?? '');
+        $f = 'Agencia Nacional de Minería (ANM) · corte ' . etl_fecha_larga($corte);
+        $url = 'https://observatorios.boyaca.gov.co/observatorio.php?slug=economico#mineria';
+        $pre = 'Minería en Boyacá (' . $f . '): ';
+        $agregar('anm-titulos', 'Minería', 'Títulos mineros', $pre . 'hay ' . $n($i['titulos'] ?? 0) . ' títulos mineros vigentes que tocan '
+            . $n($i['municipios_con_titulos'] ?? 0) . ' municipios de Boyacá y suman ' . $n($i['hectareas_tituladas'] ?? 0) . ' hectáreas. '
+            . $n($i['titulos_persona_natural'] ?? 0) . ' están a nombre de personas naturales y ' . $n($i['titulos_con_instrumento_ambiental'] ?? 0)
+            . ' tienen instrumento ambiental registrado. Además hay ' . $n($i['solicitudes'] ?? 0) . ' solicitudes mineras en trámite.',
+            (float) ($i['titulos'] ?? 0), $f, $corte, $url);
+        $agregar('anm-minerales', 'Minería', 'Títulos por mineral', $pre . 'por mineral, los títulos vigentes se reparten así: '
+            . etl_lista_texto($r['titulos_por_familia'] ?? [], 10) . '. Un título con varios minerales cuenta en cada grupo. Las solicitudes en trámite por mineral: '
+            . etl_lista_texto($r['solicitudes_por_familia'] ?? [], 6) . '.', null, $f, $corte, $url);
+        $agregar('anm-etapas', 'Minería', 'Etapa y modalidad', $pre . 'por etapa, los títulos están en ' . etl_lista_texto($r['titulos_por_etapa'] ?? [], 5)
+            . '. Por modalidad: ' . etl_lista_texto($r['titulos_por_modalidad'] ?? [], 5) . '.', null, $f, $corte, $url);
+        $agregar('anm-empresas', 'Minería', 'Titulares', $pre . 'las empresas con más títulos mineros en Boyacá son '
+            . etl_lista_texto($r['titulares_empresas'] ?? [], 6) . '.', null, $f, $corte, $url);
+
+        // Una ficha por municipio, con sus minerales principales.
+        $p = etl_archivo('anm_mineria', 'titulos.geojson');
+        $tit = $p ? (json_decode((string) file_get_contents($p), true)['features'] ?? []) : [];
+        $porMun = [];
+        foreach (etl_municipios_boyaca() as $m) {
+            $porMun[etl_norm($m['nombre'])] = ['nombre' => $m['nombre'], 'n' => 0, 'fam' => []];
+        }
+        foreach ($tit as $t) {
+            $vistos = [];
+            foreach (preg_split('/\s*[,;]\s*/u', (string) ($t['properties']['municipios'] ?? '')) ?: [] as $mun) {
+                $k = etl_norm($mun);
+                if (!isset($porMun[$k]) || isset($vistos[$k])) {
+                    continue;
+                }
+                $vistos[$k] = true;
+                $porMun[$k]['n']++;
+                foreach (etl_familias_mineral($t['properties']['minerales'] ?? null) as $fam) {
+                    $porMun[$k]['fam'][$fam] = ($porMun[$k]['fam'][$fam] ?? 0) + 1;
+                }
+            }
+        }
+        $munPorFam = [];
+        foreach ($porMun as $k => $m) {
+            if ($m['n'] === 0) {
+                continue;
+            }
+            arsort($m['fam']);
+            foreach ($m['fam'] as $fam => $c) {
+                $munPorFam[$fam][$m['nombre']] = $c;
+            }
+            $agregar('anm-mun-' . etl_nombre_seguro($k), 'Minería', 'Títulos por municipio', $pre . 'en el municipio de '
+                . etl_nombre_propio($m['nombre']) . ' hay ' . ($m['n'] === 1 ? 'un título minero vigente' : $n($m['n']) . ' títulos mineros vigentes')
+                . '; por mineral: ' . etl_lista_texto($m['fam'], 5) . '.', (float) $m['n'], $f, $corte, $url);
+        }
+        // Una ficha por mineral, con los municipios donde más se titula.
+        foreach ($r['titulos_por_familia'] ?? [] as $fam => $c) {
+            if (in_array($fam, ['Sin dato', 'Otros minerales'], true)) {
+                continue;
+            }
+            arsort($munPorFam[$fam]);
+            $agregar('anm-fam-' . etl_nombre_seguro(etl_norm((string) $fam)), 'Minería', 'Títulos de ' . mb_strtolower((string) $fam, 'UTF-8'),
+                $pre . 'hay ' . $n($c) . ' títulos mineros vigentes de ' . mb_strtolower((string) $fam, 'UTF-8') . ' en Boyacá. Los municipios con más títulos de '
+                . mb_strtolower((string) $fam, 'UTF-8') . ' son ' . etl_lista_texto($munPorFam[$fam] ?? [], 8) . '. Solicitudes en trámite de '
+                . mb_strtolower((string) $fam, 'UTF-8') . ': ' . $n($r['solicitudes_por_familia'][$fam] ?? 0) . '.', (float) $c, $f, $corte, $url);
+        }
+    }
+
+    return $fichas;
 }

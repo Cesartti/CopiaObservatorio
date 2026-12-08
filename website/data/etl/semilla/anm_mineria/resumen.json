@@ -1,0 +1,100 @@
+{
+    "fuente": "Agencia Nacional de Minería (ANM)",
+    "visor": "https://www.anm.gov.co/",
+    "generado": "2026-12-08T11:12:28-05:00",
+    "estado": "ok",
+    "capas": {
+        "titulos": {
+            "titulo": "Títulos mineros vigentes",
+            "registros": 1114,
+            "estado": "ok",
+            "servicio": "https://geo.anm.gov.co/webgis/rest/services/ANM/ServiciosANM/MapServer/4"
+        },
+        "solicitudes": {
+            "titulo": "Solicitudes mineras en trámite",
+            "registros": 810,
+            "estado": "ok",
+            "servicio": "https://geo.anm.gov.co/webgis/rest/services/ANM/ServiciosANM/MapServer/2"
+        }
+    },
+    "indicadores": {
+        "titulos": 1114,
+        "hectareas_tituladas": 173069,
+        "municipios_con_titulos": 104,
+        "titulos_carbon": 418,
+        "titulos_esmeraldas": 273,
+        "titulos_persona_natural": 726,
+        "titulos_con_instrumento_ambiental": 561,
+        "solicitudes": 810
+    },
+    "titulos_por_familia": {
+        "Carbón": 418,
+        "Materiales de construcción": 403,
+        "Esmeraldas": 273,
+        "Calizas y calcáreos": 115,
+        "Arcillas especiales y caolín": 47,
+        "Roca fosfórica": 26,
+        "Otros minerales": 21,
+        "Hierro": 16,
+        "Metales preciosos y básicos": 13,
+        "Yeso": 7
+    },
+    "solicitudes_por_familia": {
+        "Materiales de construcción": 388,
+        "Carbón": 325,
+        "Esmeraldas": 230,
+        "Calizas y calcáreos": 113,
+        "Yeso": 66,
+        "Metales preciosos y básicos": 40,
+        "Roca fosfórica": 34,
+        "Hierro": 31,
+        "Arcillas especiales y caolín": 29,
+        "Otros minerales": 6
+    },
+    "titulos_por_municipio": {
+        "SOGAMOSO": 102,
+        "MUZO": 77,
+        "QUÍPAMA": 63,
+        "TÓPAGA": 54,
+        "SAN PABLO DE BORBUR": 54,
+        "TASCO": 50,
+        "MARIPÍ": 46,
+        "SOCHA": 44,
+        "PAIPA": 42,
+        "SOCOTÁ": 40,
+        "OTANCHE": 37,
+        "CHIVOR": 35,
+        "FIRAVITOBA": 32,
+        "TUNJA": 32,
+        "CORRALES": 31
+    },
+    "titulos_por_modalidad": {
+        "CONTRATO DE CONCESIÓN (L 685)": 834,
+        "CONTRATO EN VIRTUD DE APORTE": 111,
+        "LICENCIA DE EXPLOTACIÓN": 48,
+        "CONTRATO DE CONCESIÓN (D 2655)": 45,
+        "CONTRATO DE CONCESIÓN DIFERENCIAL": 24,
+        "LICENCIA ESPECIAL MATERIAL DE CONSTRUCCIÓN": 20,
+        "AUTORIZACIÓN TEMPORAL": 20,
+        "CONTRATO ESPECIAL DE CONCESIÓN": 10
+    },
+    "titulos_por_etapa": {
+        "Explotación": 982,
+        "Exploración": 98,
+        "Construcción y montaje": 19,
+        "Sin dato": 15
+    },
+    "titulares_empresas": {
+        "SANOHA MINERIA, MEDIO AMBIENTE Y FORESTAL S.A.S. EN REORGANIZACION": 11,
+        "PUERTO ARTURO S.A.S": 10,
+        "SUMINISTROS DE COLOMBIA S.A.S.": 8,
+        "ACERIAS PAZ DEL RIO S A": 6,
+        "CONSORCIO CORREDORES VIALES 063": 6,
+        "COOP. BOYACENSE PRODUCTORES CARBON": 5,
+        "CEMENTOS ARGOS S.A": 5,
+        "AUTOPISTA MAGDALENA MEDIO SAS": 5,
+        "INDUSTRIAS CONSTRUCCIONES CIVILES Y ESTRUCTURAS METALMECANICAS S.A.S.": 4,
+        "CEMEX COLOMBIA S.A.": 4
+    },
+    "nota": "Títulos y solicitudes cuyo polígono toca Boyacá. Un título puede abarcar varios municipios y cuenta en cada uno. Por privacidad no se publican nombres de personas naturales ni números de identificación."
+}

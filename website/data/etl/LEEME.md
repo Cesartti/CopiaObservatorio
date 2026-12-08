@@ -17,6 +17,16 @@ Carpeta de trabajo del motor ETL (`website/lib/etl.php`).
 | Clave | Entidad | Capas | Frecuencia |
 |---|---|---|---|
 | `anh_geovisor` | Agencia Nacional de Hidrocarburos | `areas`, `pozos`, `sismica2d`, `sismica3d`, `rezumaderos` (+ `limite`) | 24 h |
+| `anm_mineria` | Agencia Nacional de Minería | `titulos`, `solicitudes` (+ `limite`) | 24 h |
+
+Privacidad (ANM): el nombre del titular o solicitante solo se publica si es una
+empresa (NIT); las personas naturales aparecen como «Persona natural» y nunca se
+descargan ni publican números de identificación. Las solicitudes de áreas de
+reserva especial (puntos por beneficiario) no se descargan.
+
+Las fuentes que ya consultaban los módulos (NOAA, NASA FIRMS y EONET, IDEAM FEWS,
+TRM) no pasan por el motor: anotan su estado en `etl_fuentes` mediante
+`lib/etl_registro.php` cada vez que hacen una descarga real.
 
 Las capas se declaran en `etl_fuentes_codigo()` (servicio, campos publicados y su
 nombre propio, geometría, simplificación). El estado de cada fuente y la bitácora
@@ -32,8 +42,28 @@ php scripts/etl_runner.php anh_geovisor --semilla   # y actualizar la copia del 
 php scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca   # sobre el docroot publicado
 ```
 
-Además, `api/v1/hidrocarburos.php` refresca la fuente después de responder si el
-caché está vencido (solo con php-fpm, que tiene `fastcgi_finish_request`).
+Además, la API (`api/v1/capas.php`, `hidrocarburos.php`, `mineria.php`) refresca la
+fuente después de responder si el caché está vencido (solo con php-fpm, que tiene
+`fastcgi_finish_request`), y el CMS tiene el botón «Descargar ahora» en
+**Fuentes de datos automáticas** (`cms/fuentes-datos.php`).
+
+## Agregar una fuente nueva (ArcGIS REST)
+
+1. Declararla en `etl_fuentes_codigo()` con sus capas (`capa`, `geometria`,
+   `campos` origen → destino, y opcionalmente `simplificar`, `municipio`,
+   `fechas`, `titular`, `familia`) y una función de `resumen`.
+2. Registrarla en `etl_fuentes` con una migración idempotente.
+3. Correr `php scripts/etl_runner.php <clave> --semilla` y versionar la semilla.
+4. Para mostrarla: una pestaña en `include/` que use `assets/js/etl-mapa.js`
+   (ver `hidrocarburos-tab.php` o `mineria-tab.php`) y los estilos `include/etl-estilos.php`.
+5. Si debe llegar al asistente, sumar sus fichas en `etl_conocimiento()`.
+
+## Asistente
+
+`api/v1/conocimiento.php` publica fichas en lenguaje natural (con fuente y fecha
+de corte) generadas desde los resúmenes. El asistente local las carga con
+`AsistenteOllama/ingestar_fuentes_etl.py` (idempotente: solo reemplaza sus propias
+filas, marcadas `tipo_precio = 'etl'`).
 
 ## Reglas
 

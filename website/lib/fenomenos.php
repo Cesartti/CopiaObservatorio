@@ -15,6 +15,7 @@
  */
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/etl_registro.php';
 
 const FEN_CACHE_DIR = __DIR__ . '/../data/fenomenos/cache';
 
@@ -36,6 +37,7 @@ function fen_http_cache(string $url, string $clave, int $ttl, int $timeout = 8):
         'header' => "User-Agent: RedObservatoriosBoyaca/1.0 (observatorios.boyaca.gov.co)\r\n",
     ], 'ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
     $datos = @file_get_contents($url, false, $ctx);
+    etl_registrar_url($url, $datos !== false && $datos !== '');
     if ($datos === false || $datos === '') {
         // Sin red: se sirve la copia vieja si existe.
         return is_file($archivo) ? (@file_get_contents($archivo) ?: null) : null;

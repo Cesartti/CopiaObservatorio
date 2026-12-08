@@ -35,6 +35,20 @@ if ($pdo) {
 require __DIR__ . '/includes/header.php';
 ?>
             <h1 class="h3 mb-3">Panel CMS</h1>
+            <?php
+            // Alertas del motor ETL: fuentes con error o con datos vencidos.
+            $etlAlertas = [];
+            if (auth_can('charts', false)) {
+                require_once __DIR__ . '/../lib/etl.php';
+                $etlAlertas = etl_alertas();
+            }
+            if ($etlAlertas): ?>
+                <div class="alert alert-warning small">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i><b><?= count($etlAlertas) ?> fuente(s) de datos necesitan atención:</b>
+                    <?= htmlspecialchars(implode(' · ', array_column($etlAlertas, 'nombre'))) ?>.
+                    <a href="fuentes-datos.php">Ver detalle</a>
+                </div>
+            <?php endif; ?>
             <p class="text-muted">Gestione contenido del portal, tableros y gráficos (compatible con <a href="https://developers.google.com/chart/interactive/docs/gallery" target="_blank" rel="noopener">Google Charts</a>) sin editar código.</p>
 
             <?php if ($pdo): ?>

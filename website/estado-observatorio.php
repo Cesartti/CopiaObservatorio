@@ -90,8 +90,16 @@ $etlObs = ['economico' => 'Económico', 'social' => 'Social', 'ambiente' => 'Amb
                                     . ($al ? ' · ' . date('d/m/Y', strtotime((string) $al)) : '');
                             }
                         } else {
-                            $clase = 'fte-modulo';
-                            $txt = 'En línea';
+                            // Fuentes de los módulos: el estado lo anotan al descargar.
+                            $est = (string) ($f['ultimo_estado'] ?? '');
+                            $al = $f['ultimo_exito'] ?? null;
+                            if ($est === 'error') {
+                                $clase = 'fte-parcial';
+                                $txt = 'Sin respuesta' . ($al ? ' · último dato ' . date('d/m/Y', strtotime((string) $al)) : '');
+                            } else {
+                                $clase = $est === 'ok' ? 'fte-ok' : 'fte-modulo';
+                                $txt = 'En línea' . ($al ? ' · ' . date('d/m/Y', strtotime((string) $al)) : '');
+                            }
                         } ?>
                         <tr>
                             <td><b><?= htmlspecialchars((string) $f['nombre']) ?></b></td>

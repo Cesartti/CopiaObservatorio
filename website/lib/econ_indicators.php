@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/etl_registro.php';
+
 /**
  * Indicadores económicos en vivo con caché en archivo (1 hora).
  * Fuentes públicas gratuitas:
@@ -77,8 +79,8 @@ function econ_fetch_trm(): ?array
     // datos.gov.co — dataset oficial TRM
     $url = 'https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=2';
     $raw = econ_http_get($url, 5);
-    if ($raw === null) return null;
-    $j = json_decode($raw, true);
+    $j = $raw !== null ? json_decode($raw, true) : null;
+    etl_registrar_url($url, is_array($j) && !empty($j[0]['valor']));
     if (!is_array($j) || empty($j[0]['valor'])) return null;
     $curr = (float) $j[0]['valor'];
     $prev = isset($j[1]['valor']) ? (float) $j[1]['valor'] : $curr;

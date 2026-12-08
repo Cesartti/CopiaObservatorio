@@ -48,6 +48,7 @@ $role = htmlspecialchars($u['role'] ?? '');
                 <a href="<?= htmlspecialchars(app_url('website/cms/tableros.php')) ?>" class="<?= ($cmsNav ?? '') === 'charts' ? 'active' : '' ?>"><i class="fa-solid fa-chart-column me-2"></i>Tableros y gráficos</a>
                 <a href="<?= htmlspecialchars(app_url('website/cms/indicators.php')) ?>" class="<?= ($cmsNav ?? '') === 'indicators' ? 'active' : '' ?>"><i class="fa-solid fa-list-check me-2"></i>Indicadores · Hoja de vida</a>
                 <a href="<?= htmlspecialchars(app_url('website/cms/indicadores-carga.php')) ?>" class="<?= ($cmsNav ?? '') === 'ind_carga' ? 'active' : '' ?>"><i class="fa-solid fa-file-arrow-up me-2"></i>Cargar / actualizar indicadores</a>
+                <a href="<?= htmlspecialchars(app_url('website/cms/fuentes-datos.php')) ?>" class="<?= ($cmsNav ?? '') === 'fuentes' ? 'active' : '' ?>"><i class="fa-solid fa-arrows-rotate me-2"></i>Fuentes de datos automáticas</a>
             <?php endif; ?>
             <?php if (auth_can('tabs', false)): ?>
                 <a href="<?= htmlspecialchars(app_url('website/cms/tabs.php')) ?>" class="<?= ($cmsNav ?? '') === 'tabs' ? 'active' : '' ?>"><i class="fa-solid fa-table-columns me-2"></i>Pestañas micrositios</a>

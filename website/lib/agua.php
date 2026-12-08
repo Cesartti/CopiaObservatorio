@@ -27,6 +27,7 @@
  */
 
 require_once __DIR__ . '/fenomenos.php';
+require_once __DIR__ . '/etl_registro.php';
 
 const AGUA_FEWS_BASE = 'https://fews.ideam.gov.co/visorfews/data/';
 const AGUA_VISOR = 'https://fews.ideam.gov.co/visorfews/nacional';
@@ -119,6 +120,7 @@ function agua_descargar(string $url): ?string
         $r = curl_exec($c);
         $ok = ($r !== false && curl_getinfo($c, CURLINFO_HTTP_CODE) === 200);
         curl_close($c);
+        etl_registrar_url($url, $ok);
         if ($ok) {
             return (string) $r;
         }
@@ -135,6 +137,7 @@ function agua_descargar(string $url): ?string
         'ssl' => $ssl,
     ]);
     $r = @file_get_contents($url, false, $ctx);
+    etl_registrar_url($url, !($r === false || $r === ''));
 
     return ($r === false || $r === '') ? null : $r;
 }
