@@ -1,44 +1,22 @@
 <?php
-session_start();
-$_SESSION['claseind']=$_POST['claseind'];
-$_SESSION['indicador']=$_POST['indicador'];
-$_SESSION['type']=0;
-if (isset($_POST['uploadBtn']) && $_POST['uploadBtn'] == 'Enviar') {
-	if( $_POST['claseind']==0){
-        $_SESSION['message'] = "Error no ha seleccionado el observatorio";
-		$_SESSION['type']=1;
-	}elseif ((strlen($_POST['indicador'])==0) || strlen($_POST['indicador'])==''){
-        $_SESSION['message'] = "debe digitar un código del indicador (máximo 3 dígitos)";
-		$_SESSION['type']=1;
-	}elseif (isset($_FILES['uploadedFile']) && $_FILES['uploadedFile']['error'] === UPLOAD_ERR_OK) {
-		$fileTmpPath = $_FILES['uploadedFile']['tmp_name'];
-		$fileName = $_FILES['uploadedFile']['name'];
-		$fileSize = $_FILES['uploadedFile']['size'];
-		$fileType = $_FILES['uploadedFile']['type'];
-		$clase_ind  = $_POST['claseind'];
-		$indicador = str_pad($_POST['indicador'], 3, "0", STR_PAD_LEFT);
-		$fileNew  = $clase_ind.$indicador;
-		$fileNameCmps = explode(".", $fileName);
-		$fileExtension = strtolower(end($fileNameCmps));
-		$newFileName = $fileNew.'.'. $fileExtension;
-		$allowedfileExtensions = array('xlsx');
-		if (in_array($fileExtension, $allowedfileExtensions)) {
-			$uploadFileDir = '/root/flow/datalake/';
-			$dest_path = $uploadFileDir . $newFileName;
-			if(move_uploaded_file($fileTmpPath, $dest_path))
-				$_SESSION['message']="Archivo cargado con éxito para el indicador No.... ".$fileNew;	
-			else{
-				$_SESSION['message'] = 'Error carga en indicador No. '.$fileNew.' error al mover el archivo al directorio de carga ('.$fileTmpPath.','.$dest_path.').';
-				$_SESSION['type']=1;
-			}
-		}else{
-			$_SESSION['message'] = "Error en la extensión del archivo, debe ser xlsx ";
-			$_SESSION['type']=1;
-		}
-	}else{
-		$_SESSION['message'] = "Error no ha seleccionado el archivo";
-		$_SESSION['type']=1;
-	}
-}
-header("Location: index.php");
-?>
+/*
+ * Página retirada el 8 de diciembre de 2026.
+ *
+ * Aquí estaba el formulario antiguo «Actualización de fuentes» (carga de Excel
+ * al flujo de indicadores) y un phpinfo(). Ya no se usan: los indicadores se
+ * cargan desde el CMS (cms/indicadores-carga.php).
+ *
+ * El archivo se conserva vacío a propósito: el despliegue copia con rsync sin
+ * --delete, así que borrarlo del repositorio dejaría la versión vieja viva en
+ * el servidor. El inicio de sesión del CMS sigue en admin/auth/ y admin/logout.php.
+ */
+http_response_code(404);
+header('Content-Type: text/html; charset=UTF-8');
+header('X-Robots-Tag: noindex');
+?><!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Página no encontrada</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="font-family:system-ui,sans-serif;max-width:560px;margin:4rem auto;padding:0 1rem;color:#1f2937">
+<h1 style="font-size:1.4rem">Esta página ya no existe</h1>
+<p><a href="/">Ir a la Red de Observatorios de Boyacá</a></p>
+</body></html>

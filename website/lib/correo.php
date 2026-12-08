@@ -9,6 +9,10 @@
  *   seguridad 'tls'  → STARTTLS (puerto 587)
  *   seguridad 'none' → sin cifrado; solo se acepta contra localhost (pruebas)
  *
+ * Con 'metodo' => 'graph' se envía por Microsoft Graph (Microsoft 365) con una
+ * aplicación registrada en Entra ID (permiso de aplicación Mail.Send): no usa
+ * la contraseña del buzón y no depende de SMTP AUTH.
+ *
  * El certificado del servidor siempre se verifica.
  */
 
@@ -27,7 +31,19 @@ function correo_config(): ?array
         return null;
     }
     $c = require $archivo;
-    if (!is_array($c) || empty($c['host']) || empty($c['remitente']) || empty($c['destinatarios'])) {
+    if (!is_array($c) || empty($c['remitente']) || empty($c['destinatarios'])) {
+        return null;
+    }
+    $c['metodo'] = strtolower((string) ($c['metodo'] ?? 'smtp'));
+    if ($c['metodo'] === 'graph') {
+        if (empty($c['tenant']) || empty($c['client_id']) || empty($c['client_secret'])) {
+            return null;
+        }
+        $c['destinatarios'] = array_values(array_filter((array) $c['destinatarios'], static fn ($d) => filter_var($d, FILTER_VALIDATE_EMAIL)));
+
+        return $cfg = $c['destinatarios'] ? $c : null;
+    }
+    if (empty($c['host'])) {
         return null;
     }
     $c['puerto'] = (int) ($c['puerto'] ?? 465);
@@ -54,6 +70,9 @@ function correo_enviar(string $asunto, string $texto, ?array $para = null, ?arra
     $para = array_values(array_filter($para ?? $cfg['destinatarios'], static fn ($d) => filter_var($d, FILTER_VALIDATE_EMAIL)));
     if (!$para) {
         return 'Sin destinatarios válidos.';
+    }
+    if (($cfg['metodo'] ?? 'smtp') === 'graph') {
+        return correo_enviar_graph($asunto, $texto, $para, $cfg);
     }
     $host = (string) $cfg['host'];
     $ctx = stream_context_create(['ssl' => [
@@ -133,6 +152,64 @@ function correo_enviar(string $asunto, string $texto, ?array $para = null, ?arra
         @fwrite($s, "QUIT\r\n");
         @fclose($s);
 
+        return $e->getMessage();
+    }
+}
+
+/** POST con cURL y certificado verificado. Devuelve [código HTTP, cuerpo]. */
+function correo_post(string $url, string $cuerpo, array $cabeceras): array
+{
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true, CURLOPT_POSTFIELDS => $cuerpo, CURLOPT_HTTPHEADER => $cabeceras,
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_CONNECTTIMEOUT => 15,
+        CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
+    ]);
+    $r = curl_exec($ch);
+    $cod = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+    if ($r === false) {
+        throw new RuntimeException('Sin conexión: ' . $err);
+    }
+
+    return [$cod, (string) $r];
+}
+
+/** Envío por Microsoft Graph con credenciales de aplicación (client credentials). */
+function correo_enviar_graph(string $asunto, string $texto, array $para, array $cfg): string
+{
+    try {
+        [$cod, $r] = correo_post(
+            'https://login.microsoftonline.com/' . rawurlencode((string) $cfg['tenant']) . '/oauth2/v2.0/token',
+            http_build_query([
+                'client_id' => $cfg['client_id'], 'client_secret' => $cfg['client_secret'],
+                'scope' => 'https://graph.microsoft.com/.default', 'grant_type' => 'client_credentials',
+            ]),
+            ['Content-Type: application/x-www-form-urlencoded']
+        );
+        $tok = json_decode($r, true)['access_token'] ?? null;
+        if ($cod !== 200 || !$tok) {
+            $e = json_decode($r, true);
+            throw new RuntimeException('Microsoft no entregó el token (' . $cod . '): ' . mb_substr((string) ($e['error_description'] ?? $e['error'] ?? ''), 0, 160));
+        }
+        $msg = ['message' => [
+            'subject' => $asunto,
+            'body' => ['contentType' => 'Text', 'content' => $texto],
+            'toRecipients' => array_map(static fn ($d) => ['emailAddress' => ['address' => $d]], $para),
+        ], 'saveToSentItems' => false];
+        [$cod, $r] = correo_post(
+            'https://graph.microsoft.com/v1.0/users/' . rawurlencode((string) $cfg['remitente']) . '/sendMail',
+            (string) json_encode($msg, JSON_UNESCAPED_UNICODE),
+            ['Authorization: Bearer ' . $tok, 'Content-Type: application/json']
+        );
+        if ($cod !== 202) {
+            $e = json_decode($r, true);
+            throw new RuntimeException('Graph rechazó el envío (' . $cod . '): ' . mb_substr((string) ($e['error']['message'] ?? $r), 0, 160));
+        }
+
+        return '';
+    } catch (Throwable $e) {
         return $e->getMessage();
     }
 }

@@ -9,6 +9,12 @@
  *   Gmail / Google Workspace:  host smtp.gmail.com,   puerto 465, seguridad 'ssl'
  *   Office 365 institucional:  host smtp.office365.com, puerto 587, seguridad 'tls'
  *
+ * Microsoft 365 (correo @boyaca.gov.co): si TI no permite SMTP AUTH, use Microsoft
+ * Graph con una aplicación registrada en Entra ID (permiso de aplicación Mail.Send,
+ * limitado a este buzón):
+ *   'metodo' => 'graph', 'tenant' => '…', 'client_id' => '…', 'client_secret' => '…',
+ *   'remitente' => 'buzon@boyaca.gov.co', 'destinatarios' => [...]
+ *
  * Probar el envío (manda un correo a los destinatarios):
  *   php scripts/etl_runner.php --probar-correo --sitio=/var/www/html/observatorioboyaca
  */
