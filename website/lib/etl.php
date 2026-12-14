@@ -301,7 +301,10 @@ function etl_vencida(string $fuente): bool
     }
     $res = ETL_CACHE_DIR . '/' . etl_nombre_seguro($fuente) . '/resumen.json';
 
-    return !is_file($res) || time() - (int) filemtime($res) > $horas * 3600;
+    // Margen de 30 min: el cron diario corre siempre a la misma hora y el resumen
+    // anterior se escribió unos segundos o minutos después de esa hora; sin el
+    // margen la fuente diaria se saltaba un día sí y otro no.
+    return !is_file($res) || time() - (int) filemtime($res) > $horas * 3600 - 1800;
 }
 
 /**
