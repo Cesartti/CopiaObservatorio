@@ -17,7 +17,7 @@ require_once __DIR__ . '/../lib/tableros_admin.php';
 
 $cmsTitle = 'Tableros de datos';
 $cmsNav = 'td';
-$observatories = require __DIR__ . '/../config/observatories.php';
+$observatories = (require __DIR__ . '/../config/observatories.php') + (require __DIR__ . '/../config/observatorios_internos.php');
 $pdo = cms_pdo();
 $puede = auth_can('charts', true);
 $h = static fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');

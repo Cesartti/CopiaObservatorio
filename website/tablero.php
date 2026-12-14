@@ -11,12 +11,15 @@
  */
 header('Content-Type: text/html; charset=UTF-8');
 $observatories = require __DIR__ . '/config/observatories.php';
+// Observatorios en construcción: solo tablero, sin micrositio ni menú (ver config/observatorios_internos.php).
+$internos = require __DIR__ . '/config/observatorios_internos.php';
 $slug = preg_replace('/[^a-z0-9_-]/', '', (string) ($_GET['obs'] ?? 'economico')) ?? '';
-if (!isset($observatories[$slug])) {
+$interno = !isset($observatories[$slug]) && isset($internos[$slug]);
+if (!isset($observatories[$slug]) && !$interno) {
     http_response_code(404);
     exit('Observatorio no encontrado');
 }
-$obs = $observatories[$slug];
+$obs = $observatories[$slug] ?? $internos[$slug];
 require_once __DIR__ . '/lib/tableros.php';
 
 $pdo = cms_pdo();
@@ -25,6 +28,12 @@ if ($pdo && td_tablas_listas($pdo)) {
     td_instalar_semilla($pdo, $slug);
     $est = td_estructura($pdo, $slug, false, td_equipo());
 }
+// Un observatorio interno no existe para el público mientras su tablero no esté publicado.
+if ($interno && !$est) {
+    http_response_code(404);
+    exit('Observatorio no encontrado');
+}
+$volver = $interno ? 'index.php' : 'observatorio.php?slug=' . $slug;
 // Sin publicar: solo lo ve el equipo con sesión en el CMS, y nunca se indexa ni se cachea.
 $borrador = $est && !(int) $est['activo'];
 if ($borrador) {
@@ -90,7 +99,7 @@ $estructuraJs = $est ? [
     <div class="td-contenedor td-top__fila">
         <a class="td-top__marca" href="index.php"><img src="assets/svg/logo.svg" alt="" width="38" height="38"> <span>Red de Observatorios<br><small>de Boyacá</small></span></a>
         <nav class="td-top__nav" aria-label="Navegación del portal">
-            <a href="observatorio.php?slug=<?= $h($slug) ?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <?= $h($obs['name']) ?></a>
+            <a href="<?= $h($volver) ?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <?= $h($obs['name']) ?></a>
             <a href="api/v1/tableros.php" title="Datos abiertos en JSON y CSV"><i class="fa-solid fa-code" aria-hidden="true"></i> API de datos</a>
         </nav>
     </div>
@@ -101,7 +110,7 @@ $estructuraJs = $est ? [
     <section class="td-contenedor td-vacio-grande">
         <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
         <h1>El tablero de datos de este observatorio estará disponible próximamente</h1>
-        <p><a href="observatorio.php?slug=<?= $h($slug) ?>">Volver al <?= $h($obs['name']) ?></a></p>
+        <p><a href="<?= $h($volver) ?>">Volver al <?= $h($obs['name']) ?></a></p>
     </section>
 <?php else: ?>
     <?php if ($borrador): ?>

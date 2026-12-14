@@ -15,7 +15,7 @@ if (!$p) {
     http_response_code(404);
     exit('Página no encontrada. <a href="tableros-datos.php">Volver</a>');
 }
-$observatories = require __DIR__ . '/../config/observatories.php';
+$observatories = (require __DIR__ . '/../config/observatories.php') + (require __DIR__ . '/../config/observatorios_internos.php');
 $obs = $observatories[$p['observatorio']] ?? reset($observatories);
 if (empty($_SESSION['td_csrf'])) {
     $_SESSION['td_csrf'] = bin2hex(random_bytes(16));

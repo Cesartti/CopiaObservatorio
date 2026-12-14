@@ -36,6 +36,9 @@ $def = require __DIR__ . "/tableros/$obs.php";
  * vuelven a aplicar cuando el CMS actualiza el conjunto):
  *   'filtrar' => ['Columna' => ['valor', ...]]
  *   'agrupar' => true | ['Columna a sumar', ...]
+ * Un conjunto con 'url' (CSV o JSON, p. ej. una consulta SoQL de datos.gov.co) no lee
+ * Excel: se descarga ahora y queda con origen 'url' y su 'frecuencia_h', para que el
+ * cron (td_refrescar_vencidos) lo vuelva a pedir solo. 'formato' y 'ruta' son opcionales.
  */
 $rutaLibro = function (array $ds) use ($def, $excel, $raiz): string {
     $r = $ds['excel'] ?? $def['excel'] ?? $excel;
@@ -61,13 +64,21 @@ $fallos = 0;
 $t0 = microtime(true);
 echo 'Leyendo ' . count($def['datasets']) . " conjuntos…\n";
 foreach ($def['datasets'] as $ds) {
-    $libro = $rutaLibro($ds);
+    $url = isset($ds['url']) ? array_filter(['url' => $ds['url'], 'formato' => $ds['formato'] ?? null, 'ruta' => $ds['ruta'] ?? null]) : null;
+    $libro = $url ? '' : $rutaLibro($ds);
     $cfg = array_filter(['filtrar' => $ds['filtrar'] ?? null, 'agrupar' => $ds['agrupar'] ?? null]);
     $t1 = microtime(true);
     try {
-        $tabla = td_xlsx_tabla($libro, $ds['hoja'], $ds['columnas'], $cfg);
+        if ($url) {
+            $t = td_detectar_tabla(td_filas_origen(['origen' => 'url', 'origen_cfg' => $url]));
+            $tabla = td_tabla_tipada($t['encabezados'], $t['filas'], $ds['columnas'], $cfg ? PHP_INT_MAX : TD_MAX_FILAS);
+            $tabla = $cfg ? td_preparar_tabla($tabla, $cfg) : $tabla;
+            unset($t);
+        } else {
+            $tabla = td_xlsx_tabla($libro, $ds['hoja'], $ds['columnas'], $cfg);
+        }
     } catch (Throwable $e) {
-        fwrite(STDERR, "  ! {$ds['slug']} ({$ds['hoja']}): {$e->getMessage()}\n");
+        fwrite(STDERR, "  ! {$ds['slug']} (" . ($ds['hoja'] ?? 'url') . "): {$e->getMessage()}\n");
         $fallos++;
         continue;
     }
@@ -80,8 +91,8 @@ foreach ($def['datasets'] as $ds) {
     unset($cod, $gz);
     $semilla['datasets'][] = [
         'slug' => $ds['slug'], 'nombre' => $ds['nombre'], 'fuente' => $ds['fuente'],
-        'origen' => 'excel', 'origen_cfg' => ['hoja' => $ds['hoja'], 'libro' => basename($libro)] + $cfg,
-        'columnas' => $ds['columnas'], 'actualizado' => $ahora,
+        'origen' => $url ? 'url' : 'excel', 'origen_cfg' => ($url ?? ['hoja' => $ds['hoja'], 'libro' => basename($libro)]) + $cfg,
+        'columnas' => $ds['columnas'], 'actualizado' => $ahora, 'frecuencia_h' => (int) ($ds['frecuencia_h'] ?? 0),
     ];
 }
 printf("  libros leídos en %.1f s\n", microtime(true) - $t0);

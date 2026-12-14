@@ -203,7 +203,7 @@ function fen_focos_calor(int $dias = 3): array
     $aviso = '';
 
     if ($key !== '') {
-        $dias = max(1, min(10, $dias));
+        $dias = max(1, min(5, $dias)); // la API de área de FIRMS acepta de 1 a 5 días
         $csv = fen_http_cache(
             "https://firms.modaps.eosdis.nasa.gov/api/area/csv/{$key}/VIIRS_NOAA20_NRT/{$bbox}/{$dias}",
             "firms_{$dias}.csv",
@@ -289,6 +289,29 @@ function fen_reportes(?PDO $pdo, int $limite = 300): array
               LIMIT ' . (int) $limite
         );
         $st->execute();
+
+        return $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+/** Reportes ciudadanos publicables de un periodo (fechas AAAA-MM-DD incluidas). */
+function fen_reportes_periodo(?PDO $pdo, string $desde, string $hasta, int $limite = 1000): array
+{
+    if (!$pdo) {
+        return [];
+    }
+    try {
+        $st = $pdo->prepare(
+            'SELECT id, tipo, municipio, lat, lon, descripcion, referencia, estado, creado_en
+               FROM env_reportes_ciudadanos
+              WHERE estado IN ("pendiente","verificado","atendido")
+                AND creado_en >= ? AND creado_en < DATE_ADD(?, INTERVAL 1 DAY)
+              ORDER BY creado_en DESC
+              LIMIT ' . (int) $limite
+        );
+        $st->execute([$desde, $hasta]);
 
         return $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
     } catch (Throwable $e) {

@@ -518,7 +518,7 @@ function td_adm_limpiar_definicion(array $d, array $columnasPorDs): array
             }
         }
         $x['ancho'] = max(2, min(12, (int) ($v['ancho'] ?? 6)));
-        $x['alto'] = in_array($v['alto'] ?? 'm', ['s', 'm', 'l', 'xl'], true) ? $v['alto'] : 'm';
+        $x['alto'] = in_array($v['alto'] ?? 'm', ['s', 'm', 'l', 'xl'], true) ? ($v['alto'] ?? 'm') : 'm';
         $out['visuales'][] = $x;
     }
 

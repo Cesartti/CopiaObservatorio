@@ -261,6 +261,43 @@ function agua_estaciones(string $tipo = 'nivel'): array
 }
 
 /**
+ * Estaciones de nivel de todo el país por estado, para comparar Boyacá con
+ * Colombia con la misma medida: porcentaje de estaciones con lectura reciente
+ * que están en alerta (amarilla, naranja o roja). Fuente: la misma capa
+ * nacional del IDEAM (ReporteTablaEstaciones.json) que se recorta a Boyacá.
+ */
+function agua_nivel_nacional(): array
+{
+    $cache = FEN_CACHE_DIR . '/agua_nivel_nacional.json';
+    if (is_file($cache) && (time() - (int) @filemtime($cache)) < 1800) {
+        $d = json_decode((string) @file_get_contents($cache), true);
+        if (is_array($d)) {
+            return $d;
+        }
+    }
+    $por = [];
+    $total = 0;
+    foreach ((agua_fews('ReporteTablaEstaciones.json', 1800)['features'] ?? []) as $f) {
+        $p = $f['properties'] ?? null;
+        if (!is_array($p) || !isset($p['lng'], $p['lat'])) {
+            continue;
+        }
+        $e = agua_estado_normalizado((string) ($p['Estado'] ?? ''));
+        $por[$e] = ($por[$e] ?? 0) + 1;
+        $total++;
+    }
+    $conDato = $total - ($por['sin_dato'] ?? 0);
+    $alerta = ($por['roja'] ?? 0) + ($por['naranja'] ?? 0) + ($por['amarilla'] ?? 0);
+    $out = ['estaciones' => $total, 'con_dato' => $conDato, 'en_alerta' => $alerta, 'por_estado' => $por,
+            'pct_alerta' => $conDato > 0 ? round($alerta / $conDato * 100, 1) : null];
+    if ($total > 0) {
+        @file_put_contents($cache, json_encode($out));
+    }
+
+    return $out;
+}
+
+/**
  * Normaliza el estado que reporta el IDEAM a las cuatro categorías que usa
  * el mapa. Las estaciones sin lectura reciente quedan como 'sin_dato'.
  */
@@ -439,6 +476,8 @@ function agua_resumen(): array
         'estaciones_total' => count($niv),
         'estaciones_con_dato' => $conDato,
         'estaciones_alerta' => $alerta,
+        'estaciones_pct_alerta' => $conDato > 0 ? round($alerta / $conDato * 100, 1) : null,
+        'nivel_nacional' => agua_nivel_nacional(),
         'desabastecimiento' => $des,
         'municipios_seco' => $seco,
         'municipios_total' => count($des),

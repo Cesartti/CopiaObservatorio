@@ -8,10 +8,12 @@
  *   php scripts/etl_runner.php --todas         # todas, aunque no estén vencidas
  *   php scripts/etl_runner.php --semilla       # además copia el resultado a data/etl/semilla
  *   php scripts/etl_runner.php --sin-correo    # no avisa por correo las alertas
+ *   php scripts/etl_runner.php --sin-focos     # no guarda los focos de calor nuevos de FIRMS
  *   php scripts/etl_runner.php --probar-correo # solo manda un correo de prueba y termina
  *
  * En las corridas generales también refresca los conjuntos de los tableros
- * de datos que vienen de una URL o del motor ETL (td_refrescar_vencidos).
+ * de datos que vienen de una URL o del motor ETL (td_refrescar_vencidos) y
+ * guarda los focos de calor nuevos de NASA FIRMS (lib/focos_historico.php).
  *
  *   php scripts/etl_runner.php --sitio=/var/www/html/observatorioboyaca
  *                                              # trabaja sobre el docroot publicado
@@ -105,6 +107,23 @@ if ($nombres === [] && is_file(dirname($lib) . '/tableros.php')) {
         foreach (td_refrescar_vencidos($pdo, $todas) as $linea) {
             echo date('c') . '  tablero · ' . $linea . "\n";
         }
+    }
+}
+// Focos de calor de NASA FIRMS: guarda las detecciones nuevas en
+// fen_focos_historico (y el archivo SP cuando FIRMS lo publica). Solo en las
+// corridas generales; --sin-focos lo omite. La carga histórica completa es
+// otro script: scripts/fenomenos_historico.php.
+if ($nombres === [] && !in_array('--sin-focos', $args, true) && is_file(dirname($lib) . '/focos_historico.php')) {
+    require_once dirname($lib) . '/focos_historico.php';
+    try {
+        $rf = fh_actualizar_diario(cms_pdo());
+        echo date('c') . '  focos de calor (FIRMS): ' . strtoupper($rf['estado']) . ' · ' . $rf['mensaje'] . "\n";
+        if ($rf['estado'] === 'error') {
+            $falla = true;
+        }
+    } catch (Throwable $e) {
+        echo date('c') . '  focos de calor (FIRMS): ERROR · ' . $e->getMessage() . "\n";
+        $falla = true;
     }
 }
 if (!in_array('--sin-correo', $args, true)) {

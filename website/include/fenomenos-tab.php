@@ -213,6 +213,47 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
     .fen-sin-focos{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:.55rem .8rem;font-size:.84rem;margin-bottom:.6rem}
     .fen-aviso{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:.7rem .9rem;font-size:.84rem}
     @media (max-width:575.98px){#fenMapaAgua{height:420px}}
+    /* Modo del mapa: en vivo (últimos días) o histórico (cualquier periodo desde 2020). */
+    .fen-modo{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;margin-bottom:.6rem}
+    .fen-modo .btn-group .btn{font-weight:600}
+    .fen-modo .btn-check:checked+.btn{background:var(--obs-color,#1f6b45);border-color:var(--obs-color,#1f6b45);color:#fff}
+    .fen-modo .btn-outline-secondary{color:#2f3b50;border-color:#cfd8e6}
+    .fen-modo__nota{font-size:.8rem;color:#5d6b80}
+    .fen-hist{background:#fffaf5;border:1px solid #fde3c8;border-radius:12px;padding:.7rem .8rem;margin-bottom:.6rem}
+    .fen-hist__fila{display:flex;flex-wrap:wrap;gap:.45rem .7rem;align-items:flex-end}
+    .fen-hist__fila+.fen-hist__fila{margin-top:.55rem}
+    .fen-hist__campo label{display:block;font-size:.72rem;font-weight:700;color:#5d6b80;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.1rem}
+    .fen-hist__campo select,.fen-hist__campo input{font-size:.85rem;padding:.3rem .5rem;border:1px solid #dce4f2;border-radius:9px;background:#fff;min-height:34px}
+    .fen-hist__rapidos .btn{font-size:.8rem;border-radius:999px}
+    .fen-hist__resumen{font-size:.86rem;color:#1f2937;margin:.55rem 0 .3rem}
+    .fen-hist__resumen b{color:#b91c1c}
+    .fen-hist__top{display:inline-flex;flex-wrap:wrap;gap:.3rem;margin-left:.2rem}
+    .fen-hist__top button{border:1px solid #fecaca;background:#fff;color:#7f1d1d;border-radius:999px;font-size:.76rem;padding:.08rem .5rem;cursor:pointer}
+    .fen-hist__top button:hover,.fen-hist__top button:focus-visible{background:#fee2e2}
+    .fen-hist__graf{position:relative;background:#fff;border:1px solid #f1e4d6;border-radius:10px;padding:.35rem .4rem .1rem}
+    .fen-hist__graf svg{width:100%;height:auto;display:block}
+    .fen-hist__graf .barra{cursor:pointer;outline:none}
+    .fen-hist__graf .barra rect.fondo{fill:transparent}
+    .fen-hist__graf .barra:hover rect.valor,.fen-hist__graf .barra:focus-visible rect.valor{fill:#7f1d1d}
+    .fen-hist__graf .barra:focus-visible rect.fondo{fill:#fee2e2}
+    .fen-hist__graf-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;font-size:.75rem;color:#6b7280;margin-top:.2rem}
+    .fen-comp-vivo{font-size:.82rem;color:#374151;background:#f6f9ff;border:1px solid #e3ebfa;border-radius:10px;padding:.45rem .7rem;margin:-.2rem 0 .6rem}
+    .fen-comp{margin-top:.6rem;background:#fff;border:1px solid #f1e4d6;border-radius:10px;padding:.6rem .7rem}
+    .fen-comp h5{font-size:.86rem;font-weight:800;color:#1f2937;margin:0 0 .45rem}
+    .fen-comp__kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.45rem}
+    .fen-comp__kpi{background:#fffaf5;border:1px solid #fde3c8;border-radius:9px;padding:.4rem .55rem}
+    .fen-comp__kpi b{display:block;font-size:1.05rem;font-weight:800;color:#9a3412;line-height:1.15}
+    .fen-comp__kpi span{font-size:.74rem;color:#5d6b80}
+    .fen-comp__nota{font-size:.75rem;color:#6b7280;margin:.45rem 0 .2rem}
+    .fen-comp svg{width:100%;height:auto;display:block}
+    .fen-hist__leyenda{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.76rem;color:#4b5768;margin-top:.35rem}
+    .fen-hist__leyenda i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:.3rem;vertical-align:-1px}
+    @media (max-width:575.98px){
+        .fen-modo .btn-group{width:100%}
+        .fen-modo .btn-group .btn{flex:1 1 50%;font-size:.8rem}
+        .fen-hist__campo{flex:1 1 45%}
+        .fen-hist__campo select,.fen-hist__campo input{width:100%}
+    }
 </style>
 
 <article class="content-card">
@@ -468,7 +509,12 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             <div class="fen-kpi">
                 <b><?= (int) $agua['estaciones_alerta'] ?></b>
                 <span>Estaciones de nivel en alerta, de
-                    <?= (int) $agua['estaciones_con_dato'] ?> con lectura reciente en Boyacá</span>
+                    <?= (int) $agua['estaciones_con_dato'] ?> con lectura reciente en Boyacá<?php
+                    $aguaNac = $agua['nivel_nacional'] ?? null;
+                    if ($aguaNac && $aguaNac['con_dato'] > 0 && $agua['estaciones_con_dato'] > 0): ?>
+                        (<?= number_format((float) $agua['estaciones_pct_alerta'], 1, ',', '.') ?>&nbsp;%).
+                        En Colombia: <?= (int) $aguaNac['en_alerta'] ?> de <?= (int) $aguaNac['con_dato'] ?>
+                        (<?= number_format((float) $aguaNac['pct_alerta'], 1, ',', '.') ?>&nbsp;%)<?php endif; ?></span>
             </div>
             <div class="fen-kpi">
                 <b><?= (int) $agua['municipios_seco'] ?></b>
@@ -511,6 +557,103 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
         </div>
 
         <?php
+        /* Modo del mapa. «En vivo» es lo de siempre: los focos de los últimos
+           días que se consultan a NASA FIRMS en el momento. «Histórico» lee
+           los focos guardados en la base de datos (tabla fen_focos_historico,
+           desde 2020) y deja elegir año, mes o un rango de días. */
+        ?>
+        <div class="fen-modo">
+            <span class="small fw-semibold" id="fenModoTitulo">¿Qué periodo ver?</span>
+            <div class="btn-group btn-group-sm" role="radiogroup" aria-labelledby="fenModoTitulo">
+                <input type="radio" class="btn-check" name="fenModo" id="fenModoVivo" value="vivo" checked autocomplete="off">
+                <label class="btn btn-outline-secondary" for="fenModoVivo">
+                    <i class="fa-solid fa-satellite-dish me-1" aria-hidden="true"></i> En vivo (últimos días)
+                </label>
+                <input type="radio" class="btn-check" name="fenModo" id="fenModoHist" value="historico" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="fenModoHist">
+                    <i class="fa-solid fa-clock-rotate-left me-1" aria-hidden="true"></i> Histórico
+                </label>
+            </div>
+            <span class="fen-modo__nota" id="fenModoNota">Focos de calor de los últimos 3 días, consultados a NASA FIRMS cada 30 minutos.</span>
+        </div>
+        <p class="fen-comp-vivo" id="fenCompVivo" hidden aria-live="polite"></p>
+
+        <div class="fen-hist" id="fenHist" hidden>
+            <div class="fen-hist__fila">
+                <div class="fen-hist__campo">
+                    <label for="fenHistAnio">Año</label>
+                    <select id="fenHistAnio"></select>
+                </div>
+                <div class="fen-hist__campo">
+                    <label for="fenHistMes">Mes</label>
+                    <select id="fenHistMes">
+                        <option value="">Todo el año</option>
+                        <?php foreach (['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
+                                        'septiembre', 'octubre', 'noviembre', 'diciembre'] as $i => $mes): ?>
+                            <option value="<?= $i + 1 ?>"><?= ucfirst($mes) ?></option>
+                        <?php endforeach; ?>
+                        <option value="otro" hidden>Rango a la medida</option>
+                    </select>
+                </div>
+                <div class="fen-hist__campo">
+                    <label for="fenHistDesde">Desde el día</label>
+                    <input type="date" id="fenHistDesde">
+                </div>
+                <div class="fen-hist__campo">
+                    <label for="fenHistHasta">Hasta el día</label>
+                    <input type="date" id="fenHistHasta">
+                </div>
+                <div class="fen-hist__campo">
+                    <label for="fenHistMun">Municipio</label>
+                    <select id="fenHistMun"><option value="">Todo Boyacá</option></select>
+                </div>
+            </div>
+            <div class="fen-hist__fila fen-hist__rapidos" role="group" aria-label="Accesos rápidos al periodo">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-rapido="mes">Último mes</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-rapido="seca"
+                        title="De diciembre del año anterior a marzo del año elegido">Temporada seca (dic–mar)</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-rapido="anio">Año completo</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-rapido="todo">Todo el archivo</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="fenHistPlay"
+                        aria-pressed="false" title="Recorre el periodo elegido mes a mes en el mapa">
+                    <i class="fa-solid fa-play me-1" aria-hidden="true"></i> <span>Reproducir mes a mes</span>
+                </button>
+                <div class="form-check form-switch mb-0 ms-sm-auto">
+                    <input class="form-check-input" type="checkbox" id="fenHistFijas">
+                    <label class="form-check-label small" for="fenHistFijas"
+                           title="Hornos de coque, siderúrgicas, cementeras y otras fuentes de calor permanentes que el satélite también detecta">
+                        Incluir fuentes fijas (industria)
+                    </label>
+                </div>
+            </div>
+            <p class="fen-hist__resumen" id="fenHistResumen" aria-live="polite">Cargando el histórico…</p>
+            <figure class="fen-hist__graf mb-0">
+                <figcaption class="visually-hidden" id="fenHistGrafTitulo">Focos de calor por periodo</figcaption>
+                <div id="fenHistGraf"></div>
+                <div class="fen-hist__graf-pie">
+                    <span id="fenHistGrafAyuda">Toque una barra para ver ese periodo en el mapa.</span>
+                    <button type="button" class="btn btn-link btn-sm p-0" id="fenHistSubir" hidden></button>
+                </div>
+            </figure>
+            <section class="fen-comp" id="fenComp" hidden aria-labelledby="fenCompTitulo">
+                <h5 id="fenCompTitulo"><i class="fa-solid fa-scale-balanced me-1" aria-hidden="true"></i> Boyacá frente a Colombia en el periodo</h5>
+                <div class="fen-comp__kpis" id="fenCompKpis"></div>
+                <figure class="mb-0">
+                    <figcaption class="fen-comp__nota" id="fenCompGrafTitulo"></figcaption>
+                    <div id="fenCompGraf"></div>
+                </figure>
+                <p class="fen-comp__nota mb-0" id="fenCompNota"></p>
+            </section>
+            <div class="fen-hist__leyenda">
+                <span><i style="background:#dc2626"></i> Foco de calor (el tamaño indica la potencia)</span>
+                <span><i style="background:#ea580c;opacity:.6"></i> Varios focos agrupados en ~5 km (periodos largos)</span>
+                <span><i style="background:#78716c"></i> Fuente fija</span>
+                <span><i style="background:#2563eb"></i> Evento de NASA EONET</span>
+                <span><i style="background:#7c3aed"></i> Reporte ciudadano</span>
+            </div>
+        </div>
+
+        <?php
         /* Todo lo que se dibuja encima del mapa se enciende y se apaga desde
            aquí. Antes la mitad de los interruptores vivía dentro del mapa, en
            un control de Leaflet plegado que casi nadie abría, y los embalses no
@@ -538,7 +681,7 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
                            id="<?= $c['id'] ?>" <?= $c['inicial'] ? 'checked' : '' ?>>
                     <label class="form-check-label small" for="<?= $c['id'] ?>">
                         <i class="fen-capa-punto" style="background:<?= $c['color'] ?>"></i>
-                        <?= htmlspecialchars($c['nombre']) ?>
+                        <span id="<?= $c['id'] ?>Nombre"><?= htmlspecialchars($c['nombre']) ?></span>
                         <span class="fen-capa-cuenta" id="<?= $c['id'] ?>Cuenta"></span>
                     </label>
                 </div>
@@ -896,6 +1039,9 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
 
     /* ---- mapa del estado del agua ---- */
     var agua = { mapa: null };
+    // Modo histórico del mapa (ver «modo histórico» más abajo).
+    var hist = { activo: false, cob: null, datos: null, cache: {}, capa: null, capaReportes: null,
+                 timer: null, pedido: 0 };
 
     // Color del municipio según la temporada en que el IDEAM identificó riesgo.
     function aguaColor(categoria) {
@@ -1165,10 +1311,13 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
         agua.capas = [
             { id: 'aguaVerEmbalses',   grupo: function () { return agua.capaEmbalses; } },
             { id: 'aguaVerEstaciones', grupo: function () { return agua.capaEst; } },
-            { id: 'aguaVerFocos',      grupo: function () { return estado.capaFocos; } },
-            { id: 'aguaVerCalor',      grupo: function () { return agua.capaCalor; },
+            // En modo histórico los focos y los reportes son los del periodo
+            // elegido: el interruptor es el mismo, cambia el grupo que maneja.
+            { id: 'aguaVerFocos',      grupo: function () { return hist.activo ? hist.capa : estado.capaFocos; },
+              contar: function () { return hist.activo ? (hist.datos ? hist.datos.total : null) : null; } },
+            { id: 'aguaVerCalor',      grupo: function () { return hist.activo ? null : agua.capaCalor; },
               vaciaSiApagada: true, despues: function () { pintarCalorAgua(); } },
-            { id: 'aguaVerReportes',   grupo: function () { return estado.capaReportes; } },
+            { id: 'aguaVerReportes',   grupo: function () { return hist.activo ? hist.capaReportes : estado.capaReportes; } },
             { id: 'aguaVerBomberos',   grupo: function () { return estado.capaBomberos; } }
         ];
 
@@ -1189,12 +1338,16 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             var cuenta = document.getElementById(c.id + 'Cuenta');
             if (cuenta) {
                 var n = grupo ? grupo.getLayers().length : null;
+                // Con celdas agregadas las marcas no son focos: se cuenta el total.
+                var propio = c.contar ? c.contar() : null;
+                if (propio !== null) { n = propio; }
                 // El calor acumulado se vacía al apagarse —se vuelve a calcular
                 // al encenderlo—, así que apagado no se sabe cuántos son y es
                 // mejor no decir «(0)», que se leería como «no hay focos».
                 var incierto = (c.vaciaSiApagada && casilla && !casilla.checked);
                 cuenta.textContent = (n === null || incierto) ? '' : '(' + n + ')';
-                cuenta.title = (n === 0 && !incierto) ? 'Hoy no hay datos en esta capa' : '';
+                cuenta.title = (n === 0 && !incierto)
+                    ? (hist.activo ? 'Sin datos en el periodo elegido' : 'Hoy no hay datos en esta capa') : '';
             }
         }
 
@@ -1212,7 +1365,7 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
         function marcarTodas(valor) {
             agua.capas.forEach(function (c) {
                 var casilla = document.getElementById(c.id);
-                if (casilla) { casilla.checked = valor; }
+                if (casilla && !casilla.disabled) { casilla.checked = valor; }
             });
             agua.aplicarCapas();
         }
@@ -1349,7 +1502,7 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             agua.paso = null;             // al abrir se muestra la foto de hoy
             agua.semana = null;
             document.getElementById('aguaFecha').textContent = 'Hoy';
-            wrap.hidden = false;
+            wrap.hidden = !!hist.activo; // en modo histórico manda el panel de fechas
             repintar();
         }
 
@@ -1553,8 +1706,9 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
                       ' en el área circundante (en gris).';
                 resumen += ' Un foco es una detección térmica del satélite, no un incendio confirmado.';
             }
+            estado.focosEnBoyaca = d.focos_en_boyaca;
             var avSin = document.getElementById('fenSinFocos');
-            if (avSin) { avSin.style.display = (d.focos_en_boyaca === 0) ? '' : 'none'; }
+            if (avSin) { avSin.style.display = (d.focos_en_boyaca === 0 && !hist.activo) ? '' : 'none'; }
             f.textContent = resumen + ' Histórico: ' + fuentes + '.' +
                 ((d.avisos && d.avisos.length) ? ' ' + d.avisos.join(' ') : '');
 
@@ -1605,6 +1759,632 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
         }
         return estado.provincias;
     }
+
+    /* ---- modo histórico ----
+       Lee los focos guardados en fen_focos_historico (api ?recurso=focos_historico)
+       para el periodo elegido. Reutiliza el mismo mapa y los mismos
+       interruptores: «Focos» y «Reportes» pasan a mostrar los del periodo. */
+    var MESES_H = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+                   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    var CONF_H = { h: 'alta', n: 'nominal', l: 'baja' };
+
+    function hIso(d) {
+        var m = d.getMonth() + 1, dd = d.getDate();
+        return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+    }
+    function hFecha(iso) { return new Date(iso + 'T12:00:00'); }
+    function hSumar(iso, n) { var d = hFecha(iso); d.setDate(d.getDate() + n); return hIso(d); }
+    function hFinMes(y, m) { return hIso(new Date(y, m, 0, 12)); }   // m de 1 a 12
+    function hCorta(iso) {
+        var d = hFecha(iso);
+        return d.getDate() + ' ' + MESES_H[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear();
+    }
+    function hNum(n) { return Number(n || 0).toLocaleString('es-CO'); }
+    function hEsc(t) {
+        return String(t === null || t === undefined ? '' : t).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function hEtiquetaPeriodo(p) {   // 'AAAA-MM' o 'AAAA-MM-DD'
+        if (p.length === 7) { return MESES_H[parseInt(p.slice(5), 10) - 1] + ' de ' + p.slice(0, 4); }
+        return hCorta(p);
+    }
+    // FIRMS entrega la hora en UTC; Colombia está en UTC-5 todo el año.
+    function hHoraLocal(t) {
+        var d = new Date(t.replace(' ', 'T') + ':00Z');
+        d = new Date(d.getTime() - 5 * 3600000);
+        var h = d.getUTCHours(), mi = d.getUTCMinutes();
+        return d.getUTCDate() + ' ' + MESES_H[d.getUTCMonth()].slice(0, 3) + ' ' + d.getUTCFullYear() + ', '
+            + ((h % 12) || 12) + ':' + (mi < 10 ? '0' : '') + mi + (h < 12 ? ' a. m.' : ' p. m.');
+    }
+
+    /* ---- Boyacá frente a Colombia ----
+       Misma medida para los dos: detecciones VIIRS NOAA-20 sin fuentes fijas,
+       contadas por departamento con los límites del MGN (DANE). Densidad =
+       focos por cada 1.000 km². */
+    function hPct(v, dec) { return Number(v || 0).toLocaleString('es-CO', { maximumFractionDigits: dec === undefined ? 1 : dec }); }
+
+    function pintarComparacion(c) {
+        var caja = document.getElementById('fenComp');
+        if (!c) { caja.hidden = true; return; }
+        caja.hidden = false;
+        var b = c.boyaca, co = c.colombia;
+        var veces = co.densidad > 0 ? b.densidad / co.densidad : null;
+        var kpi = function (valor, texto) {
+            return '<div class="fen-comp__kpi"><b>' + valor + '</b><span>' + texto + '</span></div>';
+        };
+        document.getElementById('fenCompKpis').innerHTML =
+            kpi(hNum(b.focos) + ' de ' + hNum(co.focos), 'focos de calor de Boyacá frente al total de Colombia')
+            + kpi(c.participacion_pct === null ? '—' : hPct(c.participacion_pct, 2) + ' %',
+                  'participación de Boyacá en los focos del país (Boyacá es el ' + hPct(c.participacion_area_pct) + ' % del área)')
+            + kpi(hPct(b.densidad, 2) + ' / ' + hPct(co.densidad, 2),
+                  'focos por cada 1.000 km²: Boyacá / promedio de Colombia'
+                  + (veces !== null && co.focos ? ' (' + hPct(veces, 2) + ' veces)' : ''))
+            + kpi(co.focos ? 'Puesto ' + c.puesto_focos + ' de ' + c.departamentos_total : '—',
+                  'entre los departamentos por número de focos; puesto ' + c.puesto_densidad + ' por densidad');
+
+        // Participación de Boyacá en cada periodo frente a su peso en el área del país.
+        var cont = document.getElementById('fenCompGraf');
+        var claves = Object.keys(c.serie || {});
+        var tit = document.getElementById('fenCompGrafTitulo');
+        if (claves.length < 2) { cont.innerHTML = ''; tit.textContent = ''; }
+        else {
+            var W = Math.max(300, Math.min(1100, cont.clientWidth || 700)), H = 120, pl = 34, pr = 8, pt = 8, pb = 20;
+            var gw = W - pl - pr, gh = H - pt - pb, n = claves.length, paso = gw / Math.max(1, n - 1);
+            var vals = claves.map(function (k) { var v = c.serie[k]; return v[1] > 0 ? v[0] / v[1] * 100 : null; });
+            var max = Math.max(c.participacion_area_pct * 1.5, 1);
+            vals.forEach(function (v) { if (v !== null && v > max) { max = v; } });
+            max = Math.ceil(max);
+            var y = function (v) { return pt + gh - gh * v / max; };
+            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Participación de Boyacá en los focos de Colombia por '
+                + (claves[0].length === 7 ? 'mes' : 'día') + '">';
+            [0, max / 2, max].forEach(function (v) {
+                svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="#eef2f7"/>'
+                    + '<text x="' + (pl - 4) + '" y="' + (y(v) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#6b7280">' + hPct(v) + '%</text>';
+            });
+            var ya = y(c.participacion_area_pct).toFixed(1);
+            svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + ya + '" y2="' + ya + '" stroke="#2563eb" stroke-dasharray="4 3"/>'
+                + '<text x="' + (W - pr) + '" y="' + (ya - 4) + '" text-anchor="end" font-size="10" fill="#2563eb">peso de Boyacá en el área del país</text>';
+            var ruta = '';
+            vals.forEach(function (v, i) {
+                if (v === null) { return; }
+                ruta += (ruta ? ' L' : 'M') + (pl + paso * i).toFixed(1) + ' ' + y(v).toFixed(1);
+            });
+            svg += '<path d="' + ruta + '" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>';
+            vals.forEach(function (v, i) {
+                if (v === null) { return; }
+                var k = claves[i];
+                svg += '<circle cx="' + (pl + paso * i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (n > 60 ? 1.6 : 2.6)
+                    + '" fill="#ea580c"><title>' + hEtiquetaPeriodo(k) + ': ' + hPct(v, 2) + ' % (' + hNum(c.serie[k][0])
+                    + ' de ' + hNum(c.serie[k][1]) + ')</title></circle>';
+            });
+            svg += '<text x="' + pl + '" y="' + (H - 4) + '" font-size="10" fill="#4b5768">' + hEtiquetaPeriodo(claves[0]) + '</text>'
+                + '<text x="' + (W - pr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#4b5768">'
+                + hEtiquetaPeriodo(claves[n - 1]) + '</text></svg>';
+            cont.innerHTML = svg;
+            tit.textContent = 'Participación de Boyacá en los focos del país, por ' + (claves[0].length === 7 ? 'mes' : 'día')
+                + ' (línea naranja). Por encima de la línea azul, Boyacá tiene más focos de lo que le correspondería por su área.';
+        }
+        document.getElementById('fenCompNota').textContent =
+            'Departamentos con más focos en el periodo: '
+            + (c.primeros || []).map(function (x) { return x.nombre + ' (' + hNum(x.focos) + ')'; }).join(', ') + '. '
+            + 'Medida: detecciones del satélite VIIRS NOAA-20 (NASA FIRMS) sin las fuentes fijas que marca FIRMS, '
+            + 'contadas por departamento con los límites del Marco Geoestadístico Nacional del DANE; áreas del MGN 2025. '
+            + 'El conteo de Boyacá aquí puede diferir en unos pocos focos del de arriba, que usa los límites municipales '
+            + 'y aparta también otras fuentes fijas. Conteo nacional cargado del ' + hCorta(c.cobertura.desde)
+            + ' al ' + hCorta(c.cobertura.hasta) + '.';
+    }
+
+    // Modo en vivo: una línea con la comparación de los últimos 7 días cargados.
+    function cargarComparacionVivo() {
+        fetch(API + '?recurso=focos_comparacion&dias=7').then(function (r) { return r.json(); }).then(function (r) {
+            var el = document.getElementById('fenCompVivo');
+            if (!r || !r.ok || !r.comparacion) { return; }
+            var c = r.comparacion;
+            el.innerHTML = '<i class="fa-solid fa-scale-balanced me-1" aria-hidden="true"></i>'
+                + '<strong>Boyacá frente a Colombia</strong>, ' + hCorta(r.desde) + ' a ' + hCorta(r.hasta) + ': '
+                + hNum(c.boyaca.focos) + ' de ' + hNum(c.colombia.focos) + ' focos del país ('
+                + (c.participacion_pct === null ? '—' : hPct(c.participacion_pct, 2)) + ' %; Boyacá es el '
+                + hPct(c.participacion_area_pct) + ' % del área). Densidad: ' + hPct(c.boyaca.densidad, 2)
+                + ' focos por 1.000 km² frente a ' + hPct(c.colombia.densidad, 2) + ' del promedio nacional'
+                + (c.colombia.focos ? '; puesto ' + c.puesto_focos + ' de ' + c.departamentos_total + ' departamentos' : '') + '.'
+                + ' <span class="text-muted">Conteo diario por departamento (NASA FIRMS, VIIRS NOAA-20, sin fuentes fijas), cargado cada madrugada.</span>';
+            hist.compVivo = true;
+            el.hidden = hist.activo;
+        }).catch(function () { /* sin comparación: el mapa sigue igual */ });
+    }
+    cargarComparacionVivo();
+
+    function cambiarModo(modo) {
+        var esHist = (modo === 'historico');
+        if (esHist === hist.activo) { return; }
+        detenerPlayHist();
+        hist.activo = esHist;
+        document.getElementById('fenHist').hidden = !esHist;
+        document.getElementById('fenCompVivo').hidden = esHist || !hist.compVivo;
+        document.getElementById('fenModoNota').textContent = esHist
+            ? 'Detecciones guardadas desde 2020 (NASA FIRMS, satélite NOAA-20). Elija el periodo abajo.'
+            : 'Focos de calor de los últimos 3 días, consultados a NASA FIRMS cada 30 minutos.';
+        // Se quitan del mapa las capas del otro modo; aplicarCapas pone las de este.
+        if (agua.mapa) {
+            [estado.capaFocos, estado.capaReportes, agua.capaCalor, hist.capa, hist.capaReportes]
+                .forEach(function (g) { if (g && agua.mapa.hasLayer(g)) { agua.mapa.removeLayer(g); } });
+        }
+        // El calor acumulado por municipio sale de otra serie (últimos 2 años
+        // con su propia línea de tiempo): en histórico se apaga para no
+        // mostrar dos periodos distintos a la vez.
+        var calor = document.getElementById('aguaVerCalor');
+        if (calor) {
+            if (esHist) { hist.calorAntes = calor.checked; calor.checked = false; calor.disabled = true; }
+            else { calor.disabled = false; calor.checked = !!hist.calorAntes; }
+        }
+        var nom = document.getElementById('aguaVerFocosNombre');
+        if (nom) { nom.textContent = esHist ? 'Focos del periodo' : 'Focos activos'; }
+        var nomR = document.getElementById('aguaVerReportesNombre');
+        if (nomR) { nomR.textContent = esHist ? 'Reportes del periodo' : 'Reportes'; }
+        document.getElementById('aguaTiempoWrap').hidden = esHist || !agua.hist;
+        document.getElementById('aguaCalorTotal').hidden = esHist;
+        var avSin = document.getElementById('fenSinFocos');
+        if (avSin) { avSin.style.display = (!esHist && estado.focosEnBoyaca === 0) ? '' : 'none'; }
+        if (esHist) {
+            iniciarHist();
+        } else if (agua.aplicarCapas) {
+            agua.aplicarCapas();
+        }
+    }
+
+    document.querySelectorAll('input[name="fenModo"]').forEach(function (r) {
+        r.addEventListener('change', function () { if (r.checked) { cambiarModo(r.value); } });
+    });
+
+    function iniciarHist() {
+        if (typeof L === 'undefined' || !agua.mapa) {
+            // El mapa todavía se está armando: se reintenta en un momento.
+            setTimeout(function () { if (hist.activo) { iniciarHist(); } }, 250);
+            return;
+        }
+        if (!hist.capa) {
+            // Panel propio por encima de los polígonos municipales (si no, el
+            // relleno de la coropleta tapa los puntos) y canvas, no SVG: pueden
+            // ser miles.
+            if (!agua.mapa.getPane('fenHistPuntos')) {
+                agua.mapa.createPane('fenHistPuntos').style.zIndex = 450;
+            }
+            hist.lienzo = L.canvas({ padding: 0.5, pane: 'fenHistPuntos' });
+            hist.capa = L.layerGroup();
+            hist.capaReportes = L.layerGroup();
+        }
+        if (hist.cob) { agua.aplicarCapas(); consultarHist(); return; }
+        var res = document.getElementById('fenHistResumen');
+        res.textContent = 'Cargando el histórico…';
+        fetch(API + '?recurso=focos_cobertura').then(function (r) { return r.json(); }).then(function (c) {
+            if (!c.ok || !c.desde) {
+                res.textContent = c.error || 'El histórico de focos todavía no tiene datos cargados.';
+                return;
+            }
+            hist.cob = c;
+            var selA = document.getElementById('fenHistAnio');
+            for (var y = parseInt(c.hasta.slice(0, 4), 10); y >= parseInt(c.desde.slice(0, 4), 10); y--) {
+                var o = document.createElement('option');
+                o.value = String(y);
+                o.textContent = y + (c.anios && c.anios[y] !== undefined ? ' · ' + hNum(c.anios[y]) + ' focos' : '');
+                selA.appendChild(o);
+            }
+            var selM = document.getElementById('fenHistMun');
+            var tabla = provinciasDeLaPagina();
+            Object.keys(tabla).map(function (d) { return { dane: d, nombre: tabla[d].municipio }; })
+                .sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); })
+                .forEach(function (m) {
+                    var o = document.createElement('option'); o.value = m.dane; o.textContent = m.nombre;
+                    selM.appendChild(o);
+                });
+            ['fenHistDesde', 'fenHistHasta'].forEach(function (id) {
+                var el = document.getElementById(id); el.min = c.desde; el.max = c.hasta;
+            });
+            // Arranca en el año en curso, hasta el último día cargado.
+            var y0 = parseInt(c.hasta.slice(0, 4), 10);
+            elegirPeriodo(y0 + '-01-01', y0 + '-12-31');
+        }).catch(function () {
+            res.textContent = 'No fue posible cargar el histórico. Intente de nuevo en un momento.';
+        });
+    }
+
+    /** Fija el periodo (recortado a lo cargado), sincroniza los controles y consulta. */
+    function elegirPeriodo(desde, hasta) {
+        if (!hist.cob) { return; }
+        detenerPlayHist();
+        if (desde > hasta) { var t = desde; desde = hasta; hasta = t; }
+        if (desde < hist.cob.desde) { desde = hist.cob.desde; }
+        if (hasta > hist.cob.hasta) { hasta = hist.cob.hasta; }
+        if (desde > hasta) { desde = hasta; }
+        hist.desde = desde; hist.hasta = hasta;
+        document.getElementById('fenHistDesde').value = desde;
+        document.getElementById('fenHistHasta').value = hasta;
+        var selA = document.getElementById('fenHistAnio');
+        var selMes = document.getElementById('fenHistMes');
+        var y = desde.slice(0, 4), m = parseInt(desde.slice(5, 7), 10);
+        selA.value = hasta.slice(0, 4);
+        var finMes = hFinMes(parseInt(y, 10), m);
+        if (y === hasta.slice(0, 4) && desde.slice(5) === '01-01'
+            && (hasta.slice(5) === '12-31' || hasta === hist.cob.hasta)) {
+            selMes.value = '';
+        } else if (desde.slice(0, 7) === hasta.slice(0, 7) && desde.slice(8) === '01'
+                   && (hasta === finMes || hasta === hist.cob.hasta)) {
+            selMes.value = String(m);
+        } else {
+            selMes.value = 'otro';
+        }
+        consultarHist();
+    }
+
+    function claveHist(desde, hasta) {
+        return [desde, hasta, document.getElementById('fenHistMun').value,
+                document.getElementById('fenHistFijas').checked ? 1 : 0].join('|');
+    }
+
+    function pedirHist(desde, hasta) {
+        var k = claveHist(desde, hasta);
+        if (hist.cache[k]) { return Promise.resolve(hist.cache[k]); }
+        var mun = document.getElementById('fenHistMun').value;
+        var url = API + '?recurso=focos_historico&desde=' + desde + '&hasta=' + hasta
+            + (mun ? '&municipio=' + mun : '')
+            + (document.getElementById('fenHistFijas').checked ? '&fijas=1' : '');
+        return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+            if (d && d.ok) { hist.cache[k] = d; }
+            return d;
+        });
+    }
+
+    function consultarHist() {
+        if (!hist.cob || !hist.desde) { return; }
+        var n = ++hist.pedido;
+        var desde = hist.desde, hasta = hist.hasta;
+        document.getElementById('fenHistResumen').textContent = 'Consultando ' + hCorta(desde)
+            + (desde === hasta ? '' : ' a ' + hCorta(hasta)) + '…';
+        // Los focos se dibujan apenas llegan; los eventos de EONET (servicio
+        // externo, puede tardar) y los reportes se suman cuando respondan.
+        var extras = Promise.all([
+            fetch(API + '?recurso=eonet_historico&desde=' + desde + '&hasta=' + hasta)
+                .then(function (r) { return r.json(); }).catch(function () { return null; }),
+            fetch(API + '?recurso=reportes&desde=' + desde + '&hasta=' + hasta)
+                .then(function (r) { return r.json(); }).catch(function () { return null; })
+        ]);
+        pedirHist(desde, hasta).then(function (d) {
+            if (n !== hist.pedido) { return; }       // llegó tarde: ya se pidió otro periodo
+            if (!d || !d.ok) {
+                document.getElementById('fenHistResumen').textContent =
+                    (d && d.error) ? d.error : 'No fue posible consultar el histórico.';
+                return;
+            }
+            hist.datos = d;
+            hist.base = d;
+            hist.eventos = [];
+            hist.reportes = [];
+            hist.resaltado = null;
+            pintarMapaHist(d);
+            pintarResumenHist(d);
+            pintarGraficaHist(d);
+            pintarComparacion(d.comparacion);
+            extras.then(function (res) {
+                if (n !== hist.pedido
+                    || document.getElementById('fenHistPlay').getAttribute('aria-pressed') === 'true') { return; }
+                hist.eventos = (res[0] && res[0].eventos) ? res[0].eventos : [];
+                hist.eonet = res[0] && res[0].ok ? { boy: res[0].en_boyaca, col: res[0].en_colombia } : null;
+                hist.reportes = (res[1] && res[1].reportes) ? res[1].reportes : [];
+                if (hist.eventos.length || hist.reportes.length || hist.eonet) {
+                    pintarMapaHist(d);
+                    pintarResumenHist(d);
+                }
+            });
+        }).catch(function (e) {
+            if (window.console) { console.warn('Histórico de focos:', e); }
+            document.getElementById('fenHistResumen').textContent = 'No fue posible consultar el histórico.';
+        });
+    }
+
+    function pintarMapaHist(d) {
+        if (!hist.capa) { return; }
+        hist.capa.clearLayers();
+        hist.capaReportes.clearLayers();
+        if (d.modo === 'puntos') {
+            d.puntos.forEach(function (p) {
+                var fija = (p[7] === 1), frp = p[2] || 0;
+                L.circleMarker([p[0], p[1]], {
+                    renderer: hist.lienzo,
+                    radius: 3 + Math.min(7, Math.sqrt(frp) * 0.9),
+                    fillColor: fija ? '#78716c' : '#dc2626', color: fija ? '#44403c' : '#7f1d1d',
+                    weight: 0.6, fillOpacity: 0.8
+                }).bindPopup('<strong>' + (fija ? 'Fuente fija de calor' : 'Foco de calor') + '</strong>'
+                    + (p[6] ? ' · ' + hEsc(p[6]) : '')
+                    + '<br>' + hHoraLocal(p[3]) + ' (hora de Colombia)'
+                    + (p[4] ? '<br>Confianza de la detección: ' + hEsc(CONF_H[p[4]] || p[4]) : '')
+                    + (p[2] !== null ? '<br>Potencia radiativa: ' + hNum(p[2]) + ' MW' : '')
+                    + '<br><span class="text-muted">NASA FIRMS · VIIRS NOAA-20, '
+                    + (p[8] === 'nrt' ? 'tiempo casi real' : 'archivo estándar') + '</span>'
+                    + (fija ? '<br><em class="text-muted">Industria u otra fuente permanente, no un incendio.</em>'
+                            : '<br><em class="text-muted">Detección térmica satelital, no es un incendio confirmado.</em>')
+                ).addTo(hist.capa);
+            });
+        } else {
+            d.celdas.forEach(function (c) {
+                L.circleMarker([c[0], c[1]], {
+                    renderer: hist.lienzo,
+                    radius: 4 + Math.min(14, Math.sqrt(c[2]) * 1.8),
+                    fillColor: '#ea580c', color: '#9a3412', weight: 0.8, fillOpacity: 0.55
+                }).bindPopup('<strong>' + hNum(c[2]) + (c[2] === 1 ? ' foco de calor' : ' focos de calor') + '</strong>'
+                    + ' en esta zona (unos 5 km)'
+                    + '<br>Entre el ' + hCorta(c[4]) + ' y el ' + hCorta(c[5])
+                    + '<br>Potencia máxima: ' + hNum(c[3]) + ' MW'
+                    + '<br><span class="text-muted">Acérquese a un periodo más corto para ver cada foco.</span>'
+                ).addTo(hist.capa);
+            });
+        }
+        (hist.eventos || []).forEach(function (e) {
+            // EONET se consulta para todo el país (para contar); en el mapa van
+            // solo los de Boyacá y su entorno.
+            if (e.lat < 4.2 || e.lat > 7.4 || e.lon < -75.1 || e.lon > -71.6) { return; }
+            L.circleMarker([e.lat, e.lon], {
+                radius: 8, fillColor: '#2563eb', color: '#1e3a8a', weight: 1.5, fillOpacity: 0.85
+            }).bindPopup('<strong>' + hEsc(e.titulo) + '</strong><br>' + hEsc(e.categoria) + ' · ' + hCorta(e.fecha)
+                + (e.en_boyaca ? '' : '<br><span class="text-muted">Fuera de Boyacá</span>')
+                + (e.url ? '<br><a href="' + hEsc(e.url) + '" target="_blank" rel="noopener">Fuente del evento</a>' : '')
+                + '<br><span class="text-muted">NASA EONET</span>'
+            ).addTo(hist.capa);
+        });
+        (hist.reportes || []).forEach(function (r) {
+            L.circleMarker([r.lat, r.lon], {
+                radius: 7, color: '#4c1d95', weight: 1, fillColor: '#7c3aed', fillOpacity: .85
+            }).bindPopup('<strong>Reporte ciudadano</strong><br>' + hEsc(r.tipo) + '<br>' + hEsc(r.municipio)
+                + '<br>' + hEsc(String(r.creado_en || '').slice(0, 10)) + ' · <em>' + hEsc(r.estado) + '</em>'
+            ).addTo(hist.capaReportes);
+        });
+        if (agua.aplicarCapas) { agua.aplicarCapas(); }
+    }
+
+    function pintarResumenHist(d, reproduciendo) {
+        var el = document.getElementById('fenHistResumen');
+        var selM = document.getElementById('fenHistMun');
+        var donde = selM.value ? 'en ' + selM.options[selM.selectedIndex].textContent : 'en Boyacá';
+        var periodo = d.desde === d.hasta ? 'el ' + hCorta(d.desde)
+            : 'entre el ' + hCorta(d.desde) + ' y el ' + hCorta(d.hasta);
+        var html = (reproduciendo ? '<i class="fa-solid fa-play me-1" aria-hidden="true"></i>' : '')
+            + (d.total
+                ? '<b>' + hNum(d.total) + (d.total === 1 ? ' foco de calor' : ' focos de calor') + '</b> ' + donde + ' '
+                  + periodo + (d.dias > 1 ? ' (con focos en ' + hNum(d.dias_con_focos) + ' de ' + hNum(d.dias) + ' días)' : '') + '.'
+                : 'Sin focos de calor detectados ' + donde + ' ' + periodo + '.');
+        if (!reproduciendo && d.municipios && d.municipios.length && !selM.value) {
+            html += ' Municipios con más focos:<span class="fen-hist__top">'
+                + d.municipios.slice(0, 5).map(function (m) {
+                    return '<button type="button" data-dane="' + hEsc(m.dane) + '" title="Ver solo ' + hEsc(m.nombre) + '">'
+                        + hEsc(m.nombre) + ' · ' + hNum(m.focos) + '</button>';
+                }).join('') + '</span>';
+        }
+        var extra = [];
+        if (d.modo === 'celdas') { extra.push('Son muchos puntos: el mapa los agrupa en zonas de unos 5 km.'); }
+        if (!reproduciendo) {
+            var ev = (hist.eventos || []).length, rp = (hist.reportes || []).length;
+            if (hist.eonet) {
+                extra.push('NASA EONET: ' + hist.eonet.boy + (hist.eonet.boy === 1 ? ' evento' : ' eventos') + ' en Boyacá y '
+                    + hist.eonet.col + ' en Colombia.');
+            }
+            if (rp) { extra.push(rp + (rp === 1 ? ' reporte ciudadano.' : ' reportes ciudadanos.')); }
+        }
+        (d.avisos || []).forEach(function (a) { extra.push(a); });
+        if (extra.length) { html += ' <span class="text-muted">' + hEsc(extra.join(' ')) + '</span>'; }
+        el.innerHTML = html;
+        el.querySelectorAll('.fen-hist__top button').forEach(function (b) {
+            b.addEventListener('click', function () {
+                selM.value = b.dataset.dane;
+                consultarHist();
+            });
+        });
+    }
+
+    /** Barras de focos por día o por mes; cada barra elige ese periodo. */
+    function pintarGraficaHist(d) {
+        var cont = document.getElementById('fenHistGraf');
+        var serie = d.serie.datos, claves = Object.keys(serie), gran = d.serie.granularidad;
+        var n = claves.length;
+        if (!n) { cont.innerHTML = ''; return; }
+        // El ancho del dibujo es el de la pantalla: así los rótulos se leen igual
+        // en un celular que en un computador (con viewBox fijo se encogían).
+        var W = Math.max(300, Math.min(1100, cont.clientWidth || 720));
+        var H = W < 500 ? 140 : 160, pl = 34, pr = 6, pt = 10, pb = 28;
+        var gw = W - pl - pr, gh = H - pt - pb, paso = gw / n, bw = Math.max(1, paso * 0.74);
+        var max = 1;
+        claves.forEach(function (k) { if (serie[k] > max) { max = serie[k]; } });
+        // Escala «redonda» para la rejilla.
+        var exp = Math.pow(10, Math.floor(Math.log10(max))), tope = Math.ceil(max / exp) * exp;
+        if (tope / 4 < 1) { tope = 4; }
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-labelledby="fenHistGrafTitulo">';
+        for (var g = 0; g <= 4; g++) {
+            var v = tope * g / 4, yg = pt + gh - gh * g / 4;
+            svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yg.toFixed(1) + '" y2="' + yg.toFixed(1)
+                + '" stroke="#eef2f7"/><text x="' + (pl - 5) + '" y="' + (yg + 3.5).toFixed(1)
+                + '" text-anchor="end" font-size="10" fill="#6b7280">' + hNum(Math.round(v)) + '</text>';
+        }
+        claves.forEach(function (k, i) {
+            var val = serie[k], x = pl + paso * i, bh = gh * val / tope;
+            var res = hist.resaltado && (k === hist.resaltado || k.slice(0, 7) === hist.resaltado);
+            var color = res ? '#7f1d1d' : (hist.resaltado ? '#fdba74' : '#f97316');
+            var etiqueta = hEtiquetaPeriodo(k) + ': ' + hNum(val) + (val === 1 ? ' foco' : ' focos');
+            svg += '<g class="barra" role="button" tabindex="' + (i === n - 1 ? 0 : -1) + '" data-k="' + k + '" aria-label="'
+                + etiqueta + '. Ver este periodo en el mapa"><title>' + etiqueta + '</title>'
+                + '<rect class="fondo" x="' + x.toFixed(1) + '" y="' + pt + '" width="' + paso.toFixed(2) + '" height="' + gh + '"/>'
+                + '<rect class="valor" x="' + (x + (paso - bw) / 2).toFixed(2) + '" y="' + (pt + gh - bh).toFixed(1)
+                + '" width="' + bw.toFixed(2) + '" height="' + Math.max(val ? 1 : 0, bh).toFixed(1) + '" rx="' + Math.min(2, bw / 3).toFixed(1)
+                + '" fill="' + color + '"/></g>';
+            // Rótulos del eje X sin amontonarse.
+            var rot = '';
+            if (gran === 'mes') {
+                var mm = parseInt(k.slice(5), 10);
+                if (mm === 1 || i === 0) { rot = k.slice(0, 4); }
+                else if (n <= 24) { rot = MESES_H[mm - 1].slice(0, 1).toUpperCase(); }
+            } else {
+                var dd = parseInt(k.slice(8), 10);
+                if (dd === 1 || i === 0) { rot = dd + ' ' + MESES_H[parseInt(k.slice(5, 7), 10) - 1].slice(0, 3); }
+                else if (n <= 16 || (dd % 5 === 0 && dd < 30)) { rot = String(dd); }
+            }
+            if (rot) {
+                svg += '<text x="' + (x + paso / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#4b5768">'
+                    + rot + '</text>';
+            }
+        });
+        svg += '</svg>';
+        cont.innerHTML = svg;
+        document.getElementById('fenHistGrafTitulo').textContent = 'Focos de calor por ' + (gran === 'mes' ? 'mes' : 'día')
+            + ', ' + hCorta(d.desde) + ' a ' + hCorta(d.hasta);
+        document.getElementById('fenHistGrafAyuda').textContent = 'Focos por ' + (gran === 'mes' ? 'mes' : 'día')
+            + '. Toque una barra (o use las flechas y Enter) para ver ese ' + (gran === 'mes' ? 'mes' : 'día') + ' en el mapa.';
+
+        var barras = cont.querySelectorAll('.barra');
+        function elegirBarra(b) {
+            var k = b.dataset.k;
+            if (k.length === 7) {
+                elegirPeriodo(k + '-01', hFinMes(parseInt(k.slice(0, 4), 10), parseInt(k.slice(5), 10)));
+            } else {
+                elegirPeriodo(k, k);
+            }
+        }
+        barras.forEach(function (b, i) {
+            b.addEventListener('click', function () { elegirBarra(b); });
+            b.addEventListener('keydown', function (e) {
+                var j = null;
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegirBarra(b); return; }
+                if (e.key === 'ArrowRight') { j = Math.min(i + 1, barras.length - 1); }
+                if (e.key === 'ArrowLeft') { j = Math.max(i - 1, 0); }
+                if (e.key === 'Home') { j = 0; }
+                if (e.key === 'End') { j = barras.length - 1; }
+                if (j !== null) {
+                    e.preventDefault();
+                    b.setAttribute('tabindex', '-1');
+                    barras[j].setAttribute('tabindex', '0');
+                    barras[j].focus();
+                }
+            });
+        });
+
+        // «Subir» un nivel: día → mes → año → todo el archivo.
+        var sub = document.getElementById('fenHistSubir');
+        var y = parseInt(d.desde.slice(0, 4), 10), m = parseInt(d.desde.slice(5, 7), 10);
+        var mismoMes = d.desde.slice(0, 7) === d.hasta.slice(0, 7);
+        var mesEntero = mismoMes && d.desde.slice(8) === '01'
+            && (d.hasta === hFinMes(y, m) || d.hasta === hist.cob.hasta);
+        sub.hidden = false;
+        if (mismoMes && !mesEntero) {
+            sub.textContent = '↑ Ver todo ' + MESES_H[m - 1] + ' de ' + y;
+            sub.onclick = function () { elegirPeriodo(d.desde.slice(0, 7) + '-01', hFinMes(y, m)); };
+        } else if (mesEntero) {
+            sub.textContent = '↑ Ver todo el año ' + y;
+            sub.onclick = function () { elegirPeriodo(y + '-01-01', y + '-12-31'); };
+        } else if (d.desde.slice(0, 4) === d.hasta.slice(0, 4)) {
+            sub.textContent = '↑ Ver todo el archivo, desde ' + hist.cob.desde.slice(0, 4);
+            sub.onclick = function () { elegirPeriodo(hist.cob.desde, hist.cob.hasta); };
+        } else {
+            sub.hidden = true;
+        }
+    }
+
+    /* Reproducir mes a mes: el mapa recorre los meses del periodo elegido (o
+       del año, si el periodo cabe en un mes) y la gráfica marca el mes en curso. */
+    function detenerPlayHist() {
+        if (hist.timer) { clearTimeout(hist.timer); hist.timer = null; }
+        var b = document.getElementById('fenHistPlay');
+        if (b && b.getAttribute('aria-pressed') === 'true') {
+            b.setAttribute('aria-pressed', 'false');
+            b.innerHTML = '<i class="fa-solid fa-play me-1" aria-hidden="true"></i> <span>Reproducir mes a mes</span>';
+            if (hist.base) {
+                hist.resaltado = null;
+                pintarMapaHist(hist.base);
+                pintarResumenHist(hist.base);
+                pintarGraficaHist(hist.base);
+            }
+        }
+    }
+
+    document.getElementById('fenHistPlay').addEventListener('click', function () {
+        var b = this;
+        if (b.getAttribute('aria-pressed') === 'true') { detenerPlayHist(); return; }
+        if (!hist.base) { return; }
+        var ini = hist.desde, fin = hist.hasta;
+        if (ini.slice(0, 7) === fin.slice(0, 7)) {      // un solo mes: se recorre su año
+            ini = ini.slice(0, 4) + '-01-01'; fin = ini.slice(0, 4) + '-12-31';
+            if (fin > hist.cob.hasta) { fin = hist.cob.hasta; }
+            if (ini < hist.cob.desde) { ini = hist.cob.desde; }
+        }
+        var meses = [], y = parseInt(ini.slice(0, 4), 10), m = parseInt(ini.slice(5, 7), 10);
+        while ((y + '-' + (m < 10 ? '0' : '') + m) <= fin.slice(0, 7)) {
+            meses.push(y + '-' + (m < 10 ? '0' : '') + m);
+            m++; if (m > 12) { m = 1; y++; }
+        }
+        if (meses.length < 2) { return; }
+        b.setAttribute('aria-pressed', 'true');
+        b.innerHTML = '<i class="fa-solid fa-pause me-1" aria-hidden="true"></i> <span>Detener</span>';
+        var i = 0;
+        (function paso() {
+            if (b.getAttribute('aria-pressed') !== 'true') { return; }
+            if (i >= meses.length) { detenerPlayHist(); return; }
+            var k = meses[i++];
+            var d0 = k + '-01', d1 = hFinMes(parseInt(k.slice(0, 4), 10), parseInt(k.slice(5), 10));
+            if (d0 < hist.cob.desde) { d0 = hist.cob.desde; }
+            if (d1 > hist.cob.hasta) { d1 = hist.cob.hasta; }
+            pedirHist(d0, d1).then(function (d) {
+                if (b.getAttribute('aria-pressed') !== 'true' || !d || !d.ok) { return; }
+                hist.datos = d;
+                hist.resaltado = k;
+                hist.eventos = []; hist.reportes = [];
+                pintarMapaHist(d);
+                pintarResumenHist(d, true);
+                // La gráfica sigue siendo la del periodo completo, con el mes marcado.
+                if (hist.base.serie.granularidad === 'mes') { pintarGraficaHist(hist.base); }
+                hist.timer = setTimeout(paso, 1400);
+            }).catch(function () { detenerPlayHist(); });
+        })();
+    });
+
+    // La gráfica se dibuja al ancho real: se rehace si cambia el tamaño (girar el celular).
+    var hRedim = null;
+    window.addEventListener('resize', function () {
+        clearTimeout(hRedim);
+        hRedim = setTimeout(function () {
+            if (hist.activo && hist.base) { pintarGraficaHist(hist.base); pintarComparacion(hist.base.comparacion); }
+        }, 250);
+    });
+
+    document.getElementById('fenHistAnio').addEventListener('change', function () {
+        var y = parseInt(this.value, 10), mes = document.getElementById('fenHistMes').value;
+        if (mes && mes !== 'otro') {
+            elegirPeriodo(y + '-' + (mes < 10 ? '0' : '') + mes + '-01', hFinMes(y, parseInt(mes, 10)));
+        } else {
+            elegirPeriodo(y + '-01-01', y + '-12-31');
+        }
+    });
+    document.getElementById('fenHistMes').addEventListener('change', function () {
+        var y = parseInt(document.getElementById('fenHistAnio').value, 10), mes = this.value;
+        if (!mes || mes === 'otro') { elegirPeriodo(y + '-01-01', y + '-12-31'); return; }
+        var mm = parseInt(mes, 10);
+        elegirPeriodo(y + '-' + (mm < 10 ? '0' : '') + mm + '-01', hFinMes(y, mm));
+    });
+    ['fenHistDesde', 'fenHistHasta'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', function () {
+            var a = document.getElementById('fenHistDesde').value, b = document.getElementById('fenHistHasta').value;
+            if (/^\d{4}-\d{2}-\d{2}$/.test(a) && /^\d{4}-\d{2}-\d{2}$/.test(b)) { elegirPeriodo(a, b); }
+        });
+    });
+    document.getElementById('fenHistMun').addEventListener('change', consultarHist);
+    document.getElementById('fenHistFijas').addEventListener('change', consultarHist);
+    document.querySelectorAll('[data-rapido]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            if (!hist.cob) { return; }
+            var y = parseInt(document.getElementById('fenHistAnio').value, 10);
+            switch (b.dataset.rapido) {
+                case 'mes': elegirPeriodo(hSumar(hist.cob.hasta, -29), hist.cob.hasta); break;
+                case 'seca': elegirPeriodo((y - 1) + '-12-01', y + '-03-31'); break;
+                case 'anio': elegirPeriodo(y + '-01-01', y + '-12-31'); break;
+                default: elegirPeriodo(hist.cob.desde, hist.cob.hasta);
+            }
+        });
+    });
 
     function pintarCalor() {
         if (!estado.mapa) { return; }
