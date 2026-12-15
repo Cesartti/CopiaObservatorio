@@ -56,6 +56,7 @@ $role = htmlspecialchars($u['role'] ?? '');
             <?php endif; ?>
             <?php if (auth_can('rag', false)): ?>
                 <a href="<?= htmlspecialchars(app_url('website/cms/rag_knowledge.php')) ?>" class="<?= ($cmsNav ?? '') === 'rag' ? 'active' : '' ?>"><i class="fa-solid fa-robot me-2"></i>Asistente · conocimiento RAG</a>
+                <a href="<?= htmlspecialchars(app_url('website/cms/asistente-uso.php')) ?>" class="<?= ($cmsNav ?? '') === 'asistente_uso' ? 'active' : '' ?>"><i class="fa-solid fa-coins me-2"></i>Asistente · uso y costo</a>
             <?php endif; ?>
             <?php if (auth_can('users', false)): ?>
                 <a href="<?= htmlspecialchars(app_url('website/cms/users.php')) ?>" class="<?= ($cmsNav ?? '') === 'users' ? 'active' : '' ?>"><i class="fa-solid fa-users me-2"></i>Usuarios</a>

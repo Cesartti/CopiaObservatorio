@@ -1,0 +1,30 @@
+{
+    "name": "gobernacion-boyaca/red-observatorios",
+    "description": "Dependencias PHP del portal. Solo el SDK oficial de Anthropic para el asistente del portal (website/api/asistente.php). Se instalan dentro de website/lib/vendor para que viajen con el rsync de website/.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "anthropic-ai/sdk": "^1.5",
+        "guzzlehttp/guzzle": "^7"
+    },
+    "config": {
+        "vendor-dir": "website/lib/vendor",
+        "platform": {
+            "php": "8.2.0"
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@php scripts/asistente_vendor_limpiar.php"
+        ],
+        "post-update-cmd": [
+            "@php scripts/asistente_vendor_limpiar.php"
+        ]
+    }
+}

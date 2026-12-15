@@ -77,4 +77,5 @@ if (!empty($contact)):
 </footer>
 <?php endif; ?>
 <?php require __DIR__ . '/accessibility-widget.php'; ?>
+<?php require __DIR__ . '/assistant-widget.php'; ?>
 <script src="assets/js/track.js" defer></script>

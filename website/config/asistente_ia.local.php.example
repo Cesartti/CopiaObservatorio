@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * Copie este archivo como asistente_ia.local.php (en la misma carpeta) y pegue
+ * la clave. asistente_ia.local.php NO se versiona (.gitignore).
+ *
+ *   Pruebas:     /var/www/html/observatorioboyaca_pruebas/website/config/asistente_ia.local.php
+ *   Producción:  <docroot de producción>/config/asistente_ia.local.php
+ *
+ * Permisos recomendados en el servidor:
+ *   chown root:apache asistente_ia.local.php && chmod 640 asistente_ia.local.php
+ *
+ * Ver docs/asistente-ia.md.
+ */
+
+return [
+    // Clave creada en Claude Console › API Keys. Ponga también un límite de gasto en la Console.
+    'anthropic_api_key' => 'sk-ant-api03-PEGUE-AQUI-LA-CLAVE',
+
+    'modelo' => 'claude-haiku-5-5',
+
+    // Topes del portal (además del límite de gasto de la Console).
+    'limite_diario_consultas' => 500,
+    'limite_por_ip_hora' => 20,
+    'presupuesto_mensual_usd' => 10.0,
+
+    // Opcional: una cadena aleatoria larga para el hash de las IP.
+    // 'sal_ip' => 'cambie-esto-por-una-cadena-aleatoria',
+];

@@ -737,6 +737,16 @@
                     onclick: () => { this.vistaTabla[v.id] = !enTabla; this.dibujar(); },
                 }, icono(enTabla ? 'fa-chart-column' : 'fa-table')));
             }
+            if (!r.vacio && !this.op.editable && global.OBS_ASISTENTE) {
+                // Abre el asistente del portal con lo que muestra esta gráfica (filas agregadas y filtros).
+                acciones.appendChild(el('button', {
+                    type: 'button', class: 'td-accion td-accion--ia', title: 'Pregúntale a la IA sobre esta gráfica',
+                    'aria-label': 'Pregúntale a la IA sobre la gráfica ' + (v.titulo || ''),
+                    onclick: () => {
+                        if (global.ObsAsistente) global.ObsAsistente.preguntarGrafica(this._contextoIA(v, r, ds));
+                    },
+                }, icono('fa-robot')));
+            }
             if (!r.vacio) {
                 acciones.appendChild(el('button', {
                     type: 'button', class: 'td-accion', title: 'Descargar estos datos (CSV)', 'aria-label': 'Descargar estos datos en CSV',
@@ -756,6 +766,56 @@
                     el('h3', { class: 'td-tarjeta__titulo', text: v.titulo || '' }),
                     sub.length ? el('p', { class: 'td-tarjeta__sub', text: sub.join(' · ') }) : null),
                 acciones);
+        }
+
+        /**
+         * Contexto de una gráfica para el asistente: título, nota, filtros activos y las
+         * filas agregadas que ya calcula el visual (máximo 200; si hay más, se envían las
+         * primeras y los totales de todas en la nota).
+         */
+        _contextoIA(v, r, ds) {
+            const t = typeof r.tabla === 'function' ? r.tabla() : [];
+            const cab = (t[0] || []).map((c) => String(c == null ? '' : c));
+            const todas = t.slice(1);
+            let filas = todas.slice(0, 200).map((f) => f.map((x) => (typeof x === 'number' && !isFinite(x) ? null : x)));
+            // En los mapas la categoría es el código DANE: se envía también el nombre del municipio.
+            if (v.tipo === 'mapa' && filas.some((f) => /^\d{5}$/.test(String(f[0])))) {
+                cab.splice(1, 0, 'Municipio');
+                filas = filas.map((f) => [f[0], nombreEnMapa(f[0]) || ''].concat(f.slice(1)));
+            }
+            const filtros = {};
+            (this.p.filtros || []).forEach((f) => {
+                const sel = this.estado.filtros[f.col];
+                if (sel && sel.size) filtros[f.etiqueta || f.col] = Array.from(sel).slice(0, 20).map(String);
+            });
+            const cz = this.estado.cruzado;
+            if (cz && cz.origen !== v.id && ds.tiene(cz.col)) filtros[cz.col + ' (clic en otra gráfica)'] = [String(cz.val)];
+            (v.fijos || []).forEach((f) => {
+                if (f.val && f.val.length) filtros[f.col + ' (fijo en esta gráfica)'] = f.val.slice(0, 20).map(String);
+                if (f.excluir && f.excluir.length) filtros[f.col + ' (excluido)'] = f.excluir.slice(0, 20).map(String);
+            });
+            const nota = [v.nota, r.nota].filter(Boolean);
+            if (todas.length > 200) {
+                const totales = (t[0] || []).slice(1).map((c, j) => {
+                    let s = 0, n = 0;
+                    todas.forEach((f) => { const x = f[j + 1]; if (typeof x === 'number' && isFinite(x)) { s += x; n++; } });
+                    return n ? c + ' = ' + fmtNum(s) : null;
+                }).filter(Boolean);
+                nota.push('La gráfica tiene ' + todas.length + ' filas; se envían las primeras 200.' + (totales.length ? ' Totales de todas las filas: ' + totales.join('; ') + '.' : ''));
+            }
+            const sub = [v.subtitulo, r.unidad && r.unidad !== '__varias__' ? r.unidad : '', r.ultimo != null ? 'último periodo: ' + r.ultimo : ''].filter(Boolean);
+            return {
+                titulo: v.titulo || '',
+                subtitulo: sub.join(' · '),
+                nota: nota.join(' '),
+                tipo: v.tipo,
+                pagina: (this.p && this.p.titulo) || '',
+                fuente: [ds.nombre, ds.fuente, ds.actualizado ? 'actualizado ' + String(ds.actualizado).slice(0, 10) : ''].filter(Boolean).join(' · '),
+                columnas: cab,
+                filas,
+                filas_totales: todas.length,
+                filtros,
+            };
         }
 
         // -------------------------------------------------------------- cálculo genérico

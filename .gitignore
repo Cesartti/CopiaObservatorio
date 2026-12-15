@@ -13,6 +13,7 @@ website/config/database.local.php
 website/config/assistant.local.php
 website/config/rag_sync.local.php
 website/config/instagram.local.php
+website/config/asistente_ia.local.php
 
 # Asistente Python / API keys
 app_asistente/.env

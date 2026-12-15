@@ -20,6 +20,7 @@ if (!isset($observatories[$slug]) && !$interno) {
     exit('Observatorio no encontrado');
 }
 $obs = $observatories[$slug] ?? $internos[$slug];
+$assistant_obs_slug = $slug; // contexto del asistente del portal (sugerencias y prioridad de búsqueda)
 require_once __DIR__ . '/lib/tableros.php';
 
 $pdo = cms_pdo();

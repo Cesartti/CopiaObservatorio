@@ -126,6 +126,9 @@
 .td-tarjeta__acciones { display: flex; gap: 2px; flex-shrink: 0; }
 .td-accion { width: 32px; height: 32px; border: 0; background: transparent; color: #7a8594; border-radius: 8px; display: grid; place-items: center; }
 .td-accion:hover { background: #eef3f9; color: var(--td-pri); }
+/* Botón «Pregúntale a la IA»: mismo tamaño que los demás, con color propio y área táctil ampliada. */
+.td-accion--ia { color: var(--rob-azul-medio, #1757ac); position: relative; }
+.td-accion--ia::after { content: ""; position: absolute; inset: -6px; }
 .td-tarjeta__cuerpo { flex: 1; min-height: 0; }
 .td-grafica { width: 100%; height: 340px; }
 .td-grafica--clic { cursor: pointer; }
