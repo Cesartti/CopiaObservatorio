@@ -795,9 +795,13 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
             .explora-side-btn.active{background:var(--obs-color,#0d6efd);border-color:var(--obs-color,#0d6efd);color:#fff}
             .explora-side-btn.active i:first-child{background:rgba(255,255,255,.22);color:#fff}
             .explora-side-btn.active .explora-side-arrow{color:#fff}
+            .explora-side--fila{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;padding:.55rem .8rem}
+            .explora-side--fila>h3{margin:0 .3rem 0 0}
+            .explora-side--fila .explora-side-btn{width:auto;margin:0;padding:.4rem .65rem}
+            .explora-side--fila .explora-side-btn i:first-child{width:28px;height:28px}
         </style>
         <div class="row g-3 align-items-start">
-        <div class="<?= $exploraSecundarias !== [] ? 'col-lg-9' : 'col-12' ?>">
+        <div class="col-12">
         <ul class="nav nav-pills mb-3 flex-wrap gap-1" role="tablist">
             <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#p-tablero" type="button">Tablero de datos</button></li>
             <?php if ($genderMode): ?>
@@ -843,6 +847,19 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                 </li>
             <?php endforeach; ?>
         </ul>
+        <?php if ($exploraSecundarias !== []): ?>
+        <!-- «Consulta y documentación» como fila bajo el menú (antes columna lateral), para que el tablero use todo el ancho -->
+        <div class="explora-side explora-side--fila mb-3" role="group" aria-label="Consulta y documentación">
+            <h3><i class="fa-solid fa-book-open" aria-hidden="true"></i> Consulta y documentación</h3>
+            <?php foreach ($exploraSecundarias as $sec): ?>
+                <button type="button" class="explora-side-btn" data-pane="<?= htmlspecialchars($sec['pane']) ?>">
+                    <i class="fa-solid <?= htmlspecialchars($sec['icon']) ?>" aria-hidden="true"></i>
+                    <span><?= htmlspecialchars($sec['title']) ?></span>
+                    <i class="fa-solid fa-chevron-right explora-side-arrow" aria-hidden="true"></i>
+                </button>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
 
         <div class="tab-content">
             <div class="tab-pane fade show active" id="p-tablero">
@@ -1619,20 +1636,6 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
         </div>
         </div><!-- /col principal -->
 
-        <?php if ($exploraSecundarias !== []): ?>
-        <aside class="col-lg-3">
-            <div class="explora-side">
-                <h3><i class="fa-solid fa-book-open" aria-hidden="true"></i> Consulta y documentación</h3>
-                <?php foreach ($exploraSecundarias as $sec): ?>
-                    <button type="button" class="explora-side-btn" data-pane="<?= htmlspecialchars($sec['pane']) ?>">
-                        <i class="fa-solid <?= htmlspecialchars($sec['icon']) ?>" aria-hidden="true"></i>
-                        <span><?= htmlspecialchars($sec['title']) ?></span>
-                        <i class="fa-solid fa-chevron-right explora-side-arrow" aria-hidden="true"></i>
-                    </button>
-                <?php endforeach; ?>
-            </div>
-        </aside>
-        <?php endif; ?>
         </div><!-- /row -->
 
         <script>

@@ -28,6 +28,13 @@ OBS=$(git diff --name-only "$BEFORE" "$AFTER" -- website/data/tableros/semilla/ 
       | sed 's/^tur$/turismo/; s/^soc$/social/; s/^gen$/genero/' | paste -sd, -)
 [ -n "$OBS" ] && php "$REPO/scripts/tableros_reinstalar.php" --sitio="$DOC" --obs="$OBS"
 
+# Ajustes propios de pruebas (idempotentes)
+[ -f "$REPO/scripts/servidor/pruebas/ajustes_pruebas.sql" ] && mysql "$DB" < "$REPO/scripts/servidor/pruebas/ajustes_pruebas.sql"
+
 chown -R apache:apache "$RAIZ"
 restorecon -R "$RAIZ" 2>/dev/null || true
 echo "$(date '+%F %T') pruebas desplegado $AFTER"
+
+# Se actualiza a sí mismo para el próximo ciclo (mv: el proceso actual sigue con su copia)
+install -m 700 "$REPO/scripts/servidor/pruebas/deploy_pruebas.sh" /opt/observatorios/deploy_pruebas.sh.nuevo \
+  && mv -f /opt/observatorios/deploy_pruebas.sh.nuevo /opt/observatorios/deploy_pruebas.sh
