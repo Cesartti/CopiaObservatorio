@@ -97,6 +97,11 @@ if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') ==
             $row[$f] = $_POST[$f] ?? '';
         }
         $res = im_upsert($pdo, $row);
+        // ID GOBOY (migración 049): código con el que el tablero de la Policía identifica el indicador.
+        if (strpos($res, 'skip') !== 0 && array_key_exists('codigo_goboy', $_POST) && $pdo->query("SHOW COLUMNS FROM indicators LIKE 'codigo_goboy'")->fetch()) {
+            $goboy = trim((string) $_POST['codigo_goboy']);
+            $pdo->prepare('UPDATE indicators SET codigo_goboy = ? WHERE id = ?')->execute([$goboy === '' ? null : mb_substr($goboy, 0, 40), (int) $row['id']]);
+        }
         if (strpos($res, 'skip') === 0) {
             $error = 'Datos inválidos: se requiere código numérico y observatorio.';
         } else {
@@ -126,7 +131,7 @@ if ($pdo) {
         $p = [];
         if ($fObs > 0)  { $sql .= ' AND i.observatory_id = ?'; $p[] = $fObs; }
         if ($fCat !== '') { $sql .= ' AND i.category_1 = ?'; $p[] = $fCat; }
-        if ($fSearch !== '') { $sql .= ' AND (i.title LIKE ? OR CAST(i.id AS CHAR) LIKE ?)'; $p[] = "%$fSearch%"; $p[] = "%$fSearch%"; }
+        if ($fSearch !== '') { $sql .= ' AND (i.title LIKE ? OR CAST(i.id AS CHAR) LIKE ?' . ($pdo->query("SHOW COLUMNS FROM indicators LIKE 'codigo_goboy'")->fetch() ? ' OR i.codigo_goboy LIKE ?' : '') . ')'; $p[] = "%$fSearch%"; $p[] = "%$fSearch%"; if (substr_count($sql, '?') > count($p)) { $p[] = "%$fSearch%"; } }
         $sql .= ' ORDER BY i.observatory_id, i.category_1, i.category_2, i.id LIMIT 500';
         $st = $pdo->prepare($sql);
         $st->execute($p);
@@ -240,6 +245,13 @@ require __DIR__ . '/includes/header.php';
                     <label class="form-label small fw-semibold">Nombre del indicador*</label>
                     <input type="text" name="title" class="form-control form-control-sm" value="<?= $editRow ? htmlspecialchars($editRow['title']) : '' ?>" required>
                 </div>
+                <?php if (!$editRow || array_key_exists('codigo_goboy', $editRow)): ?>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold" for="codigoGoboy">ID GOBOY</label>
+                    <input type="text" id="codigoGoboy" name="codigo_goboy" maxlength="40" class="form-control form-control-sm" value="<?= $editRow ? htmlspecialchars((string) ($editRow['codigo_goboy'] ?? '')) : '' ?>" aria-describedby="codigoGoboyAyuda">
+                    <div id="codigoGoboyAyuda" class="form-text">Código del tablero de la Policía (opcional). El buscador del micrositio lo reconoce.</div>
+                </div>
+                <?php endif; ?>
                 <div class="col-md-4">
                     <label class="form-label small fw-semibold">Categoría 1er orden</label>
                     <input type="text" name="category_1" class="form-control form-control-sm" value="<?= $editRow ? htmlspecialchars((string) ($editRow['category_1'] ?? '')) : '' ?>" list="catList1">

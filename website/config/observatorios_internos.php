@@ -27,6 +27,31 @@ return [
         // Código de indicadores propuesto (sin asignar aún en inf_observatories): 7 → 7000–7999.
         'digito_indicadores' => 7,
     ],
+    // Observatorio completo (micrositio, hoja de vida, categorías, descargas y tablero) aún sin
+    // lanzar: 'micrositio' => true hace que observatorio.php lo muestre SOLO a quien tenga sesión
+    // en el CMS (a los demás les responde 404). Reemplaza al micrositio externo del proveedor
+    // (encuestas.planseguridadboyaca.co), que no era administrable. Indicadores 6000–6109.
+    'seguridad' => [
+        'name' => 'Observatorio de Seguridad y Convivencia Ciudadana de Boyacá',
+        'color' => '#2b3a55',
+        'accent' => '#f97316',
+        'icon' => 'fa-shield-halved',
+        'description' => 'Vida e integridad, violencias contra mujeres, niñez y familia, delitos y economías criminales, convivencia, justicia, capacidad institucional, percepción ciudadana y avance del Plan Decenal 2026–2036.',
+        'categories' => [
+            'M2 · Protección de la vida e integridad personal',
+            'M3 · Protección de la mujer, la familia y la niñez',
+            'M4 · Seguridad ciudadana y economías criminales',
+            'M5 · Convivencia ciudadana',
+            'M6 · Respuesta institucional y acceso a la justicia',
+            'M7 · Capacidad institucional y territorio',
+            'M8 · Participación ciudadana y percepción',
+            'M9 · Acciones estratégicas y avance del Plan 2036',
+        ],
+        'legacy_url' => 'observatorio.php?slug=seguridad',
+        'cms_tablero_slug' => 'principal',
+        'micrositio' => true,
+        'digito_indicadores' => 6,
+    ],
     // No es un observatorio: tablero interno de gestión de datos de toda la Red (estado de
     // actualización de los indicadores y de las fuentes). Su tablero nunca se publica.
     'red' => [

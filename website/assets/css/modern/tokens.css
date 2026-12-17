@@ -47,6 +47,7 @@
     --obs-cti: #1847b7;        --obs-cti-acento: #6d4aff;        --obs-cti-acento-texto: #6d4aff;
     --obs-genero: #7d2d91;     --obs-genero-acento: #ef6f8f;     --obs-genero-acento-texto: #e4194c;
     --obs-turismo: #0b6e69;    --obs-turismo-acento: #f2a93b;    --obs-turismo-acento-texto: #a3660b;
+    --obs-seguridad: #2b3a55;  --obs-seguridad-acento: #f97316;  --obs-seguridad-acento-texto: #c2410c; /* 11,4:1 · relleno · 5,2:1 */
 
     /* Gráficas de tableros (categórica validada para daltonismo; los tonos
        claros exigen etiquetas o vista de tabla, que el motor ya ofrece) */

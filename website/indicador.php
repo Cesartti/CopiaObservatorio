@@ -25,7 +25,19 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
         '3' => ['file' => 'ambiental',  'name' => 'Obs. Medio Ambiente',     'color' => '#1f6b45', 'accent' => '#23a9b8', 'icon' => 'fa-leaf',         'slug' => 'ambiente'],
         '4' => ['file' => 'tecnologia', 'name' => 'Obs. CTI',               'color' => '#1847b7', 'accent' => '#6d4aff', 'icon' => 'fa-microchip',    'slug' => 'cti'],
         '5' => ['file' => 'genero',     'name' => 'Obs. Asuntos de Género', 'color' => '#7d2d91', 'accent' => '#ef6f8f', 'icon' => 'fa-venus-mars',   'slug' => 'genero'],
+        '6' => ['file' => 'seguridad',  'name' => 'Obs. Seguridad y Convivencia', 'color' => '#2b3a55', 'accent' => '#f97316', 'icon' => 'fa-shield-halved', 'slug' => 'seguridad'],
     ];
+    // Observatorio interno sin lanzar (config/observatorios_internos.php): sus indicadores
+    // solo los ve el equipo con sesión en el CMS.
+    if ($idStart === '6') {
+        require_once __DIR__ . '/lib/tableros.php';
+        if (!td_equipo()) {
+            http_response_code(404);
+            exit('Indicador no encontrado');
+        }
+        header('Cache-Control: private, no-store');
+        header('X-Robots-Tag: noindex, nofollow');
+    }
 
     $dim = $dimMap[$idStart] ?? $dimMap['1'];
     $filename = $dim['file'];
@@ -33,7 +45,7 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
     $dimensionColor = $dim['color'];
     $dimensionAccent = $dim['accent'];
     $dimensionIcon = $dim['icon'];
-    $link = 'indic-' . $dim['file'] . '.php';
+    $link = $dim['file'] === 'seguridad' ? 'observatorio.php?slug=seguridad' : 'indic-' . $dim['file'] . '.php';
     $newLink = 'observatorio.php?slug=' . $dim['slug'];
 
     /**

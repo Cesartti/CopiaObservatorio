@@ -13,6 +13,11 @@ if (!ctype_digit($id) || !ctype_digit($chart)) {
     exit;
 }
 
+require_once __DIR__ . '/../lib/indicator_files.php';
+if (!inf_id_visible((string) $id)) {
+    http_response_code(404);
+    exit;
+}
 $basePath = realpath(__DIR__ . '/../indicador');
 if ($basePath === false) {
     http_response_code(500);

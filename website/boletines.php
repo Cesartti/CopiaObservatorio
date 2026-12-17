@@ -3,7 +3,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/lib/bulletins.php';
 
 $pdo = cms_pdo();
-$obsList = $pdo ? cms_bulletins_observatories($pdo) : [];
+$obsList = $pdo ? cms_bulletins_observatories($pdo, true) : [];
 $obsById = [];
 foreach ($obsList as $o) {
     $obsById[(int) $o['id']] = $o;

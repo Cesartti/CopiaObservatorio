@@ -1,0 +1,5 @@
+Tipo:Gráfico
+Titulo:Muertes por accidentes de tránsito: serie anual
+Descripción:Serie anual. Celdas con menos de 5 casos reservadas (sin dato).
+Vertical:Tasa por 100.000 habitantes
+Horizontal:Año

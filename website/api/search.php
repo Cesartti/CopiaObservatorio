@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../lib/indicator_files.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 
@@ -16,7 +17,7 @@ $items = [];
 
 if ($basePath && is_dir($basePath)) {
     foreach (scandir($basePath) as $dir) {
-        if ($dir === '.' || $dir === '..' || !ctype_digit($dir)) {
+        if ($dir === '.' || $dir === '..' || !ctype_digit($dir) || !inf_id_visible($dir)) {
             continue;
         }
 

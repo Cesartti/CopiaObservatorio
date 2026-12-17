@@ -14,7 +14,7 @@ $rows = [];
 $total = 0;
 if ($pdo) {
     try {
-        $observatories = $pdo->query('SELECT id, name, slug, theme_color FROM observatories ORDER BY id ASC')->fetchAll(PDO::FETCH_ASSOC);
+        $observatories = $pdo->query('SELECT id, name, slug, theme_color FROM observatories WHERE COALESCE(status, \'active\') <> \'interno\' ORDER BY id ASC')->fetchAll(PDO::FETCH_ASSOC);
 
         $where = ['n.content_status = "published"'];
         $params = [];

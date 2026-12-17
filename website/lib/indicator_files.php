@@ -25,10 +25,33 @@ function inf_observatories(): array
         3 => ['slug' => 'ambiente',  'name' => 'Observatorio de Medio Ambiente'],
         4 => ['slug' => 'cti',       'name' => 'Observatorio CTI'],
         5 => ['slug' => 'genero',    'name' => 'Observatorio de Asuntos de Género'],
+        // Interno hasta su lanzamiento (config/observatorios_internos.php): micrositio solo con sesión del CMS.
+        6 => ['slug' => 'seguridad', 'name' => 'Observatorio de Seguridad y Convivencia Ciudadana'],
     ];
 }
 
 /** Valida que el ID sea de 4 dígitos y de un observatorio conocido. */
+/**
+ * Dígitos de indicadores de observatorios internos aún sin lanzar
+ * (config/observatorios_internos.php): sus fichas, gráficas y CSV solo los ve
+ * el equipo con sesión en el CMS. Hoy: 6 → Seguridad y Convivencia (6000–6109).
+ */
+function inf_digitos_internos(): array
+{
+    return ['6'];
+}
+
+/** ¿Puede verse el indicador $id en las páginas y API públicas para esta petición? */
+function inf_id_visible(string $id): bool
+{
+    if (!in_array(substr($id, 0, 1), inf_digitos_internos(), true)) {
+        return true;
+    }
+    require_once __DIR__ . '/tableros.php';
+
+    return td_equipo();
+}
+
 function inf_valid_id($id): bool
 {
     $s = (string) $id;

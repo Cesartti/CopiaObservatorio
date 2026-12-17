@@ -105,4 +105,24 @@ return [
         ],
         'periodicidad' => 'Actualización semestral y anual, de acuerdo con la disponibilidad de las fuentes.',
     ],
+    'seguridad' => [
+        'title' => 'Observatorio de Seguridad y Convivencia Ciudadana de Boyacá',
+        'intro' => 'Reúne, analiza y publica la información de seguridad y convivencia de los 123 municipios de Boyacá para apoyar la toma de decisiones y el seguimiento del Plan Decenal de Seguridad y Convivencia Ciudadana 2026-2036. Siempre que el dato lo permite, compara a Boyacá con el total de Colombia, y publica solo datos agregados: ningún caso individual es identificable.',
+        'consulta_heading' => 'Información que se puede consultar',
+        'consulta' => [
+            'Homicidios, lesiones, muertes en accidentes de transporte e intento de suicidio; violencias contra mujeres, niñas, niños y familias; hurtos, extorsión, secuestro, amenazas, delitos informáticos y ambientales; llamadas a la línea 123 y comportamientos contrarios a la convivencia; respuesta de la justicia; oferta institucional por municipio; percepción ciudadana y avance del Plan Decenal',
+        ],
+        'fuentes_heading' => 'Fuentes de información',
+        'fuentes' => [
+            'Ministerio de Defensa Nacional y Policía Nacional',
+            'Instituto Nacional de Medicina Legal y Ciencias Forenses',
+            'Fiscalía General de la Nación',
+            'Ministerio de Justicia y del Derecho · INPEC',
+            'Unidad para las Víctimas',
+            'Secretaría de Salud de Boyacá · SIVIGILA',
+            'Defensoría del Pueblo · Sistema de Alertas Tempranas',
+            'Encuesta ciudadana del Plan Decenal (2026)',
+        ],
+        'periodicidad' => 'Las fuentes de datos.gov.co se consultan automáticamente (mensual o trimestral); las bases entregadas por oficio se actualizan cuando la entidad las remite.',
+    ],
 ];

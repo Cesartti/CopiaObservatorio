@@ -1,0 +1,92 @@
+[
+ {
+  "archivo": "seguridad_muertes_violentas.csv",
+  "descripcion": "Homicidios y muertes en accidentes de transporte ocurridos en Boyacá (INMLCF), por año y sexo, ciclo de vida, mecanismo o municipio.",
+  "fuente": "Instituto Nacional de Medicina Legal y Ciencias Forenses (INMLCF) · base entregada por solicitud institucional (oficio)",
+  "filas": 1743
+ },
+ {
+  "archivo": "seguridad_intento_suicidio.csv",
+  "descripcion": "Casos notificados de intento de suicidio en Boyacá, por año y sexo, ciclo de vida o municipio.",
+  "fuente": "Secretaría de Salud de Boyacá · SIVIGILA (evento 356, intento de suicidio) · base entregada por solicitud institucional (oficio)",
+  "filas": 786
+ },
+ {
+  "archivo": "seguridad_violencias.csv",
+  "descripcion": "Valoraciones de Medicina Legal por violencia interpersonal, presunto delito sexual y violencia entre otros familiares en Boyacá.",
+  "fuente": "Instituto Nacional de Medicina Legal y Ciencias Forenses (INMLCF) · base entregada por solicitud institucional (oficio)",
+  "filas": 1983
+ },
+ {
+  "archivo": "seguridad_feminicidios.csv",
+  "descripcion": "Feminicidios en Boyacá por año y por municipio de residencia de la víctima en el periodo (pendiente confirmar con la fuente si es tipificación penal u homicidios de mujeres).",
+  "fuente": "Instituto Nacional de Medicina Legal y Ciencias Forenses (INMLCF) · base entregada por solicitud institucional (oficio)",
+  "filas": 130
+ },
+ {
+  "archivo": "seguridad_llamadas_123_municipio.csv",
+  "descripcion": "Llamadas a la línea 123 en Boyacá por año, municipio, tipo de incidente (agrupado), franja horaria y clasificación del cierre.",
+  "fuente": "Policía Nacional · Sistema Integrado de Emergencias y Seguridad 123 (SIES 123 / SECAD Boyacá) · base entregada por solicitud institucional (oficio)",
+  "filas": 19751
+ },
+ {
+  "archivo": "seguridad_llamadas_123_tiempo.csv",
+  "descripcion": "Llamadas a la línea 123 en Boyacá por año, mes, tipo de incidente, día de la semana y franja de 4 horas.",
+  "fuente": "Policía Nacional · Sistema Integrado de Emergencias y Seguridad 123 (SIES 123 / SECAD Boyacá)",
+  "filas": 80752
+ },
+ {
+  "archivo": "seguridad_oferta_institucional.csv",
+  "descripcion": "Directorio institucional de seguridad, justicia y emergencias en Boyacá (solo datos institucionales).",
+  "fuente": "Directorios oficiales de cada entidad, compilados para el Plan Decenal de Seguridad y Convivencia",
+  "filas": 680
+ },
+ {
+  "archivo": "seguridad_oferta_por_municipio.csv",
+  "descripcion": "Número de sedes institucionales ubicadas en cada municipio, por tipo de entidad.",
+  "fuente": "Directorios oficiales de cada entidad",
+  "filas": 1722
+ },
+ {
+  "archivo": "seguridad_migracion.csv",
+  "descripcion": "Extranjeros registrados en Boyacá por categoría (actividad autorizada, nacionalidad…) en 2015-2019 y 2020-2025.",
+  "fuente": "Migración Colombia · información entregada por solicitud institucional",
+  "filas": 662
+ },
+ {
+  "archivo": "seguridad_alertas_tempranas.csv",
+  "descripcion": "Alertas tempranas de la Defensoría del Pueblo que cubren municipios de Boyacá.",
+  "fuente": "Defensoría del Pueblo · Sistema de Alertas Tempranas (SAT)",
+  "filas": 5
+ },
+ {
+  "archivo": "seguridad_alertas_tempranas_municipios.csv",
+  "descripcion": "Municipios de Boyacá priorizados por las alertas tempranas y su riesgo dominante.",
+  "fuente": "Defensoría del Pueblo · Sistema de Alertas Tempranas (SAT)",
+  "filas": 12
+ },
+ {
+  "archivo": "seguridad_plan_decenal.csv",
+  "descripcion": "Dimensiones, líneas estratégicas, árbol de problemas y factores de cambio del Plan Decenal de Seguridad y Convivencia.",
+  "fuente": "Gobernación de Boyacá · Plan Decenal de Seguridad y Convivencia Ciudadana 2026-2036",
+  "filas": 49
+ },
+ {
+  "archivo": "seguridad_plan_acciones.csv",
+  "descripcion": "Banco de acciones estratégicas e iniciativas priorizadas del Plan Decenal (2026-2036).",
+  "fuente": "Gobernación de Boyacá · Plan Decenal de Seguridad y Convivencia Ciudadana 2026-2036",
+  "filas": 183
+ },
+ {
+  "archivo": "seguridad_indicadores_serie.csv",
+  "descripcion": "Serie anual de los indicadores del observatorio (formato largo). Celdas con menos de 5 casos reservadas en las fuentes sensibles.",
+  "fuente": "Hojas de vida de los indicadores 6000-6109",
+  "filas": 634
+ },
+ {
+  "archivo": "seguridad_indicadores_municipio.csv",
+  "descripcion": "Valor de cada indicador por municipio (formato largo). Celdas con menos de 5 casos o 5 respuestas reservadas.",
+  "fuente": "Hojas de vida de los indicadores 6000-6109",
+  "filas": 12669
+ }
+]

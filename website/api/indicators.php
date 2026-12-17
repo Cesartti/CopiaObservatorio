@@ -3,6 +3,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 
 require_once __DIR__ . '/../functions.php';
+require_once __DIR__ . '/../lib/indicator_files.php';
 
 $basePath = realpath(__DIR__ . '/../indicador');
 if ($basePath === false || !is_dir($basePath)) {
@@ -17,6 +18,7 @@ $dimensionMap = [
     '3' => 'ambiental',
     '4' => 'tecnología',
     '5' => 'género',
+    '6' => 'seguridad',
 ];
 
 $indicators = [];
@@ -28,7 +30,7 @@ foreach ($directories as $directory) {
     }
 
     $fullPath = $basePath . DIRECTORY_SEPARATOR . $directory;
-    if (!is_dir($fullPath) || !ctype_digit($directory)) {
+    if (!is_dir($fullPath) || !ctype_digit($directory) || !inf_id_visible($directory)) {
         continue;
     }
 

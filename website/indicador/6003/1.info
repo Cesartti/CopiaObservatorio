@@ -1,0 +1,5 @@
+Tipo:Gráfico
+Titulo:Homicidio mecanismo causal: serie anual
+Descripción:Serie anual. Celdas con menos de 5 casos reservadas (sin dato).
+Vertical:Homicidios
+Horizontal:Año

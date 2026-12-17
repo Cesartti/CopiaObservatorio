@@ -29,11 +29,11 @@ function cms_bulletins_obs_order_sql(string $col): string
     return $sql . ' ELSE ' . count(CMS_BULLETINS_OBS_ORDER) . ' END';
 }
 
-/** Observatorios para el selector del CMS (id, slug, name). */
-function cms_bulletins_observatories(PDO $pdo): array
+/** Observatorios para el selector del CMS (id, slug, name). Con $publico se omiten los internos sin lanzar. */
+function cms_bulletins_observatories(PDO $pdo, bool $publico = false): array
 {
     try {
-        return $pdo->query('SELECT id, slug, name FROM observatories ORDER BY ' . cms_bulletins_obs_order_sql('id') . ', id ASC')->fetchAll(PDO::FETCH_ASSOC);
+        return $pdo->query('SELECT id, slug, name FROM observatories ' . ($publico ? "WHERE COALESCE(status, 'active') <> 'interno' " : '') . 'ORDER BY ' . cms_bulletins_obs_order_sql('id') . ', id ASC')->fetchAll(PDO::FETCH_ASSOC);
     } catch (Throwable $e) {
         return [];
     }

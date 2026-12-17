@@ -267,4 +267,54 @@ return [
             'periodicidad' => 'Mensual / Anual',
         ],
     ],
+    'seguridad' => [
+        "M2 · Protección de la vida e integridad personal" => [
+            'intro' => "Homicidios, lesiones personales, muertes en accidentes de transporte e intento de suicidio en Boyacá frente al país.",
+            'consulta' => ["Homicidios por año, sexo, arma y municipio", "Presuntos homicidios y lesiones no fatales (Medicina Legal)", "Muertes en accidentes de transporte", "Intento de suicidio por sexo y ciclo de vida"],
+            'fuentes' => ["MinDefensa", "Medicina Legal", "SIVIGILA"],
+            'periodicidad' => "Mensual a anual",
+        ],
+        "M3 · Protección de la mujer, la familia y la niñez" => [
+            'intro' => "Violencia intrafamiliar, violencias sexuales y feminicidios, con enfoque en mujeres, niñas, niños y adolescentes.",
+            'consulta' => ["Violencia intrafamiliar por sexo y ciclo de vida", "Presuntos delitos sexuales, incluidos contra NNA", "Feminicidios (agregado, con reserva estadística)"],
+            'fuentes' => ["Medicina Legal"],
+            'periodicidad' => "Anual",
+        ],
+        "M4 · Seguridad ciudadana y economías criminales" => [
+            'intro' => "Delitos contra el patrimonio y la libertad, delitos informáticos y ambientales, víctimas del conflicto y presencia de economías ilegales.",
+            'consulta' => ["Hurto a personas, residencias, vehículos y motos", "Extorsión, secuestro y amenazas", "Delitos informáticos y ambientales", "Víctimas del conflicto y minería en formalización"],
+            'fuentes' => ["MinDefensa", "Policía Nacional", "Unidad para las Víctimas", "ANM"],
+            'periodicidad' => "Mensual",
+        ],
+        "M5 · Convivencia ciudadana" => [
+            'intro' => "Llamadas a la línea 123 y comportamientos contrarios a la convivencia (Ley 1801) por municipio, hora y tipo.",
+            'consulta' => ["Conflictividad de convivencia por 100.000 habitantes", "Riñas, ruido y violencia intrafamiliar reportados al 123", "Medidas correctivas del RNMC"],
+            'fuentes' => ["Policía Nacional · SIES 123", "RNMC"],
+            'periodicidad' => "Anual",
+        ],
+        "M6 · Respuesta institucional y acceso a la justicia" => [
+            'intro' => "Denuncias y avance de los procesos penales, capturas, conciliación, población privada de la libertad, emergencias y alertas tempranas.",
+            'consulta' => ["Procesos de la Fiscalía por etapa", "Capturas", "Solicitudes de conciliación", "Población privada de la libertad", "Alertas tempranas de la Defensoría"],
+            'fuentes' => ["Fiscalía", "Policía Nacional", "MinJusticia", "INPEC", "Defensoría del Pueblo"],
+            'periodicidad' => "Mensual a anual",
+        ],
+        "M7 · Capacidad institucional y territorio" => [
+            'intro' => "Dónde están las estaciones de policía, comisarías, despachos judiciales, fiscalías, bomberos y demás sedes, y cómo se compara la cobertura con la carga delictiva.",
+            'consulta' => ["Oferta institucional por municipio", "Frentes de seguridad y organizaciones comunitarias", "Flujos migratorios"],
+            'fuentes' => ["Directorios oficiales", "Policía Nacional", "Migración Colombia"],
+            'periodicidad' => "Anual",
+        ],
+        "M8 · Participación ciudadana y percepción" => [
+            'intro' => "Resultados de la encuesta ciudadana del Plan Decenal (2026): percepción de seguridad, victimización, confianza institucional y situación de jóvenes, mujeres y grupos étnicos.",
+            'consulta' => ["Percepción de seguridad de día y de noche", "Victimización y denuncia", "Confianza en la fuerza pública y en las instituciones"],
+            'fuentes' => ["Encuesta ciudadana del Plan Decenal"],
+            'periodicidad' => "Única medición (2026)",
+        ],
+        "M9 · Acciones estratégicas y avance del Plan 2036" => [
+            'intro' => "Dimensiones, problemas, factores de cambio, líneas y acciones estratégicas priorizadas del Plan Decenal de Seguridad y Convivencia 2026-2036.",
+            'consulta' => ["Dimensiones y enfoques del Plan", "Árbol de problemas y factores de cambio", "Banco de acciones e iniciativas priorizadas"],
+            'fuentes' => ["Gobernación de Boyacá"],
+            'periodicidad' => "Anual",
+        ],
+    ],
 ];

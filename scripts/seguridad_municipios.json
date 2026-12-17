@@ -1,0 +1,778 @@
+{
+ "nota": "Municipios de Boyacá (código DANE, nombre, provincia) y población DANE 2026 (CNPV 2018), igual que scripts/tableros/turismo.php.",
+ "municipios": [
+  {
+   "codigo": "15001",
+   "nombre": "Tunja",
+   "provincia": "Centro",
+   "poblacion_2026": 190498
+  },
+  {
+   "codigo": "15022",
+   "nombre": "Almeida",
+   "provincia": "Oriente",
+   "poblacion_2026": 2097
+  },
+  {
+   "codigo": "15047",
+   "nombre": "Aquitania",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 16780
+  },
+  {
+   "codigo": "15051",
+   "nombre": "Arcabuco",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 6448
+  },
+  {
+   "codigo": "15087",
+   "nombre": "Belén",
+   "provincia": "Tundama",
+   "poblacion_2026": 8137
+  },
+  {
+   "codigo": "15090",
+   "nombre": "Berbeo",
+   "provincia": "Lengupá",
+   "poblacion_2026": 1722
+  },
+  {
+   "codigo": "15092",
+   "nombre": "Betéitiva",
+   "provincia": "Valderrama",
+   "poblacion_2026": 2105
+  },
+  {
+   "codigo": "15097",
+   "nombre": "Boavita",
+   "provincia": "Norte",
+   "poblacion_2026": 5523
+  },
+  {
+   "codigo": "15104",
+   "nombre": "Boyacá",
+   "provincia": "Márquez",
+   "poblacion_2026": 5556
+  },
+  {
+   "codigo": "15106",
+   "nombre": "Briceño",
+   "provincia": "Occidente",
+   "poblacion_2026": 2360
+  },
+  {
+   "codigo": "15109",
+   "nombre": "Buenavista",
+   "provincia": "Occidente",
+   "poblacion_2026": 4772
+  },
+  {
+   "codigo": "15114",
+   "nombre": "Busbanzá",
+   "provincia": "Tundama",
+   "poblacion_2026": 1233
+  },
+  {
+   "codigo": "15131",
+   "nombre": "Caldas",
+   "provincia": "Occidente",
+   "poblacion_2026": 3391
+  },
+  {
+   "codigo": "15135",
+   "nombre": "Campohermoso",
+   "provincia": "Lengupá",
+   "poblacion_2026": 3343
+  },
+  {
+   "codigo": "15162",
+   "nombre": "Cerinza",
+   "provincia": "Tundama",
+   "poblacion_2026": 4024
+  },
+  {
+   "codigo": "15172",
+   "nombre": "Chinavita",
+   "provincia": "Neira",
+   "poblacion_2026": 3467
+  },
+  {
+   "codigo": "15176",
+   "nombre": "Chiquinquirá",
+   "provincia": "Occidente",
+   "poblacion_2026": 61804
+  },
+  {
+   "codigo": "15180",
+   "nombre": "Chiscas",
+   "provincia": "Gutiérrez",
+   "poblacion_2026": 4279
+  },
+  {
+   "codigo": "15183",
+   "nombre": "Chita",
+   "provincia": "Valderrama",
+   "poblacion_2026": 8544
+  },
+  {
+   "codigo": "15185",
+   "nombre": "Chitaraque",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 6346
+  },
+  {
+   "codigo": "15187",
+   "nombre": "Chivatá",
+   "provincia": "Centro",
+   "poblacion_2026": 3052
+  },
+  {
+   "codigo": "15189",
+   "nombre": "Ciénega",
+   "provincia": "Márquez",
+   "poblacion_2026": 5044
+  },
+  {
+   "codigo": "15204",
+   "nombre": "Cómbita",
+   "provincia": "Centro",
+   "poblacion_2026": 14306
+  },
+  {
+   "codigo": "15212",
+   "nombre": "Coper",
+   "provincia": "Occidente",
+   "poblacion_2026": 3914
+  },
+  {
+   "codigo": "15215",
+   "nombre": "Corrales",
+   "provincia": "Tundama",
+   "poblacion_2026": 2729
+  },
+  {
+   "codigo": "15218",
+   "nombre": "Covarachía",
+   "provincia": "Norte",
+   "poblacion_2026": 2992
+  },
+  {
+   "codigo": "15223",
+   "nombre": "Cubará",
+   "provincia": "Distrito Fronterizo",
+   "poblacion_2026": 11494
+  },
+  {
+   "codigo": "15224",
+   "nombre": "Cucaita",
+   "provincia": "Centro",
+   "poblacion_2026": 4084
+  },
+  {
+   "codigo": "15226",
+   "nombre": "Cuítiva",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 1957
+  },
+  {
+   "codigo": "15232",
+   "nombre": "Chíquiza",
+   "provincia": "Centro",
+   "poblacion_2026": 5119
+  },
+  {
+   "codigo": "15236",
+   "nombre": "Chivor",
+   "provincia": "Oriente",
+   "poblacion_2026": 2696
+  },
+  {
+   "codigo": "15238",
+   "nombre": "Duitama",
+   "provincia": "Tundama",
+   "poblacion_2026": 135198
+  },
+  {
+   "codigo": "15244",
+   "nombre": "El Cocuy",
+   "provincia": "Gutiérrez",
+   "poblacion_2026": 4534
+  },
+  {
+   "codigo": "15248",
+   "nombre": "El Espino",
+   "provincia": "Gutiérrez",
+   "poblacion_2026": 3292
+  },
+  {
+   "codigo": "15272",
+   "nombre": "Firavitoba",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 7337
+  },
+  {
+   "codigo": "15276",
+   "nombre": "Floresta",
+   "provincia": "Tundama",
+   "poblacion_2026": 3507
+  },
+  {
+   "codigo": "15293",
+   "nombre": "Gachantivá",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 3018
+  },
+  {
+   "codigo": "15296",
+   "nombre": "Gámeza",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 5271
+  },
+  {
+   "codigo": "15299",
+   "nombre": "Garagoa",
+   "provincia": "Neira",
+   "poblacion_2026": 19755
+  },
+  {
+   "codigo": "15317",
+   "nombre": "Guacamayas",
+   "provincia": "Gutiérrez",
+   "poblacion_2026": 1987
+  },
+  {
+   "codigo": "15322",
+   "nombre": "Guateque",
+   "provincia": "Oriente",
+   "poblacion_2026": 11741
+  },
+  {
+   "codigo": "15325",
+   "nombre": "Guayatá",
+   "provincia": "Oriente",
+   "poblacion_2026": 3605
+  },
+  {
+   "codigo": "15332",
+   "nombre": "Güicán de la Sierra",
+   "provincia": "Gutiérrez",
+   "poblacion_2026": 4605
+  },
+  {
+   "codigo": "15362",
+   "nombre": "Iza",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 2142
+  },
+  {
+   "codigo": "15367",
+   "nombre": "Jenesano",
+   "provincia": "Márquez",
+   "poblacion_2026": 7889
+  },
+  {
+   "codigo": "15368",
+   "nombre": "Jericó",
+   "provincia": "Valderrama",
+   "poblacion_2026": 4251
+  },
+  {
+   "codigo": "15377",
+   "nombre": "Labranzagrande",
+   "provincia": "La Libertad",
+   "poblacion_2026": 3796
+  },
+  {
+   "codigo": "15380",
+   "nombre": "La Capilla",
+   "provincia": "Oriente",
+   "poblacion_2026": 2906
+  },
+  {
+   "codigo": "15401",
+   "nombre": "La Victoria",
+   "provincia": "Occidente",
+   "poblacion_2026": 1216
+  },
+  {
+   "codigo": "15403",
+   "nombre": "La Uvita",
+   "provincia": "Norte",
+   "poblacion_2026": 3276
+  },
+  {
+   "codigo": "15407",
+   "nombre": "Villa de Leyva",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 17941
+  },
+  {
+   "codigo": "15425",
+   "nombre": "Macanal",
+   "provincia": "Neira",
+   "poblacion_2026": 5441
+  },
+  {
+   "codigo": "15442",
+   "nombre": "Maripí",
+   "provincia": "Occidente",
+   "poblacion_2026": 6192
+  },
+  {
+   "codigo": "15455",
+   "nombre": "Miraflores",
+   "provincia": "Lengupá",
+   "poblacion_2026": 9662
+  },
+  {
+   "codigo": "15464",
+   "nombre": "Mongua",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 5027
+  },
+  {
+   "codigo": "15466",
+   "nombre": "Monguí",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 4582
+  },
+  {
+   "codigo": "15469",
+   "nombre": "Moniquirá",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 24792
+  },
+  {
+   "codigo": "15476",
+   "nombre": "Motavita",
+   "provincia": "Centro",
+   "poblacion_2026": 6124
+  },
+  {
+   "codigo": "15480",
+   "nombre": "Muzo",
+   "provincia": "Occidente",
+   "poblacion_2026": 9290
+  },
+  {
+   "codigo": "15491",
+   "nombre": "Nobsa",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 17635
+  },
+  {
+   "codigo": "15494",
+   "nombre": "Nuevo Colón",
+   "provincia": "Márquez",
+   "poblacion_2026": 5599
+  },
+  {
+   "codigo": "15500",
+   "nombre": "Oicatá",
+   "provincia": "Centro",
+   "poblacion_2026": 3101
+  },
+  {
+   "codigo": "15507",
+   "nombre": "Otanche",
+   "provincia": "Occidente",
+   "poblacion_2026": 8778
+  },
+  {
+   "codigo": "15511",
+   "nombre": "Pachavita",
+   "provincia": "Neira",
+   "poblacion_2026": 2642
+  },
+  {
+   "codigo": "15514",
+   "nombre": "Páez",
+   "provincia": "Lengupá",
+   "poblacion_2026": 3542
+  },
+  {
+   "codigo": "15516",
+   "nombre": "Paipa",
+   "provincia": "Tundama",
+   "poblacion_2026": 37096
+  },
+  {
+   "codigo": "15518",
+   "nombre": "Pajarito",
+   "provincia": "La Libertad",
+   "poblacion_2026": 2585
+  },
+  {
+   "codigo": "15522",
+   "nombre": "Panqueba",
+   "provincia": "Gutiérrez",
+   "poblacion_2026": 1852
+  },
+  {
+   "codigo": "15531",
+   "nombre": "Pauna",
+   "provincia": "Occidente",
+   "poblacion_2026": 7772
+  },
+  {
+   "codigo": "15533",
+   "nombre": "Paya",
+   "provincia": "La Libertad",
+   "poblacion_2026": 2832
+  },
+  {
+   "codigo": "15537",
+   "nombre": "Paz de Río",
+   "provincia": "Valderrama",
+   "poblacion_2026": 4597
+  },
+  {
+   "codigo": "15542",
+   "nombre": "Pesca",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 7324
+  },
+  {
+   "codigo": "15550",
+   "nombre": "Pisba",
+   "provincia": "La Libertad",
+   "poblacion_2026": 1903
+  },
+  {
+   "codigo": "15572",
+   "nombre": "Puerto Boyacá",
+   "provincia": "Manejo especial",
+   "poblacion_2026": 51582
+  },
+  {
+   "codigo": "15580",
+   "nombre": "Quípama",
+   "provincia": "Occidente",
+   "poblacion_2026": 5358
+  },
+  {
+   "codigo": "15599",
+   "nombre": "Ramiriquí",
+   "provincia": "Márquez",
+   "poblacion_2026": 10847
+  },
+  {
+   "codigo": "15600",
+   "nombre": "Ráquira",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 8688
+  },
+  {
+   "codigo": "15621",
+   "nombre": "Rondón",
+   "provincia": "Márquez",
+   "poblacion_2026": 2585
+  },
+  {
+   "codigo": "15632",
+   "nombre": "Saboyá",
+   "provincia": "Occidente",
+   "poblacion_2026": 14899
+  },
+  {
+   "codigo": "15638",
+   "nombre": "Sáchica",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 6023
+  },
+  {
+   "codigo": "15646",
+   "nombre": "Samacá",
+   "provincia": "Centro",
+   "poblacion_2026": 20207
+  },
+  {
+   "codigo": "15660",
+   "nombre": "San Eduardo",
+   "provincia": "Lengupá",
+   "poblacion_2026": 1818
+  },
+  {
+   "codigo": "15664",
+   "nombre": "San José de Pare",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 5422
+  },
+  {
+   "codigo": "15667",
+   "nombre": "San Luis de Gaceno",
+   "provincia": "Neira",
+   "poblacion_2026": 5963
+  },
+  {
+   "codigo": "15673",
+   "nombre": "San Mateo",
+   "provincia": "Norte",
+   "poblacion_2026": 3647
+  },
+  {
+   "codigo": "15676",
+   "nombre": "San Miguel de Sema",
+   "provincia": "Occidente",
+   "poblacion_2026": 3261
+  },
+  {
+   "codigo": "15681",
+   "nombre": "San Pablo de Borbur",
+   "provincia": "Occidente",
+   "poblacion_2026": 7216
+  },
+  {
+   "codigo": "15686",
+   "nombre": "Santana",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 8307
+  },
+  {
+   "codigo": "15690",
+   "nombre": "Santa María",
+   "provincia": "Neira",
+   "poblacion_2026": 3805
+  },
+  {
+   "codigo": "15693",
+   "nombre": "Santa Rosa de Viterbo",
+   "provincia": "Tundama",
+   "poblacion_2026": 14390
+  },
+  {
+   "codigo": "15696",
+   "nombre": "Santa Sofía",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 3467
+  },
+  {
+   "codigo": "15720",
+   "nombre": "Sativanorte",
+   "provincia": "Norte",
+   "poblacion_2026": 2366
+  },
+  {
+   "codigo": "15723",
+   "nombre": "Sativasur",
+   "provincia": "Norte",
+   "poblacion_2026": 1177
+  },
+  {
+   "codigo": "15740",
+   "nombre": "Siachoque",
+   "provincia": "Centro",
+   "poblacion_2026": 7335
+  },
+  {
+   "codigo": "15753",
+   "nombre": "Soatá",
+   "provincia": "Norte",
+   "poblacion_2026": 9687
+  },
+  {
+   "codigo": "15755",
+   "nombre": "Socotá",
+   "provincia": "Valderrama",
+   "poblacion_2026": 7835
+  },
+  {
+   "codigo": "15757",
+   "nombre": "Socha",
+   "provincia": "Valderrama",
+   "poblacion_2026": 8669
+  },
+  {
+   "codigo": "15759",
+   "nombre": "Sogamoso",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 140193
+  },
+  {
+   "codigo": "15761",
+   "nombre": "Somondoco",
+   "provincia": "Oriente",
+   "poblacion_2026": 3120
+  },
+  {
+   "codigo": "15762",
+   "nombre": "Sora",
+   "provincia": "Centro",
+   "poblacion_2026": 3312
+  },
+  {
+   "codigo": "15763",
+   "nombre": "Sotaquirá",
+   "provincia": "Centro",
+   "poblacion_2026": 8943
+  },
+  {
+   "codigo": "15764",
+   "nombre": "Soracá",
+   "provincia": "Centro",
+   "poblacion_2026": 6547
+  },
+  {
+   "codigo": "15774",
+   "nombre": "Susacón",
+   "provincia": "Norte",
+   "poblacion_2026": 2909
+  },
+  {
+   "codigo": "15776",
+   "nombre": "Sutamarchán",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 6714
+  },
+  {
+   "codigo": "15778",
+   "nombre": "Sutatenza",
+   "provincia": "Oriente",
+   "poblacion_2026": 4619
+  },
+  {
+   "codigo": "15790",
+   "nombre": "Tasco",
+   "provincia": "Valderrama",
+   "poblacion_2026": 6347
+  },
+  {
+   "codigo": "15798",
+   "nombre": "Tenza",
+   "provincia": "Oriente",
+   "poblacion_2026": 4163
+  },
+  {
+   "codigo": "15804",
+   "nombre": "Tibaná",
+   "provincia": "Márquez",
+   "poblacion_2026": 9865
+  },
+  {
+   "codigo": "15806",
+   "nombre": "Tibasosa",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 14327
+  },
+  {
+   "codigo": "15808",
+   "nombre": "Tinjacá",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 3586
+  },
+  {
+   "codigo": "15810",
+   "nombre": "Tipacoque",
+   "provincia": "Norte",
+   "poblacion_2026": 3575
+  },
+  {
+   "codigo": "15814",
+   "nombre": "Toca",
+   "provincia": "Centro",
+   "poblacion_2026": 9621
+  },
+  {
+   "codigo": "15816",
+   "nombre": "Togüí",
+   "provincia": "Ricaurte",
+   "poblacion_2026": 4699
+  },
+  {
+   "codigo": "15820",
+   "nombre": "Tópaga",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 3944
+  },
+  {
+   "codigo": "15822",
+   "nombre": "Tota",
+   "provincia": "Sugamuxi",
+   "poblacion_2026": 5669
+  },
+  {
+   "codigo": "15832",
+   "nombre": "Tununguá",
+   "provincia": "Occidente",
+   "poblacion_2026": 1668
+  },
+  {
+   "codigo": "15835",
+   "nombre": "Turmequé",
+   "provincia": "Márquez",
+   "poblacion_2026": 6658
+  },
+  {
+   "codigo": "15837",
+   "nombre": "Tuta",
+   "provincia": "Centro",
+   "poblacion_2026": 9083
+  },
+  {
+   "codigo": "15839",
+   "nombre": "Tutazá",
+   "provincia": "Tundama",
+   "poblacion_2026": 2220
+  },
+  {
+   "codigo": "15842",
+   "nombre": "Úmbita",
+   "provincia": "Márquez",
+   "poblacion_2026": 8193
+  },
+  {
+   "codigo": "15861",
+   "nombre": "Ventaquemada",
+   "provincia": "Centro",
+   "poblacion_2026": 17330
+  },
+  {
+   "codigo": "15879",
+   "nombre": "Viracachá",
+   "provincia": "Márquez",
+   "poblacion_2026": 3075
+  },
+  {
+   "codigo": "15897",
+   "nombre": "Zetaquira",
+   "provincia": "Lengupá",
+   "poblacion_2026": 5025
+  }
+ ],
+ "poblacion_departamentos_2026": {
+  "5": 6994317,
+  "8": 2859139,
+  "11": 7935754,
+  "13": 2290738,
+  "15": 1335410,
+  "17": 1055925,
+  "18": 433247,
+  "19": 1605145,
+  "20": 1432338,
+  "23": 1942796,
+  "25": 3758429,
+  "27": 624040,
+  "41": 1217671,
+  "44": 1088803,
+  "47": 1542537,
+  "50": 1174004,
+  "52": 1727849,
+  "54": 1723298,
+  "63": 570728,
+  "66": 974793,
+  "68": 2407319,
+  "70": 1026669,
+  "73": 1392119,
+  "76": 4654435,
+  "81": 323346,
+  "85": 488258,
+  "86": 398933,
+  "88": 62068,
+  "91": 88555,
+  "94": 60493,
+  "95": 105855,
+  "97": 50322,
+  "99": 129304
+ }
+}

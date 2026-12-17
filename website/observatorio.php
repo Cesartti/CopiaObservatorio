@@ -2,11 +2,27 @@
 header('Content-Type: text/html; charset=UTF-8');
 $observatories = require __DIR__ . '/config/observatories.php';
 $slug = isset($_GET['slug']) ? trim($_GET['slug']) : '';
+// Observatorios internos con micrositio propio aún sin lanzar (config/observatorios_internos.php,
+// 'micrositio' => true): solo los ve el equipo con sesión en el CMS; al público le da 404.
+$obsInterno = false;
+if (!array_key_exists($slug, $observatories)) {
+    $internosMs = require __DIR__ . '/config/observatorios_internos.php';
+    if (!empty($internosMs[$slug]['micrositio'])) {
+        require_once __DIR__ . '/lib/tableros.php';
+        if (td_equipo()) {
+            $observatories[$slug] = $internosMs[$slug];
+            $obsInterno = true;
+            header('Cache-Control: private, no-store');
+            header('X-Robots-Tag: noindex, nofollow');
+        }
+    }
+}
 if (!array_key_exists($slug, $observatories)) {
     http_response_code(404);
     die('Observatorio no encontrado');
 }
 $obs = $observatories[$slug];
+$seguridadMode = $slug === 'seguridad';
 $assistant_obs_slug = $slug;
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/lib/cms_public_content.php';
@@ -53,7 +69,7 @@ if ($economicMode) {
 }
 
 /* ── Indicadores enriquecidos (Hoja de vida / Categorías / Descargas) ── */
-$slugToObsId = ['economico' => 1, 'social' => 2, 'ambiente' => 3, 'cti' => 4, 'genero' => 5];
+$slugToObsId = ['economico' => 1, 'social' => 2, 'ambiente' => 3, 'cti' => 4, 'genero' => 5, 'seguridad' => 6];
 $currentObsId = $slugToObsId[$slug] ?? 0;
 require_once __DIR__ . '/lib/bulletins.php';
 $obsBulletins = $currentObsId ? cms_bulletins_fetch($pdoVisit, $currentObsId, true) : [];
@@ -159,6 +175,15 @@ function obs_category_icon(string $name): string
         'vida libre de violencias'     => 'fa-shield-halved',
         'violencias contra la mujer'   => 'fa-shield-halved',
         'violencia'                    => 'fa-triangle-exclamation',
+        // seguridad (M2–M9)
+        'proteccion de la vida'        => 'fa-heart-pulse',
+        'proteccion de la mujer'       => 'fa-person-dress',
+        'economias criminales'         => 'fa-user-secret',
+        'convivencia ciudadana'        => 'fa-people-arrows',
+        'acceso a la justicia'         => 'fa-scale-balanced',
+        'capacidad institucional'      => 'fa-building-shield',
+        'participacion ciudadana y percepcion' => 'fa-comments',
+        'plan 2036'                    => 'fa-list-check',
         // género
         'contexto socio demografico'   => 'fa-people-group',
         'participacion y liderazgo'    => 'fa-landmark',
@@ -210,6 +235,15 @@ function obs_category_color(string $name): string
         'vida libre de violencias'     => '#be185d', // magenta oscuro
         'violencias contra la mujer'   => '#be185d', // magenta oscuro
         'violencia'                    => '#b91c1c', // rojo oscuro
+        // Seguridad (M2–M9) — tonos con contraste >= 4.5:1 sobre blanco
+        'proteccion de la vida'        => '#b91c1c',
+        'proteccion de la mujer'       => '#9d174d',
+        'economias criminales'         => '#7c2d12',
+        'convivencia ciudadana'        => '#c2410c',
+        'acceso a la justicia'         => '#1e40af',
+        'capacidad institucional'      => '#2b3a55',
+        'participacion ciudadana y percepcion' => '#0f766e',
+        'plan 2036'                    => '#4d7c0f',
         // Género — paleta rosa/magenta/púrpura
         'contexto socio demografico'   => '#a855f7', // púrpura
         'participacion y liderazgo'    => '#6366f1', // índigo
@@ -225,6 +259,13 @@ function obs_category_color(string $name): string
         }
     }
     return '#0d6efd';
+}
+
+/** Texto para el buscador del cliente: minúsculas y sin tildes (el JS normaliza igual la consulta). */
+function obs_texto_busqueda(string $s): string
+{
+    $s = mb_strtolower($s, 'UTF-8');
+    return strtr($s, ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n']);
 }
 
 /** Convierte un hex (#rrggbb) a 'r,g,b' para uso en rgba() inline. */
@@ -255,6 +296,11 @@ $heroSlides = [
         ['title' => 'Ciencia, tecnología e innovación', 'text' => 'Mida capacidades, proyectos, inversión y resultados del ecosistema CTI.'],
         ['title' => 'Monitoreo estratégico de capacidades', 'text' => 'Panel con métricas de investigación, talento y transferencia.'],
         ['title' => 'Conexión entre academia y territorio', 'text' => 'Información para orientar decisiones de política pública e innovación.'],
+    ],
+    'seguridad' => [
+        ['title' => 'Seguridad y convivencia en Boyacá', 'text' => 'Homicidios, violencias, delitos y convivencia en los 123 municipios, siempre frente al total de Colombia.'],
+        ['title' => 'Datos agregados y protegidos', 'text' => 'Publicamos conteos por año y municipio; los casos individuales y las celdas con menos de 5 casos no se publican.'],
+        ['title' => 'Plan Decenal 2026-2036', 'text' => 'Seguimiento a las acciones estratégicas y a la percepción ciudadana del Plan Decenal de Seguridad y Convivencia.'],
     ],
     'genero' => [
         ['title' => 'Asuntos de género con enfoque integral', 'text' => 'Brechas, violencias, participación y autonomía con lectura comprensible.'],
@@ -308,7 +354,7 @@ if ($pdoVisit) {
  * 4=cti, 5=género).
  * ------------------------------------------------------------------------- */
 require_once __DIR__ . '/functions.php';
-$dimDigit = $obsDbId ?: (['economico' => 1, 'social' => 2, 'ambiente' => 3, 'cti' => 4, 'genero' => 5][$slug] ?? 0);
+$dimDigit = $obsDbId ?: (['economico' => 1, 'social' => 2, 'ambiente' => 3, 'cti' => 4, 'genero' => 5, 'seguridad' => 6][$slug] ?? 0);
 $obsFolderCount = 0;
 $obsLastUpdated = 0;
 $folderLineCounts = [];
@@ -414,8 +460,9 @@ if ($hasMsSections) {
     <link rel="apple-touch-icon" href="assets/favicon/cropped-cropped-cropped-cropped-Logo-red-de-obdervatorios_Sin-fondo-1-180x180.png">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($obs['name']) ?> · Red de Observatorios</title>
-    <meta name="description" content="Micrositio de <?= htmlspecialchars($obs['name']) ?> con tablero, hoja de vida, categorías, noticias y descargas.">
+    <title><?= htmlspecialchars($obs['name']) ?> · Red de Observatorios de Boyacá</title>
+    <meta name="description" content="<?= htmlspecialchars($seguridadMode ? 'Datos abiertos y agregados sobre seguridad y convivencia en Boyacá: homicidios, violencias, delitos, convivencia, justicia, capacidad institucional, percepción ciudadana y Plan Decenal 2026-2036, con Boyacá frente a Colombia.' : 'Micrositio de ' . $obs['name'] . ' con tablero, hoja de vida, categorías, noticias y descargas.') ?>">
+    <?php if ($obsInterno): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="assets/css/modern/microsite-pro.css?v=<?= @filemtime(__DIR__ . '/assets/css/modern/microsite-pro.css') ?: 1 ?>">
@@ -1151,7 +1198,7 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                             <?php endforeach; ?>
                         </div>
                         <div class="mb-2 d-flex gap-2 flex-wrap align-items-center">
-                            <input type="search" id="hvSearch" class="form-control form-control-sm" style="max-width:320px" placeholder="Buscar por nombre o código...">
+                            <input type="search" id="hvSearch" class="form-control form-control-sm" style="max-width:320px" placeholder="<?= $seguridadMode ? 'Buscar por nombre, código (6000–6109) o ID GOBOY…' : 'Buscar por nombre o código...' ?>" aria-label="Buscar indicadores">
                             <span class="small text-muted" id="hvCount"><?= count($imIndicators) ?> indicadores</span>
                         </div>
                         <div class="accordion" id="hvAccordion">
@@ -1165,7 +1212,7 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                             $itemRgb   = obs_hex_to_rgb($itemColor);
                         ?>
                             <div class="accordion-item hv-item"
-                                 data-title="<?= htmlspecialchars(mb_strtolower($r['title'] . ' ' . $nid)) ?>"
+                                 data-title="<?= htmlspecialchars(obs_texto_busqueda($r['title'] . ' ' . $nid . ' ' . ($r['codigo_goboy'] ?? '') . ' ' . ($r['tags'] ?? ''))) ?>"
                                  data-cat="<?= htmlspecialchars(mb_strtolower($itemCat2)) ?>"
                                  style="--cat-color: <?= htmlspecialchars($itemColor) ?>; --cat-color-rgb: <?= htmlspecialchars($itemRgb) ?>;">
                                 <h2 class="accordion-header">
@@ -1174,6 +1221,7 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                                             <i class="fa-solid <?= obs_category_icon($itemCat2) ?>"></i>
                                         </span>
                                         <strong class="me-2">#<?= $nid ?></strong>
+                                        <?php if (!empty($r['codigo_goboy'])): ?><span class="badge text-bg-light border me-2" title="Código en el tablero de la Policía">ID GOBOY <?= htmlspecialchars((string) $r['codigo_goboy']) ?></span><?php endif; ?>
                                         <span><?= htmlspecialchars($r['title']) ?></span>
                                         <?php if (($r['availability_status'] ?? '') === 'DISPONIBLE'): ?>
                                             <span class="badge bg-success ms-auto me-2">Disponible</span>
@@ -1187,6 +1235,7 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                                         <div class="row g-2">
                                             <?php
                                             $fields = [
+                                                'ID GOBOY' => $r['codigo_goboy'] ?? '',
                                                 'Categoría 1er orden' => $r['category_1'] ?? '',
                                                 'Categoría 2do orden' => $r['category_2'] ?? '',
                                                 'Etiquetas' => $r['tags'] ?? '',
@@ -1212,7 +1261,8 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                                                    "BASE DX OBS SOCIAL - SALUD.xlsx"), no una URL. Enlazarlo
                                                    producía un 404; solo se enlaza cuando es una dirección web. */
                                                 $srcLink = trim((string) $r['source_link']);
-                                                $esUrl = (bool) preg_match('~^https?://~i', $srcLink);
+                                                // También son enlaces las descargas propias del portal (data/…).
+                                                $esUrl = (bool) preg_match('~^(https?://|data/[a-z0-9_/.-]+$)~i', $srcLink);
                                             ?>
                                                 <div class="col-md-12">
                                                     <strong><?= $esUrl ? 'Enlace fuente' : 'Archivo fuente' ?>:</strong>
@@ -1242,7 +1292,7 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                             var activeCat = '';
 
                             function applyFilter(){
-                                var q = search ? search.value.toLowerCase().trim() : '';
+                                var q = search ? search.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^#/, '').trim() : '';
                                 var n = 0;
                                 items.forEach(function(it){
                                     var matchTitle = !q || it.dataset.title.indexOf(q) !== -1;
@@ -1559,11 +1609,14 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                         </div>
                         <p class="small text-muted mb-0"><strong><?= count($imDataFiles) ?></strong> indicadores con datos descargables.</p>
                     <?php endif; ?>
+                    <?php if ($seguridadMode) { require __DIR__ . '/include/seguridad-descargas.php'; } ?>
                     <hr>
                     <p class="small mb-1"><strong>Enlaces adicionales:</strong></p>
                     <ul class="download-list small">
                         <li><a href="estado-observatorio.php">Catálogo general de indicadores</a></li>
+                        <?php if (!$seguridadMode): ?>
                         <li><a href="<?= htmlspecialchars($obs['legacy_url']) ?>">Repositorio legado de esta dimensión</a></li>
+                        <?php endif; ?>
                         <li><a href="api/indicators.php">API catálogo JSON</a></li>
                     </ul>
                 </article>

@@ -3,7 +3,7 @@
   const list = document.getElementById('featuredIndicators');
   const totalKpi = document.getElementById('kpi-total');
 
-  const prefixMap = { economico: '1', social: '2', ambiente: '3', cti: '4', genero: '5' };
+  const prefixMap = { economico: '1', social: '2', ambiente: '3', cti: '4', genero: '5', seguridad: '6' };
   const prefix = prefixMap[slug] || '';
 
   try {

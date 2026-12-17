@@ -21,6 +21,11 @@ if ($id === '' || strlen($id) > 8 || $n === '' || strlen($n) > 2) {
     exit('Solicitud no válida.');
 }
 
+require_once __DIR__ . '/lib/indicator_files.php';
+if (!inf_id_visible((string) $id)) {
+    http_response_code(404);
+    exit;
+}
 $ruta = __DIR__ . '/indicador/' . $id . '/' . $n . '.csv';
 if (!is_file($ruta)) {
     http_response_code(404);
