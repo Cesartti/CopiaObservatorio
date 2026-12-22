@@ -207,18 +207,20 @@ function asis_topes(?PDO $pdo, string $ipHash, array $cfg): array
 /** Tableros sin publicar: sus páginas no se ofrecen como fuente al público. @return list<string> */
 function asis_tableros_ocultos(?PDO $pdo): array
 {
-    $ocultos = ['turismo', 'red']; // observatorios internos: sin tablero publicado, no se enlazan
+    // Los observatorios internos siguen ocultos mientras su tablero no se publique, exista o no todavía.
+    $ocultos = array_keys((array) (require __DIR__ . '/../config/observatorios_internos.php'));
     if (!$pdo) {
         return $ocultos;
     }
     try {
         $pub = $pdo->query('SELECT observatorio, activo FROM td_tableros')->fetchAll(PDO::FETCH_KEY_PAIR);
-        $ocultos = [];
         foreach ($pub as $obs => $activo) {
+            $ocultos = array_diff($ocultos, [(string) $obs]);
             if (!(int) $activo) {
                 $ocultos[] = (string) $obs;
             }
         }
+        $ocultos = array_values($ocultos);
     } catch (Throwable $e) {
         // sin tablas de tableros: se deja la lista por defecto
     }
@@ -870,7 +872,7 @@ function asis_responder(array $entrada, array $op = []): array
     $ocultos = asis_tableros_ocultos($pdo);
     $consulta = ($tema['sigue'] ? $tema['q'] . ' ' : '') . $pregunta . ($grafica ? ' ' . $grafica['titulo'] . ' ' . $grafica['pagina'] : '')
         . ($tema['muni'] !== null && asis_municipio($pregunta) === null ? ' en ' . $tema['muni'] : '');
-    // Observatorios internos (Turismo, Red) mientras su tablero no esté publicado: no se responden al público.
+    // Observatorios internos (Turismo, Seguridad, Red) mientras su tablero no esté publicado: no se responden al público.
     $internos = array_keys((array) (require __DIR__ . '/../config/observatorios_internos.php'));
     $excluirObs = !empty($cfg['incluir_observatorios_internos']) ? [] : array_values(array_intersect($internos, $ocultos));
     $resultados = $indice ? asis_buscar($indice, $consulta, [

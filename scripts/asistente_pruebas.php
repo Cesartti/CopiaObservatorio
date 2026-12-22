@@ -93,6 +93,8 @@ if ($que === 'todo' || $que === 'conversacion' || $que === 'simulado') {
     }
 
     require_once $web . '/lib/tableros.php';
+    require_once $web . '/lib/asistente_ia.php';
+    $ver('sin tablero publicado, Seguridad no se responde al público', in_array('seguridad', asis_tableros_ocultos(null), true));
     $f = static fn (string $m, int $a, string $e) => ['Municipio' => $m, 'Año' => $a, 'Edad' => $e, 'Casos' => 1];
     $r = td_reservar_filas(array_merge([$f('Uno', 2026, '30')], array_fill(0, 5, $f('Cinco', 2026, '40'))));
     $ver('la descarga reserva la edad donde hay menos de 5 casos', $r[0]['Edad'] === 'Reservado' && $r[1]['Edad'] === '40' && $r[0]['Municipio'] === 'Uno');
