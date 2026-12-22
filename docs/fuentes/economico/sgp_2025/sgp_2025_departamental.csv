@@ -1,0 +1,25 @@
+﻿tabla,componente,momento,municipios,asignado,ejecutado,porcentaje
+2,Resguardos indígenas,Ingresos,2,1710137119,1702197874,99.54
+3,Municipios ribereños,Ingresos,1,1374757371,1374757371,100.0
+4,Alimentación escolar,Ingresos,123,7020457787,6750348946,96.15
+5,Educación · prestación de servicios,Ingresos,3,361990474410,361558565452,99.88
+6,Educación · calidad,Ingresos,123,50998505737,50993009032,99.99
+7,Salud pública,Ingresos,123,37142006162,37142476050,100.0
+8,Salud · régimen subsidiado,Ingresos,123,426014358837,425870123615,99.97
+9,Salud · oferta,Ingresos,2,678732241,678732241,100.0
+10,Agua potable y saneamiento básico,Ingresos,123,163740287644,162610781247,99.31
+11,Propósito general · libre destinación,Ingresos,123,248605176503,216767563195,87.19
+12,Propósito general · libre inversión,Ingresos,123,334097228698,333796435499,99.91
+13,Propósito general · deporte,Ingresos,123,17920550416,17891624498,99.84
+14,Propósito general · cultura,Ingresos,123,13461785982,13417218385,99.67
+18,Alimentación escolar,Gastos,123,6680327506,5234792050,78.36
+19,Educación · prestación de servicios,Gastos,3,361990474410,358390414994,99.01
+20,Educación · calidad,Gastos,123,50996940618,48797271897,95.69
+21,Salud · oferta,Gastos,2,678732241,678732241,100.0
+22,Salud · régimen subsidiado,Gastos,123,428371653995,435178658270,101.59
+23,Salud pública,Gastos,123,37150588182,33804569335,90.99
+24,Agua potable y saneamiento básico,Gastos,123,163740287644,97332132580,59.44
+25,Propósito general · libre destinación,Gastos,123,248605176503,218320942725,87.82
+26,Propósito general · deporte,Gastos,123,17920550416,15050087789,83.98
+27,Propósito general · cultura,Gastos,123,13461785982,11632427183,86.41
+28,Propósito general · libre inversión,Gastos,123,334097228698,287210687493,85.97
