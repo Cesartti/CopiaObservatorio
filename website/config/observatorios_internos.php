@@ -52,12 +52,13 @@ return [
         'micrositio' => true,
         'digito_indicadores' => 6,
         // Los dos tableros del proveedor se mantienen por ahora (decisión del 21-dic-2026).
-        // El Atlas solo se deja incrustar desde observatorios.boyaca.gov.co.
+        // Enlaces de la propuesta de entrega (correo del 16-dic-2026). El Atlas solo se deja incrustar
+        // desde observatorios.boyaca.gov.co (y localhost).
         'tableros_externos' => [
             ['id' => 'indicadores', 'titulo' => 'Tablero de indicadores', 'icono' => 'fa-chart-pie',
              'url' => 'https://app.powerbi.com/view?r=eyJrIjoiYzEwZjkxNzgtNzFmYS00MjM4LWEwMDctYzgzMGE4OTY2Y2M0IiwidCI6ImI2ZmYyOWRhLWZkNmUtNGYxNS1hM2UyLWRlMWVhOWM0NzU0NiIsImMiOjR9'],
             ['id' => 'atlas', 'titulo' => 'Atlas SIG', 'icono' => 'fa-map',
-             'url' => 'https://encuestas.planseguridadboyaca.co/atlas-sig'],
+             'url' => 'https://encuestas.rotorr.io/atlas-sig?capa=hurtos'],
         ],
     ],
     // No es un observatorio: tablero interno de gestión de datos de toda la Red (estado de
