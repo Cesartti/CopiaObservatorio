@@ -213,7 +213,9 @@ function asis_buscar(array $indice, string $pregunta, array $op = []): array
     $nq = count(array_filter($q, fn ($p) => $p >= 1.0)) ?: 1;
     foreach ($scores as $doc => $s) {
         $f = $indice['fragmentos'][$doc];
-        if (isset($excluir[$f['tablero'] ?? '']) || isset($excluirObs[$f['obs'] ?? ''])) {
+        // Los documentos de trabajo del equipo (rutas de actualización, índices de carpeta) no se ofrecen al público.
+        if (isset($excluir[$f['tablero'] ?? '']) || isset($excluirObs[$f['obs'] ?? ''])
+            || preg_match('~^md:(docs/fuentes/|.*/README\.md)~', (string) ($f['id'] ?? ''))) {
             unset($scores[$doc]);
             continue;
         }

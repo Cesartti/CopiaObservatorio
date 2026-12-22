@@ -94,6 +94,10 @@ if ($que === 'todo' || $que === 'conversacion' || $que === 'simulado') {
 
     require_once $web . '/lib/tableros.php';
     require_once $web . '/lib/asistente_ia.php';
+    $idx = asis_indice($web . '/data/conocimiento/indice.json');
+    $internos = $idx ? array_filter(asis_buscar($idx, 'sincronización de indicadores manuales y ruta de actualización', ['max' => 8]),
+        static fn ($r) => str_starts_with($r['frag']['id'], 'md:docs/fuentes/')) : [];
+    $ver('los documentos de trabajo del equipo no salen en las respuestas', $idx && !$internos);
     $ver('sin tablero publicado, Seguridad no se responde al público', in_array('seguridad', asis_tableros_ocultos(null), true));
     $f = static fn (string $m, int $a, string $e) => ['Municipio' => $m, 'Año' => $a, 'Edad' => $e, 'Casos' => 1];
     $r = td_reservar_filas(array_merge([$f('Uno', 2026, '30')], array_fill(0, 5, $f('Cinco', 2026, '40'))));
