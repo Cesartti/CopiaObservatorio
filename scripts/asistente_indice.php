@@ -303,10 +303,6 @@ if ($pdo) {
     $st = $pdo->query('SELECT * FROM indicators ORDER BY id');
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
         $id = (int) $r['id'];
-        // Observatorios internos sin lanzar: sus fichas no entran al índice público.
-        if (!isset($obsIds[(int) $r['observatory_id']])) {
-            continue;
-        }
         $obs = $obsIds[(int) $r['observatory_id']]['slug'] ?? '';
         $obsTxt = $obsIds[(int) $r['observatory_id']]['name'] ?? '';
         $campos = [
