@@ -422,13 +422,15 @@ function cv_visual(array $d, array $v, array $sel, bool $sensible = false): ?str
             }
             $g = array_filter(cv_medir($d, $filas, $eje, $m), static fn ($x) => $x !== null);
             uksort($g, 'strnatcasecmp');
-            $ultimos = array_slice($g, -4, null, true);
+            // Hasta 8 valores; si se recorta se dice, para que no parezcan el total.
+            $ultimos = array_slice($g, -8, null, true);
             if ($ultimos) {
                 $p = [];
                 foreach ($ultimos as $k => $x) {
                     $p[] = $k . ': ' . cv_num($x, $un);
                 }
-                $partes[] = ($nombre !== '' ? $nombre . ' → ' : '') . implode(', ', $p);
+                $partes[] = ($nombre !== '' ? $nombre . ' → ' : '') . implode(', ', $p)
+                    . (count($g) > count($ultimos) ? ' (solo los últimos ' . count($ultimos) . ')' : '');
             }
         }
 
