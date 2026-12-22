@@ -25,6 +25,18 @@ return [
     'items' => [
         // Informes de la Secretaría de Planeación ('oficial' => no salen en la pestaña de universidades).
         [
+            'title' => 'Informe de gestión de los recursos del SGP · municipios de Boyacá, primer semestre de 2026',
+            'authors' => 'Secretaría de Planeación · Dirección de Seguimiento y Planeación Territorial',
+            'university' => 'planeacion',
+            'type' => 'Informe',
+            'year' => 2026,
+            'summary' => 'Cómo incorporaron y ejecutaron los 123 municipios los recursos del Sistema General de Participaciones a 30 de junio de 2026, sector por sector. La mayor ejecución está en salud pública (81,09 %) y la menor en agua potable y saneamiento básico (29,05 %).',
+            'url' => 'assets/publicaciones/informe-sgp-2026-primer-semestre-boyaca.pdf',
+            'line' => 'Política Fiscal',
+            'obs' => ['economico'],
+            'oficial' => true,
+        ],
+        [
             'title' => 'Informe Índice de Desempeño Fiscal 2025 · municipios de Boyacá',
             'authors' => 'Secretaría de Planeación · Dirección de Seguimiento y Planeación Territorial',
             'university' => 'planeacion',
