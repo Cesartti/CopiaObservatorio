@@ -105,9 +105,35 @@
         log.appendChild(div);
         return div;
     }
+    /** Botones para seguir preguntando: solo debajo de la última respuesta. */
+    function pintarSeguir(nodo, m) {
+        log.querySelectorAll('.obs-chat__seguir').forEach((n) => n.remove());
+        const botones = (m.seguir || []).filter((b) => b && b.texto && b.pregunta);
+        if (!nodo || !botones.length) return;
+        const caja = document.createElement('div');
+        caja.className = 'obs-chat__seguir';
+        botones.forEach((b) => {
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'obs-chat__sug';
+            boton.textContent = b.texto;
+            boton.addEventListener('click', () => {
+                if (!b.completar) { preguntar(b.pregunta); return; }
+                entrada.value = b.pregunta; // la persona termina la frase (p. ej. el municipio)
+                ajustarAlto();
+                entrada.focus();
+                entrada.setSelectionRange(entrada.value.length, entrada.value.length);
+            });
+            caja.appendChild(boton);
+        });
+        nodo.appendChild(caja);
+    }
     function pintarTodo() {
         log.querySelectorAll('.obs-chat__msg:not(.obs-chat__msg--bienvenida)').forEach((n) => n.remove());
-        historial.forEach((m) => (m.rol === 'usuario' ? pintarUsuario(m) : pintarAsistente(m)));
+        historial.forEach((m, i) => {
+            const nodo = m.rol === 'usuario' ? pintarUsuario(m) : pintarAsistente(m);
+            if (m.rol !== 'usuario' && i === historial.length - 1) pintarSeguir(nodo, m);
+        });
         if (sugerencias) sugerencias.hidden = historial.length > 0;
         bajar();
     }
@@ -164,6 +190,8 @@
         ocupado = true;
         enviar.disabled = true;
         const previo = historialParaApi();
+        const ultimo = historial.filter((x) => x.rol === 'asistente' && x.tema).pop();
+        log.querySelectorAll('.obs-chat__seguir').forEach((n) => n.remove());
         const mUsuario = { rol: 'usuario', texto: texto.slice(0, 600), grafica: grafica ? grafica.titulo || 'sin título' : null };
         historial.push(mUsuario);
         pintarUsuario(mUsuario);
@@ -183,14 +211,14 @@
             const r = await fetch(cfg.api || 'api/asistente.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: JSON.stringify({ pregunta: texto, historial: previo, observatorio: cfg.obs || '', grafica: grafica || undefined }),
+                body: JSON.stringify({ pregunta: texto, historial: previo, tema: ultimo ? ultimo.tema : undefined, observatorio: cfg.obs || '', grafica: grafica || undefined }),
                 signal: ctrl ? ctrl.signal : undefined,
                 credentials: 'same-origin',
             });
             let j = null;
             try { j = await r.json(); } catch (e) { j = null; }
             if (j && j.respuesta) {
-                m = { rol: 'asistente', texto: j.respuesta, fuentes: j.fuentes || [], modo: j.modo, error: !r.ok };
+                m = { rol: 'asistente', texto: j.respuesta, fuentes: j.fuentes || [], modo: j.modo, seguir: j.seguir || [], tema: j.tema || null, error: !r.ok };
             } else {
                 m = { rol: 'asistente', texto: 'No pude responder en este momento. Intente de nuevo en unos minutos.', error: true };
             }
@@ -204,6 +232,7 @@
         historial.push(m);
         guardar();
         const nodo = pintarAsistente(m);
+        pintarSeguir(nodo, m);
         // Mostrar el comienzo de la respuesta (no el final de la lista de fuentes).
         log.scrollTop = Math.max(0, nodo.offsetTop - 8); // .obs-chat__log es position: relative
         ocupado = false;

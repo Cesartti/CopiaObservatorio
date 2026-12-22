@@ -62,6 +62,35 @@ if ($que === 'todo' || $que === 'busqueda') {
     }
 }
 
+// --------------------------------------------------------------------- conversación (sin IA)
+if ($que === 'todo' || $que === 'conversacion' || $que === 'simulado') {
+    require_once $web . '/lib/asistente_conversacion.php';
+    echo "\n== Conversación: municipio, tema, páginas y pocos casos ==\n";
+    $ver = static function (string $que_, bool $ok) use (&$fallos) {
+        $fallos += $ok ? 0 : 1;
+        echo ($ok ? '[OK]    ' : '[FALLA] ') . $que_ . "\n";
+    };
+    $ver('reconoce «¿Y en Tunja?»', asis_municipio('¿Y en Tunja?') === 'Tunja');
+    $ver('«en Boyacá» es el departamento, no el municipio', asis_municipio('feminicidios en Boyacá') === null);
+    $ver('«sector de pesca» no es el municipio Pesca', asis_municipio('¿Cómo va el sector de pesca?') === null);
+    $t1 = asis_tema('¿Cuántos feminicidios hay en Boyacá?', [], null);
+    $t2 = asis_tema('¿Y en Tunja?', [], $t1);
+    $t3 = asis_tema('¿En qué página del boletín está?', [], $t2);
+    $ver('el seguimiento conserva el tema y el municipio', $t3['q'] === $t1['q'] && $t3['muni'] === 'Tunja' && $t3['sigue']);
+    $ver('un tema nuevo reemplaza el anterior', asis_tema('¿Cuál es la pobreza monetaria?', [], $t2) === ['q' => '¿Cuál es la pobreza monetaria?', 'muni' => null, 'sigue' => false]);
+    $ver('sin estado del navegador se usa el historial', asis_tema('¿Y en Paipa?', [['rol' => 'usuario', 'texto' => '¿Cuántos feminicidios hay en Boyacá?']], null)['q'] === $t1['q']);
+    $pag = array_map(static fn ($r) => $r['frag']['enlace'], asis_paginas_boletin($t1['q'], '¿En qué página está?'));
+    $ver('feminicidios sale en las páginas 47 y 48 del boletín', (bool) preg_grep('/VIOLENCIAS_2026\.pdf#page=47$/', $pag) && (bool) preg_grep('/VIOLENCIAS_2026\.pdf#page=48$/', $pag));
+    $ver('la pobreza no trae páginas de boletines de violencia', asis_paginas_boletin('¿Cuál es la pobreza monetaria?', '¿Cuál es la pobreza monetaria?') === []);
+    $pdo = asis_pdo();
+    $c = $pdo ? cv_cifras_pagina($pdo, 'social', 'muertes-violentas', 'feminicidios', 7, 'Ventaquemada') : null;
+    if ($c) {
+        $ver('con menos de 5 casos no se describe a la víctima', !preg_match('/relaci[oó]n|lugar|ciclo|edad|compa[nñ]ero|residencia|arma|modalidad/iu', $c['texto']) && str_contains($c['texto'], 'menos de 5'));
+    } else {
+        echo "(sin tablero de feminicidios en la base: no se prueba la regla de pocos casos)\n";
+    }
+}
+
 // --------------------------------------------------------------------- flujo simulado con el SDK
 if ($que === 'todo' || $que === 'simulado') {
     echo "\n== Flujo simulado (SDK oficial + transporte falso) ==\n";

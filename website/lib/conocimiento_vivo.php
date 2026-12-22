@@ -18,6 +18,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/tableros.php';
 
 const CV_MAX_FILAS = 150000;
+const CV_MINIMO_CASOS = 5; // menos que esto en un municipio no se desagrega (violencias y salud)
 
 // ---------------------------------------------------------------- boletines
 
@@ -336,7 +337,7 @@ function cv_es_clave(string $x): bool
 }
 
 /** Una línea de texto con las cifras de un visual, o null si no aplica. */
-function cv_visual(array $d, array $v, array $sel): ?string
+function cv_visual(array $d, array $v, array $sel, bool $sensible = false): ?string
 {
     $tipo = (string) ($v['tipo'] ?? '');
     $m = $v['medidas'][0] ?? ['agg' => 'conteo'];
@@ -440,8 +441,12 @@ function cv_visual(array $d, array $v, array $sel): ?string
         if (isset($d['cols'][$c]) && empty($v['ultimo']) && $c !== $eje) {
             $ops = cv_opciones($d, $c, $idx);
             if (count($ops) > 1) {
-                $periodo = $ops[count($ops) - 1];
-                $idx = cv_filtrar($d, $idx, $c, [$periodo]);
+                $recorte = cv_filtrar($d, $idx, $c, [$ops[count($ops) - 1]]);
+                // En temas sensibles, un año con muy pocos casos identifica personas: se usa todo el periodo.
+                if (!$sensible || cv_casos($d, $recorte, $m) >= CV_MINIMO_CASOS) {
+                    $periodo = $ops[count($ops) - 1];
+                    $idx = $recorte;
+                }
             }
             break;
         }
@@ -481,15 +486,47 @@ function cv_visual(array $d, array $v, array $sel): ?string
     return $partes ? $titulo . ($periodo !== null ? ' (' . $periodo . ')' : '') . ' — de mayor a menor (' . $total . ' en total): ' . implode(' | ', $partes) : null;
 }
 
+/** Cuántos casos suman las filas, o un número grande si la medida no cuenta casos. */
+function cv_casos(array $d, array $idx, array $m): float
+{
+    $agg = (string) ($m['agg'] ?? 'suma');
+    if ($agg === 'conteo') {
+        return (float) count($idx);
+    }
+    if ($agg !== 'suma' || !preg_match('/casos|feminicid|homicid|v[ií]ctimas|muertes|delitos/iu', (string) ($m['col'] ?? ''))) {
+        return 1.0e9;
+    }
+
+    return (float) (cv_medir($d, $idx, null, $m)[''] ?? 0);
+}
+
+/** Columna de municipio del conjunto y el valor que corresponde al pedido. @return array{0:?string,1:?string} */
+function cv_municipio_en(array $d, string $municipio): array
+{
+    foreach (array_keys($d['cols']) as $col) {
+        if (preg_match('/^(municipio|territorio)$/iu', (string) $col)) {
+            foreach (cv_opciones($d, (string) $col, $d['n'] > 0 ? range(0, $d['n'] - 1) : []) as $o) {
+                if (cv_llano($o) === cv_llano($municipio)) {
+                    return [(string) $col, $o];
+                }
+            }
+
+            return [(string) $col, null];
+        }
+    }
+
+    return [null, null];
+}
+
 /**
  * Cifras de una página de tablero.
  *
  * @return array{texto:string,titulo:string,fuente:string,actualizado:string}|null
  */
-function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $maxLineas = 7): ?array
+function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $maxLineas = 7, ?string $municipio = null): ?array
 {
     static $cache = [];
-    $k = "$obs/$cat/$pag/$maxLineas";
+    $k = "$obs/$cat/$pag/$maxLineas/$municipio";
     if (array_key_exists($k, $cache)) {
         return $cache[$k];
     }
@@ -510,6 +547,10 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
     $conjuntos = [];
     $visuales = (array) ($def['visuales'] ?? []);
     usort($visuales, static fn ($a, $b) => (($a['tipo'] ?? '') === 'kpi' ? 0 : 1) <=> (($b['tipo'] ?? '') === 'kpi' ? 0 : 1));
+    $sensible = (bool) preg_match('/violenc|feminicid|homicid|suicid|sexual|lesion|maltrato|muerte|intento|trata de|desaparec|delito|agresi|embarazo|aborto|vih/iu', $p['titulo'] . ' ' . $obs . ' ' . $pag);
+    $avisos = [];
+    $pocos = false;
+    $hayMunicipio = false;
     foreach ($visuales as $v) {
         if (count($lineas) >= $maxLineas) {
             break;
@@ -521,7 +562,33 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
         }
         try {
             $sel = cv_filtros($d, (array) ($def['filtros'] ?? []));
-            $linea = cv_visual($d, $v, $sel);
+            if ($municipio !== null) {
+                [$colM, $valM] = cv_municipio_en($d, $municipio);
+                $m = $v['medidas'][0] ?? ['agg' => 'conteo'];
+                if ($colM === null || ($v['x'] ?? '') === $colM || ($v['tipo'] ?? '') === 'mapa' || !empty($v['dividir'])) {
+                    continue;
+                }
+                $hayMunicipio = true;
+                $filas = $valM === null ? [] : cv_filtrar($d, cv_filas($d, ['fijos' => $v['fijos'] ?? []], $sel)[0], $colM, [$valM]);
+                if (!$filas) {
+                    if (empty($v['fijos']) && in_array((string) ($m['agg'] ?? ''), ['conteo', 'suma'], true)) {
+                        $avisos[$slug] = (string) (td_dataset($pdo, $slug)['nombre'] ?? $slug) . ': no registra casos ni datos de ' . $municipio . '.';
+                    }
+                    continue;
+                }
+                // Con pocos casos solo se da el total y los años: nada que describa a las víctimas.
+                if ($sensible && cv_casos($d, $filas, $m) < CV_MINIMO_CASOS) {
+                    $porAno = preg_match('/^(a[nñ]o|anio|periodo|vigencia)$/iu', (string) ($v['x'] ?? '')) && empty($v['serie']);
+                    if (!empty($v['fijos']) || (($v['tipo'] ?? '') !== 'kpi' && !$porAno)) {
+                        $pocos = true;
+                        continue;
+                    }
+                    $pocos = true;
+                }
+                $sel[$colM] = [$valM];
+                $v['ignorar'] = array_values(array_diff((array) ($v['ignorar'] ?? []), [$colM]));
+            }
+            $linea = cv_visual($d, $v, $sel, $sensible);
         } catch (Throwable $e) {
             error_log('conocimiento: visual con error en ' . $k . ' (' . get_class($e) . ')');
             continue;
@@ -540,9 +607,27 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
         }
     }
 
+    $encabezado = '';
+    if ($municipio !== null) {
+        $encabezado = $hayMunicipio
+            ? 'Cifras SOLO del municipio de ' . $municipio . ".\n"
+            : 'Esta página no tiene cifras por municipio: las siguientes son de todo Boyacá, no de ' . $municipio . ".\n";
+        if (!$hayMunicipio) {
+            $general = cv_cifras_pagina($pdo, $obs, $cat, $pag, $maxLineas);
+
+            return $cache[$k] = $general ? ['texto' => $encabezado . $general['texto']] + $general : null;
+        }
+        if ($pocos) {
+            $avisos['pocos'] = 'Son menos de ' . CV_MINIMO_CASOS . ' casos: no se dan características de las víctimas, para que nadie pueda ser identificado.';
+        }
+        if ($avisos) {
+            $lineas = array_merge($lineas, array_map(static fn ($a) => '- ' . $a, array_values($avisos)));
+        }
+    }
+
     return $cache[$k] = $lineas ? [
         'titulo' => (string) $p['titulo'],
-        'texto' => 'Datos: ' . implode('; ', array_filter(array_unique($conjuntos))) . ".\n" . implode("\n", array_unique($lineas)),
+        'texto' => $encabezado . 'Datos: ' . implode('; ', array_filter(array_unique($conjuntos))) . ".\n" . implode("\n", array_unique($lineas)),
         'fuente' => (string) $p['nota_fuente'],
         'actualizado' => substr((string) $p['actualizado'], 0, 10),
     ] : null;
@@ -601,7 +686,7 @@ function cv_paginas_por_titulo(PDO $pdo, string $pregunta, array $excluirObs, in
 }
 
 /** Agrega a los resultados de la búsqueda lo que está vivo en la base. */
-function cv_enriquecer(?PDO $pdo, array $resultados, string $pregunta, array $excluirObs = [], int $maxTableros = 3): array
+function cv_enriquecer(?PDO $pdo, array $resultados, string $pregunta, array $excluirObs = [], int $maxTableros = 3, ?string $municipio = null): array
 {
     if (!$pdo) {
         return $resultados;
@@ -623,7 +708,7 @@ function cv_enriquecer(?PDO $pdo, array $resultados, string $pregunta, array $ex
     foreach ($resultados as &$r) {
         $f = &$r['frag'];
         if (($f['tipo'] ?? '') === 'tablero' && $hechos < $maxTableros && preg_match('#^td:([^/]+)/([^/]+)/(.+)$#', (string) $f['id'], $m)) {
-            $c = cv_cifras_pagina($pdo, $m[1], $m[2], $m[3]);
+            $c = cv_cifras_pagina($pdo, $m[1], $m[2], $m[3], 7, $municipio);
             if ($c) {
                 $f['texto'] .= "\nCifras del tablero:\n" . $c['texto'];
                 $hechos++;

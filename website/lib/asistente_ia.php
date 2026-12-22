@@ -468,6 +468,7 @@ Eres el asistente de la Red de Observatorios de Boyacá (Gobernación de Boyacá
 En cada turno recibes, en el último mensaje del usuario:
 - <contexto>: fragmentos numerados [1], [2]… sacados del índice del portal (fichas de indicadores, hojas de vida, tableros, boletines y fuentes oficiales), cada uno con su fuente y fecha de corte.
 - <grafica> (opcional): el título, la nota, los filtros activos y las filas agregadas de una gráfica que la persona está viendo.
+- <tema_de_la_conversacion> (opcional): de qué se venía hablando, cuando la pregunta es de seguimiento.
 - <pregunta>: lo que pregunta la persona.
 
 Reglas (valen para toda la conversación):
@@ -482,6 +483,9 @@ Reglas (valen para toda la conversación):
 9. Gráficas: si llega <grafica>, explica qué se mide y en qué unidad, el periodo, la tendencia (sube, baja o se mantiene, con el valor inicial y el final), los valores más altos y más bajos, y Boyacá frente al nivel nacional si las filas lo traen. Usa solo las cifras de las filas y del resumen numérico; si las filas están recortadas, dilo. Menciona los filtros activos porque cambian lo que muestra la gráfica.
 10. Temas sensibles (violencias, suicidio, salud, conflicto): responde con respeto y solo con cifras agregadas. Si la pregunta sugiere que alguien está en peligro, recomienda llamar a la Línea 123 (emergencias), a la Línea 155 (orientación a mujeres víctimas de violencia) o a la Línea 141 del ICBF (niñas, niños y adolescentes).
 11. No opines sobre la gestión de gobiernos, partidos o personas. Describe lo que dicen los datos.
+12. Seguimiento: si llega <tema_de_la_conversacion>, la pregunta continúa ese tema y ese municipio. Responde sobre ellos sin pedir que repitan. Si las cifras son de todo Boyacá y preguntaron por un municipio, dilo claramente.
+13. Menos de 5 casos en un municipio (violencias, muertes, salud): da solo el número y los años. No menciones edad, relación con el agresor, lugar, arma, fecha exacta ni ninguna otra característica, aunque aparezca en el contexto o en la gráfica.
+14. Páginas de boletín: cuando uses un fragmento de una página, di «página N» y el nombre del boletín, con su cita; el enlace aparece debajo. Si piden explicar esa página o su gráfica: qué muestra, cómo se lee, qué resalta y qué cuidado tener. Solo ves el texto de la página, no la imagen: no describas colores ni formas que el texto no diga.
 TXT;
 }
 
@@ -859,10 +863,13 @@ function asis_responder(array $entrada, array $op = []): array
         ]);
     }
 
-    // Búsqueda: la pregunta más el título de la gráfica (si la hay).
+    // Búsqueda: la pregunta, el tema que se venía tratando y el título de la gráfica (si la hay).
+    require_once __DIR__ . '/asistente_conversacion.php';
+    $tema = asis_tema($grafica ? $grafica['titulo'] : $pregunta, $entrada['historial'] ?? [], $entrada['tema'] ?? null);
     $indice = asis_indice((string) $cfg['indice']);
     $ocultos = asis_tableros_ocultos($pdo);
-    $consulta = $pregunta . ($grafica ? ' ' . $grafica['titulo'] . ' ' . $grafica['pagina'] : '');
+    $consulta = ($tema['sigue'] ? $tema['q'] . ' ' : '') . $pregunta . ($grafica ? ' ' . $grafica['titulo'] . ' ' . $grafica['pagina'] : '')
+        . ($tema['muni'] !== null && asis_municipio($pregunta) === null ? ' en ' . $tema['muni'] : '');
     // Observatorios internos (Turismo, Red) mientras su tablero no esté publicado: no se responden al público.
     $internos = array_keys((array) (require __DIR__ . '/../config/observatorios_internos.php'));
     $excluirObs = !empty($cfg['incluir_observatorios_internos']) ? [] : array_values(array_intersect($internos, $ocultos));
@@ -874,8 +881,14 @@ function asis_responder(array $entrada, array $op = []): array
     ]) : [];
     // Lo que cambia con la página (boletines, cifras de tableros) se lee en vivo de la base.
     try {
-        require_once __DIR__ . '/conocimiento_vivo.php';
-        $resultados = cv_enriquecer($pdo, $resultados, $pregunta, $excluirObs);
+        $resultados = cv_enriquecer($pdo, $resultados, $consulta, $excluirObs, 3, $tema['muni']);
+        // Las páginas de boletín van después de las cifras vivas y antes del resto.
+        if (!$grafica && ($paginas = asis_paginas_boletin($tema['q'], $pregunta))) {
+            $pidePagina = (bool) preg_match('/p[aá]gina|bolet|gr[aá]fica/iu', $pregunta);
+            $vivas = $pidePagina ? 0 : count(array_filter(array_slice($resultados, 0, 2), static fn ($r) => ($r['frag']['tipo'] ?? '') === 'tablero'));
+            array_splice($resultados, $vivas, 0, $paginas);
+            $resultados = array_slice($resultados, 0, (int) $cfg['fragmentos'] + 1);
+        }
     } catch (Throwable $e) {
         error_log('asistente: sin datos en vivo (' . get_class($e) . ')');
     }
@@ -899,6 +912,9 @@ function asis_responder(array $entrada, array $op = []): array
         }
         if ($obs !== '') {
             $bloques .= '<pagina_actual>observatorio ' . $obs . "</pagina_actual>\n";
+        }
+        if ($tema['sigue'] || $tema['muni'] !== null) {
+            $bloques .= '<tema_de_la_conversacion>' . $tema['q'] . ($tema['muni'] !== null ? ' · municipio: ' . $tema['muni'] : '') . "</tema_de_la_conversacion>\n";
         }
         $bloques .= '<pregunta>' . $pregunta . '</pregunta>';
         if ($enmascarada) {
@@ -965,6 +981,8 @@ function asis_responder(array $entrada, array $op = []): array
         'respuesta' => $respuesta,
         'fuentes' => $fuentes,
         'modo' => $modo,
+        'seguir' => asis_seguir($pregunta, $tema, $resultados, $respuesta),
+        'tema' => ['q' => $tema['q'], 'muni' => $tema['muni']],
         'uso' => [
             'tokens' => $uso['in'] + $uso['out'] + $uso['cr'] + $uso['cw'],
             'tokens_detalle' => ['entrada' => $uso['in'], 'salida' => $uso['out'], 'cache_lectura' => $uso['cr'], 'cache_escritura' => $uso['cw']],

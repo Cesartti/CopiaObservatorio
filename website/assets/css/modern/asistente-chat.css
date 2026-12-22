@@ -163,6 +163,7 @@
     font-size: .85rem; line-height: 1.2; text-align: left; cursor: pointer; white-space: normal;
 }
 .obs-chat__sug:hover { background: #e8f0fb; }
+.obs-chat__seguir { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
 .obs-chat__form {
     display: flex; align-items: flex-end; gap: .5rem; padding: .6rem .7rem .7rem; border-top: 1px solid var(--oc-borde); background: #fff;
 }
