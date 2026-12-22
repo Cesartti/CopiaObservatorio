@@ -872,6 +872,13 @@ function asis_responder(array $entrada, array $op = []): array
         'max' => (int) $cfg['fragmentos'],
         'max_chars' => (int) $cfg['tokens_contexto'] * 4,
     ]) : [];
+    // Lo que cambia con la página (boletines, cifras de tableros) se lee en vivo de la base.
+    try {
+        require_once __DIR__ . '/conocimiento_vivo.php';
+        $resultados = cv_enriquecer($pdo, $resultados, $pregunta, $excluirObs);
+    } catch (Throwable $e) {
+        error_log('asistente: sin datos en vivo (' . get_class($e) . ')');
+    }
     $ids = array_map(fn ($r) => $r['frag']['id'], $resultados);
 
     $proveedor = asis_proveedor($cfg);

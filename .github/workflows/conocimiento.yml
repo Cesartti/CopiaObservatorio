@@ -1,0 +1,39 @@
+# Copia lo publicado en el portal a docs/conocimiento/ (rama «conocimiento»).
+# Corre cada hora; solo hace commit si algo cambió. No necesita claves: lee un
+# punto público del portal y usa el permiso propio de GitHub Actions.
+name: Conocimiento del portal
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: conocimiento
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Leer lo publicado
+        env:
+          URL: ${{ vars.CONOCIMIENTO_URL || 'https://observatorios.boyaca.gov.co/api/conocimiento_md.php' }}
+        run: curl -fsS --retry 3 --max-time 120 "$URL" -o "$RUNNER_TEMP/conocimiento.json"
+      - name: Guardar si cambió
+        run: |
+          cp scripts/conocimiento_escribir.py "$RUNNER_TEMP/escribir.py"
+          git fetch origin conocimiento && git checkout conocimiento || git checkout -b conocimiento
+          mkdir -p scripts && cp "$RUNNER_TEMP/escribir.py" scripts/conocimiento_escribir.py
+          python3 scripts/conocimiento_escribir.py "$RUNNER_TEMP/conocimiento.json"
+          git add docs/conocimiento
+          if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
+          git -c user.name="conocimiento-bot" -c user.email="actions@users.noreply.github.com" \
+              commit -m "conocimiento: actualizado desde el portal"
+          git push origin HEAD:conocimiento

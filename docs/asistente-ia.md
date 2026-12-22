@@ -74,6 +74,11 @@ Condiciones del nivel gratuito (términos de la API de Gemini, vigentes desde el
 
 Por eso sirve para **pruebas** (entorno con sesión, solo el equipo). Para el chat **público** de producción use una clave de pago (Claude, sección 2, o Gemini de pago).
 
+## Lo que se actualiza solo
+
+- **El chat** lee en vivo de la base de datos los boletines, las noticias y las cifras de los tableros (`lib/conocimiento_vivo.php`): no hay que regenerar nada.
+- **El repositorio:** la tarea `.github/workflows/conocimiento.yml` lee cada hora `api/conocimiento_md.php` y guarda la copia en `docs/conocimiento/`, rama `conocimiento`, solo si algo cambió. GitHub la activa cuando ese archivo está en la rama `main` y el portal de producción tiene el punto de lectura.
+
 ## Qué archivos `.md` lee el chat
 
 Las fichas de `docs/indicadores/` y las notas de `docs/fuentes/` (sin las secciones operativas), más los datos del portal. Las demás notas del repositorio (servidor, planes, informes) **no** entran, a propósito. Si se cambia un `.md`, hay que regenerar el índice: `php scripts/asistente_indice.php`.
