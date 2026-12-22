@@ -1,5 +1,8 @@
 <?php
 header('Content-Type: text/html; charset=UTF-8');
+// Observatorios aún sin lanzar: se consulta la sesión antes de enviar la página.
+require_once __DIR__ . '/lib/tableros.php';
+$internosHome = td_equipo() ? require __DIR__ . '/config/observatorios_internos.php' : [];
 $observatories = require __DIR__ . '/config/observatories.php';
 // Observatorios aliados que viven fuera de esta plataforma: solo tarjeta en la portada.
 $externalObservatories = is_file(__DIR__ . '/config/observatorios_externos.php')
@@ -329,6 +332,33 @@ function ig_embed_url(string $shortcode): string {
                                 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
                                 <span class="visually-hidden">(se abre en una pestaña nueva)</span>
                             </a>
+                        </div>
+                    </article>
+                </div>
+            <?php endforeach; ?>
+            <?php
+            /* Observatorios internos con micrositio propio aún sin lanzar: la tarjeta
+               solo la ve el equipo con sesión en el CMS (igual que su micrositio). */
+            foreach ($internosHome as $intSlug => $int):
+                if (empty($int['micrositio']) || isset($observatories[$intSlug])) {
+                    continue;
+                }
+                $hexInt = ltrim((string) $int['color'], '#');
+                $intRgb = implode(',', [hexdec(substr($hexInt, 0, 2)), hexdec(substr($hexInt, 2, 2)), hexdec(substr($hexInt, 4, 2))]);
+            ?>
+                <div class="col-md-6 col-xl-4">
+                    <article class="obs-card" style="--obs-color: <?= htmlspecialchars($int['color']) ?>; --obs-accent: <?= htmlspecialchars($int['accent']) ?>; --obs-color-rgb: <?= htmlspecialchars($intRgb) ?>;">
+                        <div class="obs-card__icon"><i class="fa-solid <?= htmlspecialchars($int['icon']) ?>"></i></div>
+                        <h3><?= htmlspecialchars($int['name']) ?></h3>
+                        <p><span class="badge text-bg-warning me-1">Solo equipo</span> <?= htmlspecialchars($int['description']) ?></p>
+                        <span class="obs-card__cats-label">Qué encontrarás aquí</span>
+                        <ul class="obs-card__cats">
+                            <?php foreach ($int['categories'] ?? [] as $cat): ?>
+                            <li><?= htmlspecialchars($cat) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-sm btn-dark" href="observatorio.php?slug=<?= urlencode($intSlug) ?>">Entrar</a>
                         </div>
                     </article>
                 </div>

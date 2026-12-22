@@ -51,6 +51,14 @@ return [
         'cms_tablero_slug' => 'principal',
         'micrositio' => true,
         'digito_indicadores' => 6,
+        // Los dos tableros del proveedor se mantienen por ahora (decisión del 21-dic-2026).
+        // El Atlas solo se deja incrustar desde observatorios.boyaca.gov.co.
+        'tableros_externos' => [
+            ['id' => 'indicadores', 'titulo' => 'Tablero de indicadores', 'icono' => 'fa-chart-pie',
+             'url' => 'https://app.powerbi.com/view?r=eyJrIjoiYzEwZjkxNzgtNzFmYS00MjM4LWEwMDctYzgzMGE4OTY2Y2M0IiwidCI6ImI2ZmYyOWRhLWZkNmUtNGYxNS1hM2UyLWRlMWVhOWM0NzU0NiIsImMiOjR9'],
+            ['id' => 'atlas', 'titulo' => 'Atlas SIG', 'icono' => 'fa-map',
+             'url' => 'https://encuestas.planseguridadboyaca.co/atlas-sig'],
+        ],
     ],
     // No es un observatorio: tablero interno de gestión de datos de toda la Red (estado de
     // actualización de los indicadores y de las fuentes). Su tablero nunca se publica.
