@@ -355,6 +355,14 @@ include 'include/header.php';
                             <li class="icon-list-item"><span class="icon">📊</span><a href="./indicador.php?id=1504"> Índice de Desempeño Fiscal (IDF)</a></li>
                             <li class="icon-list-item"><span class="icon">🏷️</span><a href="./indicador.php?id=1507"> Categoría de ley de los municipios</a></li>
                             <li class="icon-list-item"><span class="icon">📶</span><a href="./indicador.php?id=1508"> Rango de clasificación según el IDF</a></li>
+                            <li class="icon-list-item"><span class="icon">🔗</span><a href="./indicador.php?id=1513"> Dependencia de las transferencias</a></li>
+                            <li class="icon-list-item"><span class="icon">🏗️</span><a href="./indicador.php?id=1514"> Inversión en formación bruta de capital fijo</a></li>
+                            <li class="icon-list-item"><span class="icon">💳</span><a href="./indicador.php?id=1515"> Endeudamiento municipal</a></li>
+                            <li class="icon-list-item"><span class="icon">🐖</span><a href="./indicador.php?id=1516"> Ahorro corriente municipal</a></li>
+                            <li class="icon-list-item"><span class="icon">⚖️</span><a href="./indicador.php?id=1517"> Balance primario municipal</a></li>
+                            <li class="icon-list-item"><span class="icon">📏</span><a href="./indicador.php?id=1518"> Holgura frente a los límites de la Ley 617</a></li>
+                            <li class="icon-list-item"><span class="icon">🎯</span><a href="./indicador.php?id=1519"> Programación y recaudo de ingresos</a></li>
+                            <li class="icon-list-item"><span class="icon">✅</span><a href="./indicador.php?id=1520"> Ejecución de la inversión</a></li>
                             <li class="icon-list-item"><span class="icon">📈</span><a href="./indicador.php?id=1510"> Variación del índice de eficacia municipal</a></li>
                             <li class="icon-list-item"><span class="icon">🏦</span><a href="./indicador.php?id=1511"> Viabilidad del ICLD (Ley 617)</a></li>
                             <li class="icon-list-item"><span class="icon">✅</span><a href="./indicador.php?id=1512"> Cumplimiento de requisitos legales del SGP</a></li>

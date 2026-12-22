@@ -41,7 +41,8 @@
                     "t": "texto"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "pob_monetaria_sexo",
@@ -80,7 +81,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "pob_multidimensional",
@@ -118,7 +120,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "pob_multidimensional_sexo",
@@ -157,7 +160,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "turismo",
@@ -265,7 +269,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "agricola",
@@ -328,7 +333,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "pecuario_inventario",
@@ -379,7 +385,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "pecuario_predios",
@@ -419,7 +426,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "sacrificio_bovino",
@@ -463,7 +471,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "exportaciones_mineras",
@@ -515,7 +524,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "importaciones_mineras",
@@ -561,7 +571,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "balanza_comercial",
@@ -595,7 +606,8 @@
                     "t": "texto"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "hidrocarburos_produccion",
@@ -666,7 +678,8 @@
                     ]
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "minerales_produccion",
@@ -709,7 +722,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "accidentalidad_minera",
@@ -801,7 +815,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "ecv",
@@ -854,7 +869,8 @@
                     "t": "texto"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "ecv_campesina",
@@ -907,7 +923,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "desempeno_municipal",
@@ -979,16 +996,17 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "desempeno_fiscal",
             "nombre": "Índice de Desempeño Fiscal municipal (IDF)",
-            "fuente": "DNP · Índice de Desempeño Fiscal (nueva metodología)",
+            "fuente": "DNP · Índice de Desempeño Fiscal (nueva metodología), 2020-2025",
             "origen": "excel",
             "origen_cfg": {
                 "hoja": "IDF Municipios",
-                "libro": "BASE DX OBS ECONÓMICO.xlsx"
+                "libro": "idf_municipios_2020_2025.xlsx"
             },
             "columnas": [
                 {
@@ -1065,9 +1083,117 @@
                     "n": "Capacidad de ejecución de inversión",
                     "o": "Capacidad de Ejecución de Inversión",
                     "t": "numero"
+                },
+                {
+                    "n": "Holgura Ley 617",
+                    "o": "Holgura",
+                    "t": "numero"
+                },
+                {
+                    "n": "Tipología",
+                    "t": "texto"
+                },
+                {
+                    "n": "Puesto nacional",
+                    "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
+        },
+        {
+            "slug": "idf_comparacion",
+            "nombre": "IDF 2025: indicadores de Boyacá y Colombia",
+            "fuente": "DNP · Visor IDF Municipios, vigencia 2025",
+            "origen": "excel",
+            "origen_cfg": {
+                "hoja": "Boyacá vs Colombia",
+                "libro": "idf_municipios_2020_2025.xlsx"
+            },
+            "columnas": [
+                {
+                    "n": "Indicador",
+                    "t": "texto"
+                },
+                {
+                    "n": "Ámbito",
+                    "t": "texto"
+                },
+                {
+                    "n": "Valor",
+                    "t": "numero"
+                },
+                {
+                    "n": "Orden",
+                    "t": "numero"
+                }
+            ],
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
+        },
+        {
+            "slug": "idf_rangos",
+            "nombre": "IDF 2025: municipios por rango, Boyacá y Colombia",
+            "fuente": "DNP · Visor IDF Municipios, vigencia 2025",
+            "origen": "excel",
+            "origen_cfg": {
+                "hoja": "Rangos 2025",
+                "libro": "idf_municipios_2020_2025.xlsx"
+            },
+            "columnas": [
+                {
+                    "n": "Rango",
+                    "t": "texto"
+                },
+                {
+                    "n": "Ámbito",
+                    "t": "texto"
+                },
+                {
+                    "n": "Porcentaje",
+                    "t": "numero"
+                },
+                {
+                    "n": "Municipios",
+                    "t": "numero"
+                },
+                {
+                    "n": "Orden",
+                    "t": "numero"
+                }
+            ],
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
+        },
+        {
+            "slug": "idf_tipologia",
+            "nombre": "IDF 2025 por tipología, Boyacá y Colombia",
+            "fuente": "DNP · Visor IDF Municipios, vigencia 2025",
+            "origen": "excel",
+            "origen_cfg": {
+                "hoja": "Tipología 2025",
+                "libro": "idf_municipios_2020_2025.xlsx"
+            },
+            "columnas": [
+                {
+                    "n": "Tipología",
+                    "t": "texto"
+                },
+                {
+                    "n": "Ámbito",
+                    "t": "texto"
+                },
+                {
+                    "n": "IDF promedio",
+                    "t": "numero"
+                },
+                {
+                    "n": "Municipios",
+                    "t": "numero"
+                }
+            ],
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "ingresos_municipales",
@@ -1154,7 +1280,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "gastos_municipales",
@@ -1217,7 +1344,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "pib_departamental",
@@ -1258,7 +1386,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "pib_actividad",
@@ -1303,7 +1432,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         },
         {
             "slug": "idc",
@@ -1354,7 +1484,8 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-09 00:22:10"
+            "actualizado": "2026-12-22 21:46:32",
+            "frecuencia_h": 0
         }
     ],
     "categorias": [
@@ -5495,6 +5626,48 @@
                             "alto": "s"
                         },
                         {
+                            "tipo": "lineas",
+                            "titulo": "Indicadores del IDF por año",
+                            "ds": "desempeno_fiscal",
+                            "x": "Año",
+                            "medidas": [
+                                {
+                                    "col": "Dependencia de transferencias",
+                                    "agg": "promedio"
+                                },
+                                {
+                                    "col": "Ahorro corriente",
+                                    "agg": "promedio"
+                                },
+                                {
+                                    "col": "Holgura Ley 617",
+                                    "agg": "promedio"
+                                },
+                                {
+                                    "col": "Relevancia FBK fijo",
+                                    "agg": "promedio",
+                                    "nombre": "Inversión en capital fijo"
+                                },
+                                {
+                                    "col": "Balance primario",
+                                    "agg": "promedio"
+                                },
+                                {
+                                    "col": "Endeudamiento",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "ignorar": [
+                                "Año"
+                            ],
+                            "formato": {
+                                "dec": 1,
+                                "suf": " %"
+                            },
+                            "ancho": 12,
+                            "nota": "Promedio simple de los municipios."
+                        },
+                        {
                             "tipo": "tabla",
                             "titulo": "IDF por municipio",
                             "ds": "desempeno_fiscal",
@@ -5527,6 +5700,708 @@
                             },
                             "ancho": 12,
                             "alto": "l"
+                        }
+                    ]
+                },
+                {
+                    "titulo": "IDF 2025: Boyacá frente a Colombia",
+                    "slug": "idf-2025",
+                    "descripcion": "Resultados 2025 del Índice de Desempeño Fiscal comparados con el país.",
+                    "nota_fuente": "DNP · Visor IDF Municipios, vigencia 2025. Boyacá: 123 municipios. Colombia: 1.103. Promedios simples por municipio.",
+                    "filtros": [],
+                    "visuales": [
+                        {
+                            "tipo": "kpi",
+                            "titulo": "IDF promedio 2025",
+                            "ds": "desempeno_fiscal",
+                            "medidas": [
+                                {
+                                    "col": "IDF",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "formato": {
+                                "dec": 2
+                            },
+                            "ancho": 4,
+                            "icono": "fa-scale-balanced",
+                            "nota": "Colombia: 57,25"
+                        },
+                        {
+                            "tipo": "kpi",
+                            "titulo": "Municipios en riesgo",
+                            "ds": "desempeno_fiscal",
+                            "medidas": [
+                                {
+                                    "col": "Municipio",
+                                    "agg": "distintos"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                },
+                                {
+                                    "col": "Rango",
+                                    "val": [
+                                        "Riesgo (>=40 y <60)",
+                                        "Deterioro (<40)"
+                                    ]
+                                }
+                            ],
+                            "formato": {
+                                "dec": 0
+                            },
+                            "ancho": 4,
+                            "icono": "fa-triangle-exclamation",
+                            "nota": "De 123 municipios"
+                        },
+                        {
+                            "tipo": "kpi",
+                            "titulo": "Municipios solventes",
+                            "ds": "desempeno_fiscal",
+                            "medidas": [
+                                {
+                                    "col": "Municipio",
+                                    "agg": "distintos"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                },
+                                {
+                                    "col": "Rango",
+                                    "val": [
+                                        "Solvente (>=70 y <80)",
+                                        "Sostenible (>=80)"
+                                    ]
+                                }
+                            ],
+                            "formato": {
+                                "dec": 0
+                            },
+                            "ancho": 4,
+                            "icono": "fa-circle-check",
+                            "nota": "De 123 municipios"
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Los ocho indicadores: Boyacá frente a Colombia",
+                            "ds": "idf_comparacion",
+                            "x": "Indicador",
+                            "serie": "Ámbito",
+                            "medidas": [
+                                {
+                                    "col": "Valor",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "orden_col": "Orden",
+                            "formato": {
+                                "dec": 1,
+                                "suf": " %"
+                            },
+                            "ancho": 12,
+                            "alto": "l",
+                            "etiquetas": true
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Municipios por rango (% de cada ámbito)",
+                            "ds": "idf_rangos",
+                            "x": "Rango",
+                            "serie": "Ámbito",
+                            "medidas": [
+                                {
+                                    "col": "Porcentaje",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "orden_col": "Orden",
+                            "formato": {
+                                "dec": 1,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "etiquetas": true
+                        },
+                        {
+                            "tipo": "columnas",
+                            "titulo": "IDF según la tipología del municipio",
+                            "ds": "idf_tipologia",
+                            "x": "Tipología",
+                            "serie": "Ámbito",
+                            "medidas": [
+                                {
+                                    "col": "IDF promedio",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "formato": {
+                                "dec": 1
+                            },
+                            "ancho": 6,
+                            "etiquetas": true
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Diez municipios con el IDF más alto",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "IDF",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 10,
+                            "formato": {
+                                "dec": 2
+                            },
+                            "ancho": 6,
+                            "alto": "l",
+                            "etiquetas": true
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Diez municipios con el IDF más bajo",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "IDF",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 10,
+                            "formato": {
+                                "dec": 2
+                            },
+                            "ancho": 6,
+                            "alto": "l",
+                            "etiquetas": true
+                        }
+                    ]
+                },
+                {
+                    "titulo": "IDF 2025: indicador por indicador",
+                    "slug": "idf-2025-indicadores",
+                    "descripcion": "Los cinco municipios más altos y los cinco más bajos en cada componente del IDF.",
+                    "nota_fuente": "DNP · Visor IDF Municipios, vigencia 2025. Boyacá: 123 municipios. Colombia: 1.103. Promedios simples por municipio.",
+                    "filtros": [],
+                    "visuales": [
+                        {
+                            "tipo": "barras",
+                            "titulo": "Dependencia de las transferencias: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Dependencia de transferencias",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 72,68 %. Colombia: 72,66 %. Un valor más bajo es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Dependencia de las transferencias: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Dependencia de transferencias",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 72,68 %. Colombia: 72,66 %. Un valor más bajo es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Inversión en capital fijo: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Relevancia FBK fijo",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 18,88 %. Colombia: 17,87 %. Un valor más alto es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Inversión en capital fijo: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Relevancia FBK fijo",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 18,88 %. Colombia: 17,87 %. Un valor más alto es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Endeudamiento: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Endeudamiento",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 14,39 %. Colombia: 24,89 %. Un valor más bajo es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Endeudamiento: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Endeudamiento",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 14,39 %. Colombia: 24,89 %. Un valor más bajo es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Ahorro corriente: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Ahorro corriente",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 51,86 %. Colombia: 42,59 %. Un valor más alto es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Ahorro corriente: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Ahorro corriente",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 51,86 %. Colombia: 42,59 %. Un valor más alto es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Balance primario: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Balance primario",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 16,49 %. Colombia: 8,67 %. Un superávit mayor al 20 % baja la calificación."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Balance primario: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Balance primario",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 16,49 %. Colombia: 8,67 %. Un superávit mayor al 20 % baja la calificación."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Holgura frente a la Ley 617: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Holgura Ley 617",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " pts"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 32,24 pts. Colombia: 29,07 pts. Un valor más alto es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Holgura frente a la Ley 617: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Holgura Ley 617",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " pts"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 32,24 pts. Colombia: 29,07 pts. Un valor más alto es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Programación y recaudo: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Capacidad de programación y recaudo",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 143,22 %. Colombia: 134,56 %. Lo ideal es estar cerca de 100 %."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Programación y recaudo: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Capacidad de programación y recaudo",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 143,22 %. Colombia: 134,56 %. Lo ideal es estar cerca de 100 %."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Ejecución de la inversión: cinco más altos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Capacidad de ejecución de inversión",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 90,50 %. Colombia: 90,13 %. Un valor más alto es mejor."
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Ejecución de la inversión: cinco más bajos",
+                            "ds": "desempeno_fiscal",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Capacidad de ejecución de inversión",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Año",
+                                    "val": [
+                                        "2025"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 5,
+                            "formato": {
+                                "dec": 2,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "s",
+                            "etiquetas": true,
+                            "nota": "Promedio de Boyacá: 90,50 %. Colombia: 90,13 %. Un valor más alto es mejor."
                         }
                     ]
                 },
