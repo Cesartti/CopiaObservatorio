@@ -126,7 +126,7 @@
             });
             caja.appendChild(boton);
         });
-        nodo.appendChild(caja);
+        nodo.insertBefore(caja, nodo.querySelector('.obs-chat__fuentes-titulo')); // antes de las fuentes, a la vista
     }
     function pintarTodo() {
         log.querySelectorAll('.obs-chat__msg:not(.obs-chat__msg--bienvenida)').forEach((n) => n.remove());
