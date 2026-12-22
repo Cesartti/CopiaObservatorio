@@ -496,7 +496,7 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
     try {
         $st = $pdo->prepare('SELECT p.titulo, p.nota_fuente, p.definicion, p.actualizado
                                FROM td_paginas p JOIN td_categorias c ON c.id = p.categoria_id JOIN td_tableros t ON t.id = c.tablero_id
-                              WHERE t.observatorio = ? AND c.slug = ? AND p.slug = ? AND p.activo = 1 LIMIT 1');
+                              WHERE t.observatorio = ? AND c.slug = ? AND p.slug = ? AND p.activo = 1 AND c.activo = 1 AND t.activo = 1 LIMIT 1');
         $st->execute([$obs, $cat, $pag]);
         $p = $st->fetch(PDO::FETCH_ASSOC);
     } catch (Throwable $e) {
@@ -575,7 +575,7 @@ function cv_paginas_por_titulo(PDO $pdo, string $pregunta, array $excluirObs, in
     try {
         $filas = $pdo->query('SELECT t.observatorio, t.titulo AS tablero, c.slug AS cat, p.slug, p.titulo, p.nota_fuente, p.actualizado
                                 FROM td_paginas p JOIN td_categorias c ON c.id = p.categoria_id JOIN td_tableros t ON t.id = c.tablero_id
-                               WHERE p.activo = 1 AND c.activo = 1 ORDER BY t.observatorio, c.orden, p.orden')->fetchAll(PDO::FETCH_ASSOC);
+                               WHERE p.activo = 1 AND c.activo = 1 AND t.activo = 1 ORDER BY t.observatorio, c.orden, p.orden')->fetchAll(PDO::FETCH_ASSOC);
     } catch (Throwable $e) {
         return [];
     }
