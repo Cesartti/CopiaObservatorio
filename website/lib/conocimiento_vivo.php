@@ -300,6 +300,36 @@ function cv_unidad(array $d, array $idx, array $v): ?string
     return count($o) === 1 ? $o[0] : null;
 }
 
+/** La unidad del visual: su columna de unidad o, si no, lo que dice su formato (igual que en pantalla). */
+function cv_unidad_visual(array $d, array $idx, array $v): ?string
+{
+    $u = cv_unidad($d, $idx, $v);
+    if ($u !== null) {
+        return $u;
+    }
+    $suf = trim((string) ($v['formato']['suf'] ?? ''));
+
+    return $suf === '' ? null : ($suf === '%' ? 'Porcentaje' : $suf);
+}
+
+/** true si aquí se sumarían varios porcentajes en una misma barra (una cifra sin sentido). */
+function cv_suma_de_porcentajes(array $d, array $idx, ?string $grupo, array $m, ?string $unidad): bool
+{
+    if (($m['agg'] ?? 'suma') !== 'suma' || !preg_match('/^(porcentaje|%)/i', (string) $unidad)) {
+        return false;
+    }
+    $vistos = [];
+    foreach ($idx as $i) {
+        $g = $grupo !== null ? (string) td_valor($d['cols'][$grupo], $i) : '';
+        if (isset($vistos[$g])) {
+            return true;
+        }
+        $vistos[$g] = true;
+    }
+
+    return false;
+}
+
 function cv_es_clave(string $x): bool
 {
     return (bool) preg_match('/^(boyac[aá]|nacional|total nacional|colombia|pa[ií]s)$/iu', trim($x));
@@ -320,12 +350,24 @@ function cv_visual(array $d, array $v, array $sel): ?string
         if (!$idx) {
             return null;
         }
-        $un = cv_unidad($d, $idx, $v);
+        $un = cv_unidad_visual($d, $idx, $v);
+        if (cv_suma_de_porcentajes($d, $idx, $comp, $m, $un)) {
+            return null;
+        }
         if ($comp) {
             $g = array_filter(cv_medir($d, $idx, $comp, $m), static fn ($x) => $x !== null);
             uksort($g, 'strnatcasecmp');
             if (!$g) {
                 return null;
+            }
+            // Solo hay «antes» cuando se compara entre periodos; entre lugares o grupos se listan.
+            if (!preg_match('/^(a[nñ]o|periodo|fecha|mes|vigencia)/iu', $comp)) {
+                $l = [];
+                foreach ($g as $k => $x) {
+                    $l[] = $k . ': ' . cv_num($x, $un);
+                }
+
+                return $titulo . ($ult !== null ? ' (' . $ult . ')' : '') . ' — ' . implode('; ', $l);
             }
             $per = array_keys($g);
             $p = (string) end($per);
@@ -347,10 +389,20 @@ function cv_visual(array $d, array $v, array $sel): ?string
     }
     $temporal = (bool) preg_match('/^(a[nñ]o|periodo|fecha|mes|vigencia)/iu', $eje);
     [$idx] = cv_filas($d, $v, $sel);
+    // Gráficas repetidas por departamento: se cuenta la de Boyacá.
+    $dividir = (string) ($v['dividir'] ?? '');
+    if ($dividir !== '' && isset($d['cols'][$dividir])) {
+        $boy = array_values(array_filter(cv_opciones($d, $dividir, $idx), static fn ($o) => (bool) preg_match('/boyac/iu', (string) $o)));
+        if (!$boy) {
+            return null;
+        }
+        $idx = cv_filtrar($d, $idx, $dividir, [$boy[0]]);
+        $titulo .= ' (' . $boy[0] . ')';
+    }
     if (!$idx) {
         return null;
     }
-    $un = cv_unidad($d, $idx, $v);
+    $un = cv_unidad_visual($d, $idx, $v);
 
     if ($temporal) {
         $series = ['' => $idx];
@@ -364,6 +416,9 @@ function cv_visual(array $d, array $v, array $sel): ?string
         }
         $partes = [];
         foreach ($series as $nombre => $filas) {
+            if (cv_suma_de_porcentajes($d, $filas, $eje, $m, $un)) {
+                return null;
+            }
             $g = array_filter(cv_medir($d, $filas, $eje, $m), static fn ($x) => $x !== null);
             uksort($g, 'strnatcasecmp');
             $ultimos = array_slice($g, -4, null, true);
@@ -391,21 +446,39 @@ function cv_visual(array $d, array $v, array $sel): ?string
             break;
         }
     }
-    $g = array_filter(cv_medir($d, $idx, $eje, $m), static fn ($x) => $x !== null);
-    arsort($g);
-    if (!$g) {
-        return null;
-    }
-    $p = [];
-    $n = 0;
-    foreach ($g as $k => $x) {
-        if ($n < 6 || cv_es_clave((string) $k)) {
-            $p[] = $k . ': ' . cv_num($x, $un);
+    $series = ['' => $idx];
+    if ($serie && $serie !== $eje) {
+        $ops = cv_opciones($d, $serie, $idx);
+        if (count($ops) <= 3) {
+            $series = [];
+            foreach ($ops as $o) {
+                $series[$o] = cv_filtrar($d, $idx, $serie, [$o]);
+            }
         }
-        $n++;
+    }
+    $partes = [];
+    $total = 0;
+    foreach ($series as $nombre => $filas) {
+        if (cv_suma_de_porcentajes($d, $filas, $eje, $m, $un)) {
+            return null;
+        }
+        $g = array_filter(cv_medir($d, $filas, $eje, $m), static fn ($x) => $x !== null);
+        arsort($g);
+        $p = [];
+        $n = 0;
+        foreach ($g as $k => $x) {
+            if ($n < (count($series) > 1 ? 4 : 6) || cv_es_clave((string) $k)) {
+                $p[] = $k . ': ' . cv_num($x, $un);
+            }
+            $n++;
+        }
+        if ($p) {
+            $partes[] = ($nombre !== '' ? $nombre . ' → ' : '') . implode('; ', $p);
+            $total = max($total, count($g));
+        }
     }
 
-    return $titulo . ($periodo !== null ? ' (' . $periodo . ')' : '') . ' — mayores de ' . count($g) . ': ' . implode('; ', $p);
+    return $partes ? $titulo . ($periodo !== null ? ' (' . $periodo . ')' : '') . ' — de mayor a menor (' . $total . ' en total): ' . implode(' | ', $partes) : null;
 }
 
 /**
@@ -482,7 +555,21 @@ function cv_llano(string $t): string
     return trim(preg_replace('/[^a-z0-9]+/', ' ', strtolower(td_sin_tildes($t))) ?? '');
 }
 
-/** Páginas de tablero cuyo título completo aparece en la pregunta. @return list<array<string,mixed>> */
+/** Palabras importantes de un texto, sin la terminación de plural. @return list<string> */
+function cv_palabras(string $t): array
+{
+    static $vacias = ['de', 'del', 'la', 'las', 'los', 'el', 'en', 'con', 'y', 'a', 'al', 'por', 'para', 'que', 'un', 'una', 'segun', 'boyaca', 'frente', 'pais'];
+    $out = [];
+    foreach (explode(' ', cv_llano($t)) as $w) {
+        if ($w !== '' && !in_array($w, $vacias, true)) {
+            $out[] = strlen($w) > 4 ? preg_replace('/(es|s)$/', '', $w) : $w;
+        }
+    }
+
+    return array_values(array_unique($out));
+}
+
+/** Páginas de tablero que la pregunta nombra. @return list<array<string,mixed>> */
 function cv_paginas_por_titulo(PDO $pdo, string $pregunta, array $excluirObs, int $max = 2): array
 {
     try {
@@ -493,11 +580,19 @@ function cv_paginas_por_titulo(PDO $pdo, string $pregunta, array $excluirObs, in
         return [];
     }
     $q = ' ' . cv_llano($pregunta) . ' ';
+    $enPregunta = cv_palabras($q);
     $hay = [];
     foreach ($filas as $f) {
+        if (in_array($f['observatorio'], $excluirObs, true)) {
+            continue;
+        }
         $t = cv_llano((string) $f['titulo']);
-        if (strlen($t) >= 6 && str_contains($q, ' ' . $t . ' ') && !in_array($f['observatorio'], $excluirObs, true)) {
-            $hay[] = [strlen($t), $f];
+        $claves = cv_palabras($t);
+        // El título entero dentro de la pregunta, o todas sus palabras importantes (mínimo dos).
+        $entero = strlen($t) >= 6 && str_contains($q, ' ' . $t . ' ');
+        $todas = count($claves) >= 2 && !array_diff($claves, $enPregunta);
+        if ($entero || $todas) {
+            $hay[] = [count($claves) * 100 + strlen($t), $f];
         }
     }
     usort($hay, static fn ($a, $b) => $b[0] <=> $a[0]);
