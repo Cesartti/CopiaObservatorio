@@ -135,6 +135,15 @@ $datasets = [
     ['slug' => 'idf_tipologia', 'nombre' => 'IDF 2025 por tipología, Boyacá y Colombia', 'hoja' => 'Tipología 2025',
         'excel' => 'docs/fuentes/economico/idf_2025/idf_municipios_2020_2025.xlsx', 'fuente' => 'DNP · Visor IDF Municipios, vigencia 2025',
         'columnas' => [$c('Tipología'), $c('Ámbito'), $c('IDF promedio', 'numero'), $c('Municipios', 'numero')]],
+    ['slug' => 'idf_rangos_indicador', 'nombre' => 'IDF 2025: municipios por rango en cada indicador', 'hoja' => 'Rangos por indicador',
+        'excel' => 'docs/fuentes/economico/idf_2025/idf_municipios_2020_2025.xlsx', 'fuente' => 'DNP · Visor IDF Municipios, vigencia 2025',
+        'columnas' => [$c('Indicador'), $c('Rango'), $c('Ámbito'), $c('Porcentaje', 'numero'), $c('Municipios', 'numero'), $c('Orden', 'numero')]],
+    ['slug' => 'idf_dimensiones', 'nombre' => 'IDF 2025: dimensiones, Boyacá y Colombia', 'hoja' => 'Dimensiones 2025',
+        'excel' => 'docs/fuentes/economico/idf_2025/idf_municipios_2020_2025.xlsx', 'fuente' => 'DNP · Visor IDF Municipios, vigencia 2025',
+        'columnas' => [$c('Dimensión'), $c('Ámbito'), $c('Valor', 'numero'), $c('Orden', 'numero')]],
+    ['slug' => 'idf_municipios_2025', 'nombre' => 'IDF 2025: resultados y puesto de cada municipio', 'hoja' => 'Municipios 2025',
+        'excel' => 'docs/fuentes/economico/idf_2025/idf_municipios_2020_2025.xlsx', 'fuente' => 'DNP · Visor IDF Municipios, vigencia 2025',
+        'columnas' => [$c('Municipio'), $c('Tipología'), $c('IDF', 'numero'), $c('Puesto nacional', 'numero'), $c('Puesto en su tipología', 'numero'), $c('Municipios en su tipología', 'numero'), $c('Resultados fiscales', 'numero'), $c('Gestión financiera', 'numero'), $c('Holgura (puntos)', 'numero')]],
     ['slug' => 'ingresos_municipales', 'nombre' => 'Ingresos de los municipios', 'hoja' => 'Ingresos totales Mun',
         'fuente' => 'DNP · Consolidador de Información Fiscal y Financiera Territorial (CIFFIT)',
         'columnas' => [$c('Año', 'anio'), $c('Código DANE', 'texto', 'Código Municipio'), $c('Municipio', 'texto', 'Entidad'), $c('Provincia'),
@@ -241,11 +250,15 @@ $kpisTurismo = [
     $V('kpi', 'Permanencia promedio', 'turismo', ['medidas' => [$M('Días de permanencia', 'promedio')], 'formato' => ['dec' => 1, 'suf' => ' días'], 'ancho' => 3, 'icono' => 'fa-bed']),
     $V('kpi', 'Satisfacción promedio', 'turismo', ['medidas' => [$M('Calificación de satisfacción', 'promedio')], 'formato' => ['dec' => 1, 'suf' => ' / 10'], 'ancho' => 3, 'icono' => 'fa-face-smile']),
 ];
+require_once __DIR__ . '/economico_turismo.php';
+[$paginasTurismo, $datasetsTurismo] = economico_turismo();
+$datasets = array_merge($datasets, $datasetsTurismo);
 $categorias[] = ['nombre' => 'Turismo', 'slug' => 'turismo', 'icono' => 'fa-plane-departure',
-    'descripcion' => 'Perfil, motivos y satisfacción de los visitantes atendidos en los puntos de información turística.',
+    'descripcion' => 'Ocupación hotelera, visitantes extranjeros, vuelos, peajes y oferta turística hasta 2026, y la encuesta a visitantes en los puntos de información.',
     'paginas' => [
+        ...$paginasTurismo,
         ['titulo' => 'Perfil del visitante', 'slug' => 'perfil',
-            'descripcion' => 'Quién nos visita, de dónde viene y a qué municipios llega. Haga clic en una barra para filtrar el resto del tablero.',
+            'descripcion' => 'Quién nos visita, de dónde viene y a qué municipios llega, según la encuesta a visitantes (el archivo recibido llega hasta 2024). Haga clic en una barra para filtrar el resto del tablero.',
             'nota_fuente' => 'Encuesta en puntos de información turística de Boyacá. Una fila = una encuesta; «viajeros» suma el grupo de viaje declarado.',
             'filtros' => $filtrosTurismo,
             'visuales' => array_merge($kpisTurismo, [

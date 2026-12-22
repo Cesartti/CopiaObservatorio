@@ -64,6 +64,19 @@ $fallos = 0;
 $t0 = microtime(true);
 echo 'Leyendo ' . count($def['datasets']) . " conjuntos…\n";
 foreach ($def['datasets'] as $ds) {
+    // Conjunto compartido con otro tablero: se toma su ficha y no se regeneran los datos.
+    if (!empty($ds['reusar'])) {
+        $otra = json_decode((string) td_semilla_leer(TD_SEMILLA_DIR . '/' . $ds['reusar'] . '.json'), true);
+        $ficha = current(array_filter($otra['datasets'] ?? [], static fn ($x) => $x['slug'] === $ds['slug']));
+        if (!$ficha) {
+            fwrite(STDERR, "  ! {$ds['slug']}: no está en la semilla de {$ds['reusar']}.\n");
+            $fallos++;
+            continue;
+        }
+        $semilla['datasets'][] = $ficha;
+        printf("  %-34s compartido con %s\n", $ds['slug'], $ds['reusar']);
+        continue;
+    }
     $url = isset($ds['url']) ? array_filter(['url' => $ds['url'], 'formato' => $ds['formato'] ?? null, 'ruta' => $ds['ruta'] ?? null]) : null;
     $libro = $url ? '' : $rutaLibro($ds);
     $cfg = array_filter(['filtrar' => $ds['filtrar'] ?? null, 'agrupar' => $ds['agrupar'] ?? null]);

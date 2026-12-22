@@ -14,10 +14,12 @@ function idf2025_paginas(callable $V, callable $M): array
         $V('kpi', 'Municipios en riesgo', 'desempeno_fiscal', ['medidas' => [$M('Municipio', 'distintos')], 'fijos' => array_merge($solo2025, [['col' => 'Rango', 'val' => ['Riesgo (>=40 y <60)', 'Deterioro (<40)']]]), 'formato' => ['dec' => 0], 'ancho' => 4, 'icono' => 'fa-triangle-exclamation', 'nota' => 'De 123 municipios']),
         $V('kpi', 'Municipios solventes', 'desempeno_fiscal', ['medidas' => [$M('Municipio', 'distintos')], 'fijos' => array_merge($solo2025, [['col' => 'Rango', 'val' => ['Solvente (>=70 y <80)', 'Sostenible (>=80)']]]), 'formato' => ['dec' => 0], 'ancho' => 4, 'icono' => 'fa-circle-check', 'nota' => 'De 123 municipios']),
         $V('barras', 'Los ocho indicadores: Boyacá frente a Colombia', 'idf_comparacion', ['x' => 'Indicador', 'serie' => 'Ámbito', 'medidas' => [$M('Valor', 'promedio')], 'orden_col' => 'Orden', 'formato' => ['dec' => 1, 'suf' => ' %'], 'ancho' => 12, 'alto' => 'l', 'etiquetas' => true]),
+        $V('columnas', 'Las dos dimensiones del IDF (0 a 100)', 'idf_dimensiones', ['x' => 'Dimensión', 'serie' => 'Ámbito', 'medidas' => [$M('Valor', 'promedio')], 'orden_col' => 'Orden', 'formato' => ['dec' => 2], 'ancho' => 12, 'etiquetas' => true, 'nota' => 'Resultados fiscales pesa 80 % y gestión financiera 20 %.']),
         $V('barras', 'Municipios por rango (% de cada ámbito)', 'idf_rangos', ['x' => 'Rango', 'serie' => 'Ámbito', 'medidas' => [$M('Porcentaje', 'promedio')], 'orden_col' => 'Orden', 'formato' => ['dec' => 1, 'suf' => ' %'], 'ancho' => 6, 'etiquetas' => true]),
         $V('columnas', 'IDF según la tipología del municipio', 'idf_tipologia', ['x' => 'Tipología', 'serie' => 'Ámbito', 'medidas' => [$M('IDF promedio', 'promedio')], 'formato' => ['dec' => 1], 'ancho' => 6, 'etiquetas' => true]),
         $V('barras', 'Diez municipios con el IDF más alto', 'desempeno_fiscal', ['x' => 'Municipio', 'medidas' => [$M('IDF', 'promedio')], 'fijos' => $solo2025, 'orden' => 'desc', 'top' => 10, 'formato' => ['dec' => 2], 'ancho' => 6, 'alto' => 'l', 'etiquetas' => true]),
         $V('barras', 'Diez municipios con el IDF más bajo', 'desempeno_fiscal', ['x' => 'Municipio', 'medidas' => [$M('IDF', 'promedio')], 'fijos' => $solo2025, 'orden' => 'asc', 'top' => 10, 'formato' => ['dec' => 2], 'ancho' => 6, 'alto' => 'l', 'etiquetas' => true]),
+        $V('tabla', 'Los 123 municipios: puesto en el país y dentro de su tipología', 'idf_municipios_2025', ['columnas' => ['Municipio', 'Tipología', 'IDF', 'Puesto nacional', 'Puesto en su tipología', 'Municipios en su tipología', 'Resultados fiscales', 'Gestión financiera', 'Holgura (puntos)'], 'ancho' => 12, 'alto' => 'l']),
     ];
 
     // columna del conjunto => [título, sufijo, promedio Boyacá, promedio Colombia, lectura]
@@ -40,12 +42,16 @@ function idf2025_paginas(callable $V, callable $M): array
                 'nota' => "Promedio de Boyacá: $boy$suf. Colombia: $colombia$suf. $lectura",
             ]);
         }
+        $detalle[] = $V('columnas', "$titulo: municipios por rango (% de cada ámbito)", 'idf_rangos_indicador', [
+            'x' => 'Rango', 'serie' => 'Ámbito', 'medidas' => [$M('Porcentaje', 'promedio')], 'fijos' => [['col' => 'Indicador', 'val' => [$titulo]]],
+            'orden_col' => 'Orden', 'formato' => ['dec' => 1, 'suf' => ' %'], 'ancho' => 12, 'alto' => 's', 'etiquetas' => true,
+        ]);
     }
 
     return [
         ['titulo' => 'IDF 2025: Boyacá frente a Colombia', 'slug' => 'idf-2025', 'descripcion' => 'Resultados 2025 del Índice de Desempeño Fiscal comparados con el país.',
             'nota_fuente' => $nota, 'filtros' => [], 'visuales' => $resumen],
-        ['titulo' => 'IDF 2025: indicador por indicador', 'slug' => 'idf-2025-indicadores', 'descripcion' => 'Los cinco municipios más altos y los cinco más bajos en cada componente del IDF.',
+        ['titulo' => 'IDF 2025: indicador por indicador', 'slug' => 'idf-2025-indicadores', 'descripcion' => 'En cada componente del IDF: los cinco municipios más altos, los cinco más bajos y cuántos hay en cada rango.',
             'nota_fuente' => $nota, 'filtros' => [], 'visuales' => $detalle],
     ];
 }

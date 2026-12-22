@@ -17,8 +17,13 @@ class Chart3 extends AbstractMap{
 	}
 }
 
+class Chart4 extends AbstractChart{
+	getOptions(info){ return { hAxis:{title:info['horizontal']}, vAxis:{title:info['vertical'], minValue:0}, colors:['#1b7a43','#d8a21d'], legend:{position:'top'} }; }
+	getType(div){ return new google.visualization.ColumnChart(div); }
+}
+
 class Display extends AbstractDisplay{
 	constructor(){
-		super(['corechart'],[Chart1,Chart2,Chart3]);
+		super(['corechart'],[Chart1,Chart2,Chart3,Chart4]);
 	}
 }

@@ -61,7 +61,25 @@ if ($metodo === 'GET' && $accion === 'dataset') {
 if ($metodo === 'GET' && $accion === 'conjuntos') {
     $obs = preg_replace('/[^a-z0-9_-]/', '', (string) ($_GET['obs'] ?? '')) ?? '';
     $out = [];
-    foreach (td_datasets($pdo, $obs !== '' ? $obs : null) as $d) {
+    $lista = td_datasets($pdo, $obs !== '' ? $obs : null);
+    if ($obs !== '') {
+        // Más los conjuntos de otro observatorio que alguna página de este tablero ya usa.
+        $st = $pdo->prepare('SELECT p.definicion FROM td_paginas p JOIN td_categorias c ON c.id = p.categoria_id JOIN td_tableros t ON t.id = c.tablero_id WHERE t.observatorio = ?');
+        $st->execute([$obs]);
+        $usados = [];
+        foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $def) {
+            foreach (json_decode((string) $def, true)['visuales'] ?? [] as $v) {
+                $usados[$v['ds'] ?? ''] = true;
+            }
+        }
+        $propios = array_column($lista, 'slug');
+        foreach (td_datasets($pdo) as $d) {
+            if (isset($usados[$d['slug']]) && !in_array($d['slug'], $propios, true)) {
+                $lista[] = $d;
+            }
+        }
+    }
+    foreach ($lista as $d) {
         $out[] = ['slug' => $d['slug'], 'nombre' => $d['nombre'], 'n_filas' => (int) $d['n_filas'], 'columnas' => array_map(fn ($c) => ['n' => $c['n'], 't' => $c['t'] ?? 'texto'], $d['columnas'])];
     }
     td_api_json(['conjuntos' => $out]);
