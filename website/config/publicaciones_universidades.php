@@ -25,6 +25,18 @@ return [
     'items' => [
         // Informes de la Secretaría de Planeación ('oficial' => no salen en la pestaña de universidades).
         [
+            'title' => 'Informe de evaluación de la gestión de los recursos del SGP · municipios de Boyacá, vigencia 2025',
+            'authors' => 'Secretaría de Planeación · Dirección de Seguimiento y Planeación Territorial',
+            'university' => 'planeacion',
+            'type' => 'Informe',
+            'year' => 2026,
+            'summary' => 'Cómo incorporaron y ejecutaron los 123 municipios los recursos del Sistema General de Participaciones durante 2025, sector por sector. La menor ejecución está en agua potable y saneamiento básico (59,4 %).',
+            'url' => 'assets/publicaciones/informe-sgp-2025-boyaca.pdf',
+            'line' => 'Política Fiscal',
+            'obs' => ['economico'],
+            'oficial' => true,
+        ],
+        [
             'title' => 'Informe de gestión de los recursos del SGP · municipios de Boyacá, primer semestre de 2026',
             'authors' => 'Secretaría de Planeación · Dirección de Seguimiento y Planeación Territorial',
             'university' => 'planeacion',
