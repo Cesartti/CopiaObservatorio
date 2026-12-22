@@ -22,7 +22,9 @@ function cv_md_linea(?string $t): string
 /** @return array<string,string> ruta relativa => contenido */
 function cv_exportar(PDO $pdo): array
 {
-    $internos = array_keys((array) (require __DIR__ . '/../config/observatorios_internos.php'));
+    // Si la lista de internos no está en esta copia del portal, se excluyen estos por defecto.
+    $conf = __DIR__ . '/../config/observatorios_internos.php';
+    $internos = is_file($conf) ? array_keys((array) (require $conf)) : ['turismo', 'red', 'seguridad'];
     $obs = [];
     foreach ($pdo->query('SELECT id, name, slug FROM observatories ORDER BY id')->fetchAll(PDO::FETCH_ASSOC) as $o) {
         if (!in_array($o['slug'], $internos, true)) {
