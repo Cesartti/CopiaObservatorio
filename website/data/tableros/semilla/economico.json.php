@@ -41,7 +41,7 @@
                     "t": "texto"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -81,7 +81,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -120,7 +120,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -160,7 +160,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -269,7 +269,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -333,7 +333,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -385,7 +385,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -426,7 +426,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -471,7 +471,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -524,7 +524,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -571,7 +571,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -606,7 +606,7 @@
                     "t": "texto"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -678,7 +678,7 @@
                     ]
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -722,7 +722,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -815,7 +815,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -869,7 +869,7 @@
                     "t": "texto"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -923,7 +923,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -996,7 +996,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1098,7 +1098,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1128,7 +1128,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1162,7 +1162,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1192,7 +1192,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1230,7 +1230,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1260,7 +1260,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1310,7 +1310,83 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
+            "frecuencia_h": 0
+        },
+        {
+            "slug": "sgp2025_componentes",
+            "nombre": "SGP 2025: totales por componente",
+            "fuente": "Secretaría de Planeación · Informe SGP 2025",
+            "origen": "excel",
+            "origen_cfg": {
+                "hoja": "Componentes",
+                "libro": "sgp_2025_tablero.xlsx"
+            },
+            "columnas": [
+                {
+                    "n": "Componente",
+                    "t": "texto"
+                },
+                {
+                    "n": "Momento",
+                    "t": "texto"
+                },
+                {
+                    "n": "Asignado",
+                    "t": "numero"
+                },
+                {
+                    "n": "Ejecutado",
+                    "t": "numero"
+                },
+                {
+                    "n": "Porcentaje",
+                    "t": "numero"
+                },
+                {
+                    "n": "Municipios",
+                    "t": "numero"
+                }
+            ],
+            "actualizado": "2026-12-22 22:06:22",
+            "frecuencia_h": 0
+        },
+        {
+            "slug": "sgp2025_municipios",
+            "nombre": "SGP 2025: asignado y ejecutado por municipio",
+            "fuente": "Secretaría de Planeación · Informe SGP 2025",
+            "origen": "excel",
+            "origen_cfg": {
+                "hoja": "Municipios",
+                "libro": "sgp_2025_tablero.xlsx"
+            },
+            "columnas": [
+                {
+                    "n": "Componente",
+                    "t": "texto"
+                },
+                {
+                    "n": "Momento",
+                    "t": "texto"
+                },
+                {
+                    "n": "Municipio",
+                    "t": "texto"
+                },
+                {
+                    "n": "Asignado (millones)",
+                    "t": "numero"
+                },
+                {
+                    "n": "Ejecutado (millones)",
+                    "t": "numero"
+                },
+                {
+                    "n": "Porcentaje",
+                    "t": "numero"
+                }
+            ],
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1398,7 +1474,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1462,7 +1538,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1504,7 +1580,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1550,7 +1626,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -1602,7 +1678,7 @@
                     "t": "numero"
                 }
             ],
-            "actualizado": "2026-12-22 21:59:28",
+            "actualizado": "2026-12-22 22:06:22",
             "frecuencia_h": 0
         },
         {
@@ -9868,6 +9944,185 @@
                             "ancho": 12,
                             "alto": "s",
                             "etiquetas": true
+                        }
+                    ]
+                },
+                {
+                    "titulo": "SGP 2025: resumen",
+                    "slug": "sgp-2025",
+                    "descripcion": "Cómo incorporaron y ejecutaron los municipios los recursos del Sistema General de Participaciones en 2025.",
+                    "nota_fuente": "Secretaría de Planeación de Boyacá · Informe SGP vigencia 2025, con datos de SICODIS (DNP) y CUIPO.",
+                    "filtros": [],
+                    "visuales": [
+                        {
+                            "tipo": "barras",
+                            "titulo": "Gasto: cuánto se ejecutó de lo asignado (%)",
+                            "ds": "sgp2025_componentes",
+                            "x": "Componente",
+                            "medidas": [
+                                {
+                                    "col": "Porcentaje",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Momento",
+                                    "val": [
+                                        "Gastos"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "formato": {
+                                "dec": 1,
+                                "suf": " %"
+                            },
+                            "ancho": 12,
+                            "alto": "l",
+                            "etiquetas": true
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Ingresos: cuánto se incorporó al presupuesto (%)",
+                            "ds": "sgp2025_componentes",
+                            "x": "Componente",
+                            "medidas": [
+                                {
+                                    "col": "Porcentaje",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Momento",
+                                    "val": [
+                                        "Ingresos"
+                                    ]
+                                }
+                            ],
+                            "orden": "desc",
+                            "formato": {
+                                "dec": 1,
+                                "suf": " %"
+                            },
+                            "ancho": 12,
+                            "alto": "l",
+                            "etiquetas": true
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Agua potable: diez municipios con menor ejecución del gasto",
+                            "ds": "sgp2025_municipios",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Porcentaje",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Componente",
+                                    "val": [
+                                        "Agua potable y saneamiento básico"
+                                    ]
+                                },
+                                {
+                                    "col": "Momento",
+                                    "val": [
+                                        "Gastos"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 10,
+                            "formato": {
+                                "dec": 1,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "l",
+                            "etiquetas": true
+                        },
+                        {
+                            "tipo": "barras",
+                            "titulo": "Libre inversión: diez municipios con menor ejecución del gasto",
+                            "ds": "sgp2025_municipios",
+                            "x": "Municipio",
+                            "medidas": [
+                                {
+                                    "col": "Porcentaje",
+                                    "agg": "promedio"
+                                }
+                            ],
+                            "fijos": [
+                                {
+                                    "col": "Componente",
+                                    "val": [
+                                        "Propósito general · libre inversión"
+                                    ]
+                                },
+                                {
+                                    "col": "Momento",
+                                    "val": [
+                                        "Gastos"
+                                    ]
+                                }
+                            ],
+                            "orden": "asc",
+                            "top": 10,
+                            "formato": {
+                                "dec": 1,
+                                "suf": " %"
+                            },
+                            "ancho": 6,
+                            "alto": "l",
+                            "etiquetas": true
+                        }
+                    ]
+                },
+                {
+                    "titulo": "SGP 2025: por municipio",
+                    "slug": "sgp-2025-municipios",
+                    "descripcion": "Elija un municipio o un componente para ver sus cifras.",
+                    "nota_fuente": "Secretaría de Planeación de Boyacá · Informe SGP vigencia 2025, con datos de SICODIS (DNP) y CUIPO.",
+                    "filtros": [
+                        {
+                            "col": "Municipio",
+                            "tipo": "lista",
+                            "multiple": true,
+                            "defecto": "todos"
+                        },
+                        {
+                            "col": "Componente",
+                            "tipo": "lista",
+                            "multiple": true,
+                            "defecto": "todos"
+                        },
+                        {
+                            "col": "Momento",
+                            "tipo": "lista",
+                            "multiple": true,
+                            "defecto": "todos"
+                        }
+                    ],
+                    "visuales": [
+                        {
+                            "tipo": "tabla",
+                            "titulo": "Asignado y ejecutado por municipio",
+                            "ds": "sgp2025_municipios",
+                            "columnas": [
+                                "Municipio",
+                                "Componente",
+                                "Momento",
+                                "Asignado (millones)",
+                                "Ejecutado (millones)",
+                                "Porcentaje"
+                            ],
+                            "ancho": 12,
+                            "alto": "l",
+                            "nota": "No incluye los municipios sin reporte ni las 73 filas corridas de salud pública (tabla 23 del informe)."
                         }
                     ]
                 },

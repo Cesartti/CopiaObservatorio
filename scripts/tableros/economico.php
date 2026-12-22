@@ -144,6 +144,12 @@ $datasets = [
     ['slug' => 'idf_municipios_2025', 'nombre' => 'IDF 2025: resultados y puesto de cada municipio', 'hoja' => 'Municipios 2025',
         'excel' => 'docs/fuentes/economico/idf_2025/idf_municipios_2020_2025.xlsx', 'fuente' => 'DNP · Visor IDF Municipios, vigencia 2025',
         'columnas' => [$c('Municipio'), $c('Tipología'), $c('IDF', 'numero'), $c('Puesto nacional', 'numero'), $c('Puesto en su tipología', 'numero'), $c('Municipios en su tipología', 'numero'), $c('Resultados fiscales', 'numero'), $c('Gestión financiera', 'numero'), $c('Holgura (puntos)', 'numero')]],
+    ['slug' => 'sgp2025_componentes', 'nombre' => 'SGP 2025: totales por componente', 'hoja' => 'Componentes',
+        'excel' => 'docs/fuentes/economico/sgp_2025/sgp_2025_tablero.xlsx', 'fuente' => 'Secretaría de Planeación · Informe SGP 2025',
+        'columnas' => [$c('Componente'), $c('Momento'), $c('Asignado', 'numero'), $c('Ejecutado', 'numero'), $c('Porcentaje', 'numero'), $c('Municipios', 'numero')]],
+    ['slug' => 'sgp2025_municipios', 'nombre' => 'SGP 2025: asignado y ejecutado por municipio', 'hoja' => 'Municipios',
+        'excel' => 'docs/fuentes/economico/sgp_2025/sgp_2025_tablero.xlsx', 'fuente' => 'Secretaría de Planeación · Informe SGP 2025',
+        'columnas' => [$c('Componente'), $c('Momento'), $c('Municipio'), $c('Asignado (millones)', 'numero'), $c('Ejecutado (millones)', 'numero'), $c('Porcentaje', 'numero')]],
     ['slug' => 'ingresos_municipales', 'nombre' => 'Ingresos de los municipios', 'hoja' => 'Ingresos totales Mun',
         'fuente' => 'DNP · Consolidador de Información Fiscal y Financiera Territorial (CIFFIT)',
         'columnas' => [$c('Año', 'anio'), $c('Código DANE', 'texto', 'Código Municipio'), $c('Municipio', 'texto', 'Entidad'), $c('Provincia'),
@@ -502,6 +508,7 @@ $categorias[] = ['nombre' => 'Minas y energía', 'slug' => 'minas', 'icono' => '
 
 // 7. Política fiscal --------------------------------------------------------------
 require_once __DIR__ . '/economico_idf2025.php';
+require_once __DIR__ . '/economico_sgp2025.php';
 $categorias[] = ['nombre' => 'Política fiscal', 'slug' => 'politica-fiscal', 'icono' => 'fa-landmark',
     'descripcion' => 'Desempeño municipal y fiscal de los 123 municipios, y sus ingresos y gastos.',
     'paginas' => [
@@ -536,6 +543,7 @@ $categorias[] = ['nombre' => 'Política fiscal', 'slug' => 'politica-fiscal', 'i
                 $V('tabla', 'IDF por municipio', 'desempeno_fiscal', ['columnas' => ['Municipio', 'Provincia', 'Rango'], 'medidas' => [$M('IDF', 'promedio'), $M('Dependencia de transferencias', 'promedio'), $M('Ahorro corriente', 'promedio'), $M('Endeudamiento', 'promedio')], 'orden' => 'desc', 'formato' => ['dec' => 1], 'ancho' => 12, 'alto' => 'l']),
             ]],
         ...idf2025_paginas($V, $M),
+        ...sgp2025_paginas($V, $M, $F),
         ['titulo' => 'Ingresos y gastos municipales', 'slug' => 'ingresos-gastos',
             'descripcion' => 'Cuánto recaudan y cuánto gastan los municipios (millones de pesos corrientes).',
             'nota_fuente' => 'DNP · CIFFIT, operaciones efectivas de caja. Millones de pesos corrientes.',
