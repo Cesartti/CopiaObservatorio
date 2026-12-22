@@ -1,0 +1,617 @@
+[
+ {
+  "divipola": "15001",
+  "municipio": "Tunja",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15022",
+  "municipio": "Almeida",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15047",
+  "municipio": "Aquitania",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15051",
+  "municipio": "Arcabuco",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15087",
+  "municipio": "Belén",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15090",
+  "municipio": "Berbeo",
+  "provincia": "Lengupá"
+ },
+ {
+  "divipola": "15092",
+  "municipio": "Betéitiva",
+  "provincia": "Valderrama"
+ },
+ {
+  "divipola": "15097",
+  "municipio": "Boavita",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15104",
+  "municipio": "Boyacá",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15106",
+  "municipio": "Briceño",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15109",
+  "municipio": "Buenavista",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15114",
+  "municipio": "Busbanzá",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15131",
+  "municipio": "Caldas",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15135",
+  "municipio": "Campohermoso",
+  "provincia": "Lengupá"
+ },
+ {
+  "divipola": "15162",
+  "municipio": "Cerinza",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15172",
+  "municipio": "Chinavita",
+  "provincia": "Neira"
+ },
+ {
+  "divipola": "15176",
+  "municipio": "Chiquinquirá",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15180",
+  "municipio": "Chiscas",
+  "provincia": "Gutiérrez"
+ },
+ {
+  "divipola": "15183",
+  "municipio": "Chita",
+  "provincia": "Valderrama"
+ },
+ {
+  "divipola": "15185",
+  "municipio": "Chitaraque",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15187",
+  "municipio": "Chivatá",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15189",
+  "municipio": "Ciénega",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15204",
+  "municipio": "Cómbita",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15212",
+  "municipio": "Coper",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15215",
+  "municipio": "Corrales",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15218",
+  "municipio": "Covarachía",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15223",
+  "municipio": "Cubará",
+  "provincia": "Distrito Fronterizo"
+ },
+ {
+  "divipola": "15224",
+  "municipio": "Cucaita",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15226",
+  "municipio": "Cuítiva",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15232",
+  "municipio": "Chíquiza",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15236",
+  "municipio": "Chivor",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15238",
+  "municipio": "Duitama",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15244",
+  "municipio": "El Cocuy",
+  "provincia": "Gutiérrez"
+ },
+ {
+  "divipola": "15248",
+  "municipio": "El Espino",
+  "provincia": "Gutiérrez"
+ },
+ {
+  "divipola": "15272",
+  "municipio": "Firavitoba",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15276",
+  "municipio": "Floresta",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15293",
+  "municipio": "Gachantivá",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15296",
+  "municipio": "Gámeza",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15299",
+  "municipio": "Garagoa",
+  "provincia": "Neira"
+ },
+ {
+  "divipola": "15317",
+  "municipio": "Guacamayas",
+  "provincia": "Gutiérrez"
+ },
+ {
+  "divipola": "15322",
+  "municipio": "Guateque",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15325",
+  "municipio": "Guayatá",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15332",
+  "municipio": "Güicán de la Sierra",
+  "provincia": "Gutiérrez"
+ },
+ {
+  "divipola": "15362",
+  "municipio": "Iza",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15367",
+  "municipio": "Jenesano",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15368",
+  "municipio": "Jericó",
+  "provincia": "Valderrama"
+ },
+ {
+  "divipola": "15377",
+  "municipio": "Labranzagrande",
+  "provincia": "La Libertad"
+ },
+ {
+  "divipola": "15380",
+  "municipio": "La Capilla",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15401",
+  "municipio": "La Victoria",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15403",
+  "municipio": "La Uvita",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15407",
+  "municipio": "Villa de Leyva",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15425",
+  "municipio": "Macanal",
+  "provincia": "Neira"
+ },
+ {
+  "divipola": "15442",
+  "municipio": "Maripí",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15455",
+  "municipio": "Miraflores",
+  "provincia": "Lengupá"
+ },
+ {
+  "divipola": "15464",
+  "municipio": "Mongua",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15466",
+  "municipio": "Monguí",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15469",
+  "municipio": "Moniquirá",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15476",
+  "municipio": "Motavita",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15480",
+  "municipio": "Muzo",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15491",
+  "municipio": "Nobsa",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15494",
+  "municipio": "Nuevo Colón",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15500",
+  "municipio": "Oicatá",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15507",
+  "municipio": "Otanche",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15511",
+  "municipio": "Pachavita",
+  "provincia": "Neira"
+ },
+ {
+  "divipola": "15514",
+  "municipio": "Páez",
+  "provincia": "Lengupá"
+ },
+ {
+  "divipola": "15516",
+  "municipio": "Paipa",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15518",
+  "municipio": "Pajarito",
+  "provincia": "La Libertad"
+ },
+ {
+  "divipola": "15522",
+  "municipio": "Panqueba",
+  "provincia": "Gutiérrez"
+ },
+ {
+  "divipola": "15531",
+  "municipio": "Pauna",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15533",
+  "municipio": "Paya",
+  "provincia": "La Libertad"
+ },
+ {
+  "divipola": "15537",
+  "municipio": "Paz de Río",
+  "provincia": "Valderrama"
+ },
+ {
+  "divipola": "15542",
+  "municipio": "Pesca",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15550",
+  "municipio": "Pisba",
+  "provincia": "La Libertad"
+ },
+ {
+  "divipola": "15572",
+  "municipio": "Puerto Boyacá",
+  "provincia": "Manejo especial"
+ },
+ {
+  "divipola": "15580",
+  "municipio": "Quípama",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15599",
+  "municipio": "Ramiriquí",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15600",
+  "municipio": "Ráquira",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15621",
+  "municipio": "Rondón",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15632",
+  "municipio": "Saboyá",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15638",
+  "municipio": "Sáchica",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15646",
+  "municipio": "Samacá",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15660",
+  "municipio": "San Eduardo",
+  "provincia": "Lengupá"
+ },
+ {
+  "divipola": "15664",
+  "municipio": "San José de Pare",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15667",
+  "municipio": "San Luis de Gaceno",
+  "provincia": "Neira"
+ },
+ {
+  "divipola": "15673",
+  "municipio": "San Mateo",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15676",
+  "municipio": "San Miguel de Sema",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15681",
+  "municipio": "San Pablo de Borbur",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15686",
+  "municipio": "Santana",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15690",
+  "municipio": "Santa María",
+  "provincia": "Neira"
+ },
+ {
+  "divipola": "15693",
+  "municipio": "Santa Rosa de Viterbo",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15696",
+  "municipio": "Santa Sofía",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15720",
+  "municipio": "Sativanorte",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15723",
+  "municipio": "Sativasur",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15740",
+  "municipio": "Siachoque",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15753",
+  "municipio": "Soatá",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15755",
+  "municipio": "Socotá",
+  "provincia": "Valderrama"
+ },
+ {
+  "divipola": "15757",
+  "municipio": "Socha",
+  "provincia": "Valderrama"
+ },
+ {
+  "divipola": "15759",
+  "municipio": "Sogamoso",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15761",
+  "municipio": "Somondoco",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15762",
+  "municipio": "Sora",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15763",
+  "municipio": "Sotaquirá",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15764",
+  "municipio": "Soracá",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15774",
+  "municipio": "Susacón",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15776",
+  "municipio": "Sutamarchán",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15778",
+  "municipio": "Sutatenza",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15790",
+  "municipio": "Tasco",
+  "provincia": "Valderrama"
+ },
+ {
+  "divipola": "15798",
+  "municipio": "Tenza",
+  "provincia": "Oriente"
+ },
+ {
+  "divipola": "15804",
+  "municipio": "Tibaná",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15806",
+  "municipio": "Tibasosa",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15808",
+  "municipio": "Tinjacá",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15810",
+  "municipio": "Tipacoque",
+  "provincia": "Norte"
+ },
+ {
+  "divipola": "15814",
+  "municipio": "Toca",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15816",
+  "municipio": "Togüí",
+  "provincia": "Ricaurte"
+ },
+ {
+  "divipola": "15820",
+  "municipio": "Tópaga",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15822",
+  "municipio": "Tota",
+  "provincia": "Sugamuxi"
+ },
+ {
+  "divipola": "15832",
+  "municipio": "Tununguá",
+  "provincia": "Occidente"
+ },
+ {
+  "divipola": "15835",
+  "municipio": "Turmequé",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15837",
+  "municipio": "Tuta",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15839",
+  "municipio": "Tutazá",
+  "provincia": "Tundama"
+ },
+ {
+  "divipola": "15842",
+  "municipio": "Úmbita",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15861",
+  "municipio": "Ventaquemada",
+  "provincia": "Centro"
+ },
+ {
+  "divipola": "15879",
+  "municipio": "Viracachá",
+  "provincia": "Márquez"
+ },
+ {
+  "divipola": "15897",
+  "municipio": "Zetaquira",
+  "provincia": "Lengupá"
+ }
+]

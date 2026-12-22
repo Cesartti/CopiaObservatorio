@@ -451,6 +451,11 @@ if ($hasMsSections) {
     // sección hardcoded de "barreras-quees" para evitar duplicación.
     $genderExtraTabs = [];
 }
+// Seguridad tiene plantilla propia, con la estructura del HTML entregado por el proveedor.
+if ($seguridadMode) {
+    require __DIR__ . '/include/seguridad-micrositio.php';
+    exit;
+}
 ?>
 <!doctype html>
 <html lang="es">
@@ -911,26 +916,9 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
 
         <div class="tab-content">
             <div class="tab-pane fade show active" id="p-tablero">
-                <?php $tbExternos = $obs['tableros_externos'] ?? []; ?>
                 <?php if (!$genderMode): /* Género usa solo los tableros Power BI */ ?>
                 <article class="content-card">
                     <h3>Tablero de datos</h3>
-                    <?php if ($tbExternos): ?>
-                        <div class="nav nav-pills gap-2 mb-3" role="tablist" aria-label="Tableros del observatorio">
-                            <?php foreach ($tbExternos as $k => $tb): ?>
-                                <button type="button" role="tab" class="nav-link border<?= $k === 0 ? ' active' : '' ?>" data-bs-toggle="pill" data-bs-target="#tb-<?= htmlspecialchars($tb['id']) ?>"><i class="fa-solid <?= htmlspecialchars($tb['icono']) ?> me-1" aria-hidden="true"></i><?= htmlspecialchars($tb['titulo']) ?></button>
-                            <?php endforeach; ?>
-                            <button type="button" role="tab" class="nav-link border" data-bs-toggle="pill" data-bs-target="#tb-propio"><i class="fa-solid fa-table-cells-large me-1" aria-hidden="true"></i>Tablero de la Red</button>
-                        </div>
-                        <div class="tab-content">
-                        <?php foreach ($tbExternos as $k => $tb): ?>
-                            <div class="tab-pane fade<?= $k === 0 ? ' show active' : '' ?>" id="tb-<?= htmlspecialchars($tb['id']) ?>" role="tabpanel">
-                                <iframe class="w-100 border rounded-3" title="<?= htmlspecialchars($tb['titulo']) ?>" <?= $k === 0 ? 'src' : 'data-src' ?>="<?= htmlspecialchars($tb['url']) ?>" style="height:78vh;min-height:600px" allowfullscreen></iframe>
-                                <a class="btn btn-outline-secondary btn-sm mt-2" href="<?= htmlspecialchars($tb['url']) ?>" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square me-1" aria-hidden="true"></i> Abrir en pestaña nueva</a>
-                            </div>
-                        <?php endforeach; ?>
-                        <div class="tab-pane fade" id="tb-propio" role="tabpanel">
-                    <?php endif; ?>
                     <?php if ($tdMicrositio): ?>
                         <p class="small text-muted mb-3"><?= htmlspecialchars($tdMicrositio['descripcion'] ?: 'Explore los datos del observatorio por categoría: cada página tiene filtros, gráficos interactivos y descarga de datos abiertos.') ?></p>
                         <div class="row g-3">
@@ -961,18 +949,6 @@ $obsTabActive = $tabActiveByObs[$slug] ?? $obs['color'];
                             <i class="fa-solid fa-screwdriver-wrench mb-2" style="font-size:1.6rem;opacity:.5;display:block"></i>
                             El tablero de datos de esta dimensión estará disponible próximamente.
                         </div>
-                    <?php endif; ?>
-                    <?php if ($tbExternos): ?>
-                        </div></div>
-                        <script>
-                        // Cada tablero externo se carga solo cuando se abre su pestaña.
-                        document.addEventListener('shown.bs.tab', function (e) {
-                            var sel = e.target.getAttribute('data-bs-target') || '';
-                            if (sel.indexOf('#tb-') !== 0) return;
-                            var f = document.querySelector(sel + ' iframe[data-src]');
-                            if (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); }
-                        });
-                        </script>
                     <?php endif; ?>
                 </article>
                 <?php endif; ?>
