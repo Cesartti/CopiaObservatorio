@@ -504,7 +504,7 @@ function cv_casos(array $d, array $idx, array $m): float
 function cv_municipio_en(array $d, string $municipio): array
 {
     foreach (array_keys($d['cols']) as $col) {
-        if (preg_match('/^(municipio|territorio)$/iu', (string) $col)) {
+        if (preg_match('/^(municipio|municipio del hecho|municipio de residencia|territorio)$/iu', (string) $col)) {
             foreach (cv_opciones($d, (string) $col, $d['n'] > 0 ? range(0, $d['n'] - 1) : []) as $o) {
                 if (cv_llano($o) === cv_llano($municipio)) {
                     return [(string) $col, $o];

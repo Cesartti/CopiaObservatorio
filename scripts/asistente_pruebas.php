@@ -91,6 +91,15 @@ if ($que === 'todo' || $que === 'conversacion' || $que === 'simulado') {
     } else {
         echo "(sin tablero de feminicidios en la base: no se prueba la regla de pocos casos)\n";
     }
+
+    require_once $web . '/lib/tableros.php';
+    $f = static fn (string $m, int $a, string $e) => ['Municipio' => $m, 'Año' => $a, 'Edad' => $e, 'Casos' => 1];
+    $r = td_reservar_filas(array_merge([$f('Uno', 2026, '30')], array_fill(0, 5, $f('Cinco', 2026, '40'))));
+    $ver('la descarga reserva la edad donde hay menos de 5 casos', $r[0]['Edad'] === 'Reservado' && $r[1]['Edad'] === '40' && $r[0]['Municipio'] === 'Uno');
+    $m2 = td_reservar_filas([['Municipio del hecho' => 'Uno', 'Año' => 2026, 'Razón del suicidio' => 'x', 'Estado civil' => 'y']]);
+    $ver('también con «Municipio del hecho», razón y estado civil', $m2[0]['Razón del suicidio'] === 'Reservado' && $m2[0]['Estado civil'] === 'Reservado');
+    $o = td_reordenar(['n' => 3, 'cols' => ['Año' => ['t' => 'anio', 'v' => [2026, 2024, 2025]], 'Sexo' => ['t' => 'texto', 'k' => ['M', 'H'], 'v' => [0, 1, 0]]]]);
+    $ver('las filas de orientación sexual no conservan el orden original', $o['cols']['Año']['v'] === [2024, 2025, 2026] && $o['cols']['Sexo']['v'] === [1, 0, 0]);
 }
 
 // --------------------------------------------------------------------- flujo simulado con el SDK

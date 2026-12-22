@@ -157,6 +157,12 @@
     }
     const slugArchivo = (s) => clave(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'datos';
 
+    // Protección de víctimas (mismo criterio que lib/tableros.php).
+    const MINIMO_CASOS = 5;
+    const COL_GEO = /^(municipio|territorio|c[oó]digo dane)/i;
+    const COL_PERSONA = /^(edad|ciclo de vida|orden|grupo|sexo|relaci[oó]n|lugar|arma|modalidad|medio|discapacidad|tipo de discapacidad|etnia|pertenencia|nivel educativo|zona|se identifica|g[eé]nero|semanas|estado|escenario|causa|rango|raz[oó]n|circunstancia|presunto|mes|periodo|desagregaci|categor|f[ií]sica|visual|auditiva|intelectual|psicosocial|sordoceguera|m[uú]ltiple)/i;
+    const AVISO_RESERVA = 'Reservado: hay menos de ' + MINIMO_CASOS + ' casos. No se muestran características para que ninguna persona pueda ser identificada.';
+
     // ------------------------------------------------------------------ conjuntos de datos
     function crearConjunto(slug, d) {
         const datos = d.datos || { n: 0, cols: {} };
@@ -166,6 +172,7 @@
             nombre: d.nombre,
             fuente: d.fuente,
             actualizado: d.actualizado,
+            sensible: !!d.sensible,
             n: datos.n || 0,
             cols,
             tiene(c) { return Object.prototype.hasOwnProperty.call(cols, c); },
@@ -502,6 +509,58 @@
             if (typeof this.op.onCambio === 'function') this.op.onCambio(this.estadoSimple());
         }
 
+        /** Columnas con una selección activa (filtros de la página y clic sobre una gráfica). */
+        _seleccionadas(v) {
+            const cols = (this.p.filtros || []).map((f) => f.col).filter((c) => this.estado.filtros[c] && !(v.ignorar || []).includes(c));
+            const cz = this.estado.cruzado;
+            if (cz && cz.origen !== v.id) cols.push(cz.col);
+            return cols;
+        }
+
+        _casos(ds, i) {
+            const peso = ['Casos', 'Víctimas', 'Feminicidios'].find((c) => ds.tiene(c));
+            return peso ? Number(ds.valor(peso, i)) || 0 : 1;
+        }
+
+        /** El menor número de casos entre las fuentes sensibles de la página para el lugar y periodo elegidos. */
+        _casosDelLugar() {
+            let menor = Infinity;
+            Object.values(this.ds).forEach((ds) => {
+                if (!ds.sensible) return;
+                const preds = [];
+                const agregar = (col, vals) => { if (ds.tiene(col)) preds.push(predicado(ds, col, vals)); };
+                (this.p.filtros || []).forEach((f) => { if (this.estado.filtros[f.col]) agregar(f.col, this.estado.filtros[f.col]); });
+                if (this.estado.cruzado) agregar(this.estado.cruzado.col, [this.estado.cruzado.val]);
+                let n = 0;
+                for (let i = 0; i < ds.n; i++) if (preds.every((p) => p(i))) n += this._casos(ds, i);
+                if (n > 0) menor = Math.min(menor, n);
+            });
+            return menor;
+        }
+
+        /**
+         * Regla de pocos casos. Devuelve las filas que se pueden mostrar:
+         *  - con un municipio elegido y menos de 5 casos, nada que describa a las personas;
+         *  - en gráficas y mapas por municipio que además describan, se omiten los municipios con menos de 5.
+         */
+        _proteger(ds, v, idx) {
+            if (!ds.sensible || this.op.editable) return { idx };
+            const usa = [v.x, v.serie, v.dividir, ...(v.columnas || []), ...(v.medidas || []).map((m) => m.col), ...(v.fijos || []).map((f) => f.col)].filter(Boolean);
+            const elegidas = this._seleccionadas(v);
+            const describe = usa.some((c) => COL_PERSONA.test(c)) || elegidas.some((c) => COL_PERSONA.test(c));
+            if (!describe) return { idx };
+            const colGeo = usa.find((c) => COL_GEO.test(c));
+            if (elegidas.some((c) => COL_GEO.test(c))) {
+                const aqui = idx.reduce((n, i) => n + this._casos(ds, i), 0);
+                if (this._casosDelLugar() < MINIMO_CASOS || (aqui > 0 && aqui < MINIMO_CASOS)) return { idx: [], reservado: true };
+            }
+            if (!colGeo) return { idx };
+            const porLugar = new Map();
+            idx.forEach((i) => porLugar.set(ds.valor(colGeo, i), (porLugar.get(ds.valor(colGeo, i)) || 0) + this._casos(ds, i)));
+            const visibles = idx.filter((i) => porLugar.get(ds.valor(colGeo, i)) >= MINIMO_CASOS);
+            return { idx: visibles, reservado: idx.length > 0 && !visibles.length, omitidos: idx.length > visibles.length };
+        }
+
         /** Índices de filas de un conjunto tras aplicar filtros de página, cruzado y fijos del visual. */
         filas(ds, v, sinCruzado) {
             const ignorar = new Set(v.ignorar || []);
@@ -527,9 +586,9 @@
             if (v.ultimo && ds.tiene(v.ultimo) && out.length) {
                 let max = null;
                 out.forEach((i) => { const x = ds.valor(v.ultimo, i); if (x !== null && (max === null || cmpNatural(x, max) > 0)) max = x; });
-                return { idx: out.filter((i) => ds.valor(v.ultimo, i) === max), ultimo: max };
+                return Object.assign({ ultimo: max }, this._proteger(ds, v, out.filter((i) => ds.valor(v.ultimo, i) === max)));
             }
-            return { idx: out, ultimo: null };
+            return Object.assign({ ultimo: null }, this._proteger(ds, v, out));
         }
 
         // -------------------------------------------------------------- dibujo
@@ -698,7 +757,7 @@
                 if (!r.vacio && this.vistaTabla[v.id] && v.tipo !== 'tabla' && v.tipo !== 'matriz') {
                     cuerpo.appendChild(this._tablaDeDatos(r, v));
                 } else if (r.vacio) {
-                    cuerpo.appendChild(el('div', { class: 'td-sin-datos' }, icono('fa-filter-circle-xmark'), el('span', { text: 'Sin datos para esta selección' })));
+                    cuerpo.appendChild(el('div', { class: 'td-sin-datos' }, icono(r.reservado ? 'fa-user-shield' : 'fa-filter-circle-xmark'), el('span', { text: r.reservado ? AVISO_RESERVA : 'Sin datos para esta selección' })));
                 } else if (v.tipo === 'tabla') {
                     cuerpo.appendChild(this._tablaAgrupada(v, ds, r));
                 } else if (v.tipo === 'matriz') {
@@ -820,11 +879,12 @@
 
         // -------------------------------------------------------------- cálculo genérico
         _calcular(v, ds) {
-            const { idx, ultimo } = this.filas(ds, v);
+            const { idx, ultimo, reservado, omitidos } = this.filas(ds, v);
             const medidas = (v.medidas && v.medidas.length ? v.medidas : [{ agg: 'conteo' }]);
             const unidad = unidadDe(ds, idx, v);
             const f = formatoCon(v, unidad);
-            const r = { idx, ultimo, medidas, unidad, f, vacio: idx.length === 0 };
+            const r = { idx, ultimo, medidas, unidad, f, vacio: idx.length === 0, reservado };
+            if (omitidos) r.nota = 'No se muestran los municipios con menos de ' + MINIMO_CASOS + ' casos.';
             if (r.vacio) return r;
 
             if (v.tipo === 'tabla' || v.tipo === 'matriz') {
@@ -937,7 +997,7 @@
         _kpi(tarjeta, v, ds) {
             const medidas = v.medidas && v.medidas.length ? v.medidas : [{ agg: 'conteo' }];
             const m = medidas[0];
-            let valor, previo = null, periodo = null, periodoPrevio = null;
+            let valor, previo = null, periodo = null, periodoPrevio = null, reservado = false;
             const vv = Object.assign({}, v);
             if (v.comparar && ds.tiene(v.comparar)) {
                 // Valor del periodo elegido (o el último) frente al periodo anterior.
@@ -958,7 +1018,9 @@
                 } else valor = null;
                 var unidad = unidadDe(ds, idx, v);
             } else {
-                const { idx } = this.filas(ds, v);
+                const filtradas = this.filas(ds, v);
+                const idx = filtradas.idx;
+                reservado = !!filtradas.reservado;
                 valor = idx.length ? agregarTotal(ds, idx, [m])[0] : null;
                 var unidad = unidadDe(ds, idx, v);
             }
@@ -972,7 +1034,8 @@
             if (unidad === '__varias__') sub.push('varias unidades');
             if (periodo !== null) sub.push(String(periodo));
             const cuerpo = el('div', { class: 'td-kpi' }, cab,
-                el('p', { class: 'td-kpi__valor', text: fmtNum(valor, Object.assign({ compacto: Math.abs(valor || 0) >= 1e9 }, f)) }),
+                el('p', { class: 'td-kpi__valor', text: reservado ? 'Reservado' : fmtNum(valor, Object.assign({ compacto: Math.abs(valor || 0) >= 1e9 }, f)) }),
+                reservado ? el('p', { class: 'td-kpi__sub', text: 'Menos de ' + MINIMO_CASOS + ' casos' }) : null,
                 sub.length ? el('p', { class: 'td-kpi__sub', text: sub.join(' · ') }) : null);
             if (previo !== null && valor !== null) {
                 const pp = f.suf === '%';

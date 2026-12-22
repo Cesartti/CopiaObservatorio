@@ -847,6 +847,87 @@ function td_valor(array $col, int $i)
     return $v;
 }
 
+// ---------------------------------------------------------------- protección de víctimas
+/** Con menos casos que esto en un municipio no se muestra nada que describa a las personas. */
+const TD_MINIMO_CASOS = 5;
+/** Columnas que describen a la persona o la fecha exacta (mismo criterio en assets/js/tableros.js). */
+const TD_COL_PERSONA = '/^(edad|ciclo de vida|orden|grupo|sexo|relaci[oó]n|lugar|arma|modalidad|medio|discapacidad|tipo de discapacidad|etnia|pertenencia|nivel educativo|zona|se identifica|g[eé]nero|semanas|estado|escenario|causa|rango|raz[oó]n|circunstancia|presunto|mes|periodo|desagregaci|categor|f[ií]sica|visual|auditiva|intelectual|psicosocial|sordoceguera|m[uú]ltiple)/iu';
+
+/** ¿El conjunto habla de víctimas o pacientes? (violencias, muertes, salud, delitos) */
+function td_es_sensible(array $meta): bool
+{
+    if (!in_array($meta['observatorio'] ?? '', ['social', 'genero', 'seguridad'], true)) {
+        return false;
+    }
+
+    return (bool) preg_match('/violencia|feminicid|homicid|suicid|muerte|mortalidad|vih|v[ií]ctima|atenci|discapacidad|reincorpor|desmoviliz|tr[aá]nsito|extorsi|hurto|delito|fecundidad|materno|nacimiento|embaraz|consejos de la juventud|consejos municipales de juventud/iu', (string) ($meta['nombre'] ?? '') . ' ' . (string) ($meta['slug'] ?? ''));
+}
+
+/**
+ * Reordena las filas por sus propios valores. Los conjuntos «…_orientacion»
+ * salen del mismo archivo que otros con municipio y edad; en el orden original
+ * se podían cruzar fila a fila.
+ */
+function td_reordenar(array $cod): array
+{
+    $claves = [];
+    for ($i = 0; $i < $cod['n']; $i++) {
+        $k = '';
+        foreach ($cod['cols'] as $col) {
+            $k .= td_valor($col, $i) . "\x1f";
+        }
+        $claves[$i] = $k;
+    }
+    asort($claves, SORT_STRING);
+    $orden = array_keys($claves);
+    foreach ($cod['cols'] as &$col) {
+        $v = $col['v'];
+        $col['v'] = array_map(static fn ($i) => $v[$i] ?? null, $orden);
+    }
+    unset($col);
+
+    return $cod;
+}
+
+/**
+ * Filas para la descarga pública: donde un municipio tiene menos de
+ * TD_MINIMO_CASOS en el año, las características quedan como «Reservado».
+ */
+function td_reservar_filas(array $filas): array
+{
+    if (!$filas) {
+        return $filas;
+    }
+    $cols = array_keys($filas[0]);
+    $uno = static function (string $patron) use ($cols): ?string {
+        $c = array_values(preg_grep($patron, $cols));
+
+        return $c[0] ?? null;
+    };
+    $muni = $uno('/^(municipio|territorio)/iu');
+    if ($muni === null) {
+        return $filas;
+    }
+    $ano = $uno('/^(a[nñ]o|vigencia)$/iu');
+    $peso = $uno('/^(casos|v[ií]ctimas|feminicidios)$/iu');
+    $persona = array_values(preg_grep(TD_COL_PERSONA, $cols));
+    $casos = [];
+    foreach ($filas as $f) {
+        $k = $f[$muni] . '|' . ($ano !== null ? $f[$ano] : '');
+        $casos[$k] = ($casos[$k] ?? 0) + ($peso !== null ? (float) $f[$peso] : 1);
+    }
+    foreach ($filas as &$f) {
+        if ($casos[$f[$muni] . '|' . ($ano !== null ? $f[$ano] : '')] < TD_MINIMO_CASOS) {
+            foreach ($persona as $c) {
+                $f[$c] = is_string($f[$c]) ? 'Reservado' : null;
+            }
+        }
+    }
+    unset($f);
+
+    return $filas;
+}
+
 /** Conjunto codificado → filas asociativas (para CSV y la API). */
 function td_filas(array $cod, ?array $soloCols = null): array
 {
@@ -955,6 +1036,9 @@ function td_dataset_datos(PDO $pdo, string $slug, ?array $soloCols = null): ?arr
         $cod['cols'] = array_intersect_key($cod['cols'], array_flip($soloCols));
     }
     unset($ds['datos']);
+    if (str_ends_with($slug, '_orientacion')) {
+        $cod = td_reordenar($cod);
+    }
 
     return ['meta' => $ds, 'datos' => $cod];
 }
@@ -1510,6 +1594,7 @@ function td_modelo_pagina(PDO $pdo, int $id, bool $publico = true, bool $sinPubl
             'fuente' => $m['fuente'],
             'actualizado' => $m['actualizado'],
             'origen' => $m['origen'],
+            'sensible' => td_es_sensible($m),
             'datos' => $d ? $d['datos'] : ['n' => 0, 'cols' => []],
         ];
     }

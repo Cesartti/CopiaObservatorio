@@ -63,7 +63,8 @@ if ($pagina > 0) {
         api_error(404, 'no_encontrada', 'La página no existe o no está publicada.');
         exit;
     }
-    $etag = '"' . md5(json_encode([$m['pagina']['actualizado'], array_column($m['datasets'], 'actualizado')])) . '"';
+    // «r1»: cambia si cambia la forma de la respuesta, para no reutilizar copias viejas.
+    $etag = '"' . md5(json_encode(['r1', $m['pagina']['actualizado'], array_column($m['datasets'], 'actualizado')])) . '"';
     header('ETag: ' . $etag);
     if (trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? '')) === $etag) {
         http_response_code(304);
@@ -85,6 +86,9 @@ if ($dataset !== '') {
     }
     $cols = array_map(fn ($c) => $c['n'], $d['meta']['columnas']);
     $filas = td_filas($d['datos'], $cols);
+    if (!$equipo && td_es_sensible($d['meta'])) {
+        $filas = td_reservar_filas($filas);
+    }
     if (($_GET['formato'] ?? '') === 'csv') {
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename="' . $dataset . '.csv"');
