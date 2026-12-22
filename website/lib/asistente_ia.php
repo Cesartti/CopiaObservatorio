@@ -7,7 +7,7 @@
  *   1. valida la entrada y enmascara datos personales (correos, números largos);
  *   2. aplica los topes (por persona y hora, por día y el presupuesto del mes);
  *   3. busca en el índice local (BM25, lib/asistente_busqueda.php);
- *   4. con clave: llama a Claude Haiku 5.5 con el SDK oficial (lib/vendor) y solo ese contexto;
+ *   4. con clave: llama a Claude (SDK oficial, lib/vendor) o a Gemini (HTTPS) con solo ese contexto;
  *      sin clave, sin presupuesto o si la API falla: «modo sin IA» (fragmentos con enlaces);
  *   5. registra la consulta SIN el texto de la pregunta (tabla asistente_consultas).
  *
@@ -46,6 +46,23 @@ function asis_sdk_disponible(): bool
     }
 
     return $ok;
+}
+
+/**
+ * Proveedor de IA según la configuración y las claves presentes.
+ *
+ * @return string 'claude', 'gemini' o '' si no hay clave utilizable
+ */
+function asis_proveedor(array $cfg): string
+{
+    $claude = trim((string) ($cfg['anthropic_api_key'] ?? '')) !== '';
+    $gemini = trim((string) ($cfg['gemini_api_key'] ?? '')) !== '';
+
+    return match ((string) ($cfg['proveedor'] ?? '')) {
+        'claude' => $claude ? 'claude' : '',
+        'gemini' => $gemini ? 'gemini' : '',
+        default => $claude ? 'claude' : ($gemini ? 'gemini' : ''),
+    };
 }
 
 /** IP del visitante (misma regla que la analítica del portal). */
@@ -151,7 +168,7 @@ function asis_registrar(?PDO $pdo, array $r): void
 /** Costo estimado en USD a partir del uso de tokens. */
 function asis_costo(array $uso, array $cfg): float
 {
-    $p = $cfg['precios'];
+    $p = asis_proveedor($cfg) === 'gemini' ? $cfg['precios_gemini'] : $cfg['precios'];
 
     return ($uso['in'] * $p['entrada'] + $uso['out'] * $p['salida']
         + $uso['cw'] * $p['cache_escritura'] + $uso['cr'] * $p['cache_lectura']) / 1_000_000;
@@ -698,6 +715,109 @@ function asis_llamar_claude(array $cfg, array $mensajes, $transporte = null): ar
     return ['ok' => true, 'texto' => trim($texto), 'stop' => $msg->stopReason, 'uso' => $uso, 'error' => null];
 }
 
+/** POST JSON por HTTPS con verificación de certificado. @return array{0:int,1:string,2:string} estado, cuerpo, error */
+function asis_http_json(string $url, array $cabeceras, string $cuerpo, int $timeout): array
+{
+    if (!function_exists('curl_init')) {
+        return [0, '', 'sin_curl'];
+    }
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_HTTPHEADER => $cabeceras,
+        CURLOPT_POSTFIELDS => $cuerpo,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => $timeout,
+    ]);
+    $res = curl_exec($ch);
+    $n = curl_errno($ch);
+    $estado = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($res === false) {
+        return [0, '', $n === CURLE_OPERATION_TIMEDOUT ? 'tiempo_agotado' : 'sin_conexion'];
+    }
+
+    return [$estado, (string) $res, ''];
+}
+
+/**
+ * Llama a Gemini (generateContent). Devuelve lo mismo que asis_llamar_claude().
+ *
+ * $transporte (pruebas): fn(string $url, array $cabeceras, string $cuerpo): array{0:int,1:string,2:string}
+ */
+function asis_llamar_gemini(array $cfg, array $mensajes, ?callable $transporte = null): array
+{
+    $uso = ['in' => 0, 'out' => 0, 'cr' => 0, 'cw' => 0];
+    $falla = static fn (string $e) => ['ok' => false, 'texto' => null, 'stop' => null, 'uso' => $uso, 'error' => $e];
+    $modelo = (string) $cfg['modelo_gemini'];
+    $generacion = ['maxOutputTokens' => (int) $cfg['max_tokens']];
+    if (str_starts_with($modelo, 'gemini-3')) {
+        $generacion['thinkingConfig'] = ['thinkingLevel' => strtoupper((string) $cfg['esfuerzo'])];
+    }
+    $cuerpo = json_encode([
+        'systemInstruction' => ['parts' => [['text' => asis_system_prompt()]]],
+        'contents' => array_map(static fn (array $m) => [
+            'role' => $m['role'] === 'assistant' ? 'model' : 'user',
+            'parts' => [['text' => (string) $m['content']]],
+        ], $mensajes),
+        'generationConfig' => $generacion,
+    ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($modelo) . ':generateContent';
+    $cabeceras = ['Content-Type: application/json', 'x-goog-api-key: ' . $cfg['gemini_api_key']];
+
+    $intentos = 1 + max(0, (int) $cfg['reintentos']);
+    for ($i = 1; ; $i++) {
+        [$estado, $res, $err] = $transporte !== null
+            ? $transporte($url, $cabeceras, $cuerpo)
+            : asis_http_json($url, $cabeceras, $cuerpo, (int) $cfg['timeout_s']);
+        if ($estado < 500 || $i >= $intentos) {
+            break;
+        }
+        usleep(400000);
+    }
+    if ($err !== '') {
+        return $falla($err);
+    }
+    $j = json_decode($res, true);
+    if ($estado !== 200) {
+        $razon = (string) ($j['error']['status'] ?? '');
+        if ($estado === 401 || $estado === 403 || ($estado === 400 && str_contains((string) ($j['error']['message'] ?? ''), 'API key'))) {
+            error_log('asistente: Gemini rechazó la clave. Revise config/asistente_ia.local.php.');
+
+            return $falla('clave_invalida');
+        }
+
+        return $falla(match (true) {
+            $estado === 404 => 'modelo_no_encontrado',
+            $estado === 429 => 'limite_api_429',
+            $estado === 400 => 'peticion_invalida',
+            $estado >= 500 => 'api_error_5xx',
+            default => 'api_estado_' . $estado . ($razon !== '' ? '_' . $razon : ''),
+        });
+    }
+    if (!is_array($j)) {
+        return $falla('respuesta_ilegible');
+    }
+
+    $u = $j['usageMetadata'] ?? [];
+    $cache = (int) ($u['cachedContentTokenCount'] ?? 0);
+    $uso = ['in' => max(0, (int) ($u['promptTokenCount'] ?? 0) - $cache),
+            'out' => (int) ($u['candidatesTokenCount'] ?? 0) + (int) ($u['thoughtsTokenCount'] ?? 0),
+            'cr' => $cache, 'cw' => 0];
+    $texto = '';
+    foreach ((array) ($j['candidates'][0]['content']['parts'] ?? []) as $p) {
+        if (empty($p['thought'])) {
+            $texto .= (string) ($p['text'] ?? '');
+        }
+    }
+    $fin = (string) ($j['candidates'][0]['finishReason'] ?? '');
+    $bloqueada = !empty($j['promptFeedback']['blockReason'])
+        || in_array($fin, ['SAFETY', 'RECITATION', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII'], true);
+    $stop = $bloqueada ? 'refusal' : ($fin === 'MAX_TOKENS' ? 'max_tokens' : 'end_turn');
+
+    return ['ok' => true, 'texto' => trim($texto), 'stop' => $stop, 'uso' => $uso, 'error' => null];
+}
+
 /**
  * Responde una consulta.
  *
@@ -754,9 +874,10 @@ function asis_responder(array $entrada, array $op = []): array
     ]) : [];
     $ids = array_map(fn ($r) => $r['frag']['id'], $resultados);
 
-    $hayClave = trim((string) $cfg['anthropic_api_key']) !== '';
-    $usarIa = $hayClave && $topes['ia'] && asis_sdk_disponible();
-    $aviso = !$hayClave ? 'sin_clave' : ($topes['aviso'] ?? (!asis_sdk_disponible() ? 'sin_sdk' : null));
+    $proveedor = asis_proveedor($cfg);
+    $faltaSdk = $proveedor === 'claude' && !asis_sdk_disponible(); // Gemini no usa el SDK
+    $usarIa = $proveedor !== '' && $topes['ia'] && !$faltaSdk;
+    $aviso = $proveedor === '' ? 'sin_clave' : ($topes['aviso'] ?? ($faltaSdk ? 'sin_sdk' : null));
     $modoReg = (string) ($op['modo_registro'] ?? 'ia');
 
     $respuesta = null;
@@ -779,7 +900,9 @@ function asis_responder(array $entrada, array $op = []): array
         $mensajes = asis_historial($entrada['historial'] ?? []);
         $mensajes[] = ['role' => 'user', 'content' => $bloques];
 
-        $r = asis_llamar_claude($cfg, $mensajes, $op['transporte'] ?? null);
+        $r = $proveedor === 'gemini'
+            ? asis_llamar_gemini($cfg, $mensajes, $op['transporte'] ?? null)
+            : asis_llamar_claude($cfg, $mensajes, $op['transporte'] ?? null);
         $uso = $r['uso'];
         if (!$r['ok']) {
             $estado = 'error';

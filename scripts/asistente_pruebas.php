@@ -136,6 +136,39 @@ if ($que === 'todo' || $que === 'simulado') {
             }
         }
     }
+    // Gemini: misma lógica con un transporte falso.
+    echo "\n== Proveedor Gemini (transporte falso) ==\n";
+    $gCfg = ['anthropic_api_key' => '', 'gemini_api_key' => 'clave-gemini-simulada', 'proveedor' => '', 'reintentos' => 0] + $cfgBase;
+    $gOk = static fn (string $fin, string $txt) => [200, json_encode([
+        'candidates' => [['content' => ['parts' => [['text' => 'razonando', 'thought' => true], ['text' => $txt]]], 'finishReason' => $fin]],
+        'usageMetadata' => ['promptTokenCount' => 2000, 'candidatesTokenCount' => 120, 'thoughtsTokenCount' => 30],
+    ]), ''];
+    foreach ([
+        ['respuesta normal', $gOk('STOP', 'Boyacá tiene 4.767 prestadores [1].'), 'ok', 'ia'],
+        ['recortada', $gOk('MAX_TOKENS', 'Boyacá tiene'), 'recortada', 'ia'],
+        ['bloqueada por seguridad', $gOk('SAFETY', ''), 'rechazo', 'ia'],
+        ['clave inválida', [400, '{"error":{"message":"API key not valid.","status":"INVALID_ARGUMENT"}}', ''], 'error', 'sin_ia'],
+        ['límite gratuito (429)', [429, '{"error":{"status":"RESOURCE_EXHAUSTED"}}', ''], 'error', 'sin_ia'],
+        ['sin conexión', [0, '', 'sin_conexion'], 'error', 'sin_ia'],
+    ] as [$nombre, $respuesta, $estadoEsperado, $modoEsperado]) {
+        $visto = null;
+        $r = asis_responder(['pregunta' => 'soy juan@correo.com, ¿cuántos prestadores turísticos hay?'], [
+            'cfg' => $gCfg, 'ip' => '203.0.113.7', 'modo_registro' => 'simulado',
+            'transporte' => static function (string $url, array $cab, string $cuerpo) use ($respuesta, &$visto) {
+                $visto = [$url, $cuerpo];
+
+                return $respuesta;
+            },
+        ]);
+        $ok = $r['_estado'] === $estadoEsperado && $r['modo'] === $modoEsperado && $visto !== null
+            && str_contains($visto[0], 'gemini-3.5-flash-lite:generateContent')
+            && !str_contains($visto[0] . $visto[1], 'clave-gemini-simulada') && !str_contains($visto[1], 'juan@correo.com')
+            && !str_contains($r['respuesta'], 'razonando');
+        $fallos += $ok ? 0 : 1;
+        printf("%s %-28s estado=%s modo=%s tokens=%d costo=US$%s\n", $ok ? '[OK]  ' : '[FALLA]', $nombre,
+            $r['_estado'], $r['modo'], $r['uso']['tokens'], $r['uso']['costo_estimado']);
+    }
+
     // Topes y gráficas grandes (sin transporte: no debe intentar llamar a la API).
     $topes = [
         ['tope por persona y hora', ['limite_por_ip_hora' => 0], 'limite', null],

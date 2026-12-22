@@ -52,9 +52,35 @@ Si la API falla (clave mala, 429, 529, sin conexión, respuesta cortada sin text
 | `scripts/asistente_pruebas.php` | Pruebas de búsqueda y del flujo completo con respuestas simuladas. |
 | `scripts/asistente_vendor_limpiar.php` | Borra ejemplos/pruebas del vendor (se corre solo tras `composer install`). |
 
-## 2. Crear la clave (César)
+## 2a. Opción gratuita: Gemini con cuenta personal (solo equipo)
 
-1. Entrar a **Claude Console** (https://platform.claude.com) con la cuenta institucional.
+1. Entrar a https://aistudio.google.com con la cuenta **personal** (no la institucional) y crear una clave (**Get API key**).
+2. En el servidor, en `website/config/asistente_ia.local.php`:
+
+```php
+<?php
+return [
+    'gemini_api_key' => 'PEGUE-AQUI-LA-CLAVE',
+];
+```
+
+3. Verificar en **CMS › Asistente · uso y costo**: «IA activa» y modelo `gemini-3.5-flash-lite`.
+
+Condiciones del nivel gratuito (términos de la API de Gemini, vigentes desde el 23-mar-2026):
+
+- Google **usa lo que se envía y lo que se responde** para mejorar sus productos, y **pueden leerlo revisores humanos**. No escribir datos sensibles ni personales.
+- No se puede usar en aplicaciones **dirigidas a menores de 18 años o que probablemente usen menores**.
+- Para visitantes de la Unión Europea, Suiza o Reino Unido solo se permite el servicio de pago.
+
+Por eso sirve para **pruebas** (entorno con sesión, solo el equipo). Para el chat **público** de producción use una clave de pago (Claude, sección 2, o Gemini de pago).
+
+## Qué archivos `.md` lee el chat
+
+Las fichas de `docs/indicadores/` y las notas de `docs/fuentes/` (sin las secciones operativas), más los datos del portal. Las demás notas del repositorio (servidor, planes, informes) **no** entran, a propósito. Si se cambia un `.md`, hay que regenerar el índice: `php scripts/asistente_indice.php`.
+
+## 2. Crear la clave de Claude (de pago)
+
+1. Entrar a **Claude Console** (https://platform.claude.com). La API de Claude no tiene nivel gratuito: se paga por uso.
 2. En la sección de límites de la organización (Settings › Limits): poner un **límite de gasto mensual** (spend limit), por ejemplo US$ 15. Es el freno definitivo: si el portal tuviera un error, la Console corta antes de que se gaste más.
 3. **API Keys › Create Key**. Nombre: `portal-observatorios-pruebas` (y otra para producción, `portal-observatorios-produccion`, para poder revocarlas por separado).
 4. Copiar la clave (empieza por `sk-ant-`). No pegarla en chats, correos ni en el repositorio.

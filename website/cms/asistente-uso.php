@@ -69,7 +69,9 @@ if (!in_array($mes, $meses, true)) {
 }
 
 $indice = asis_indice((string) $cfg['indice']);
-$hayClave = trim((string) $cfg['anthropic_api_key']) !== '';
+$proveedor = asis_proveedor($cfg);
+$hayClave = $proveedor !== '';
+$modelo = $proveedor === 'gemini' ? $cfg['modelo_gemini'] : $cfg['modelo'];
 $costoMes = (float) ($tot['costo'] ?? 0);
 $presu = (float) $cfg['presupuesto_mensual_usd'];
 $pct = $presu > 0 ? min(100, $costoMes / $presu * 100) : 0;
@@ -77,7 +79,7 @@ $pct = $presu > 0 ? min(100, $costoMes / $presu * 100) : 0;
 require __DIR__ . '/includes/header.php';
 ?>
 <h1 class="h4 mb-1"><i class="fa-solid fa-robot me-2" aria-hidden="true"></i>Asistente · uso y costo</h1>
-<p class="small text-muted mb-3">Consultas al chat del portal. No se guardan las preguntas ni las IP (solo un código que cambia cada día). Los costos son estimados con los precios de <?= $h($cfg['modelo']) ?>; la cifra oficial está en Claude Console › Usage.</p>
+<p class="small text-muted mb-3">Consultas al chat del portal. No se guardan las preguntas ni las IP (solo un código que cambia cada día). Los costos son estimados con los precios de <?= $h($modelo) ?>; la cifra oficial está en <?= $proveedor === 'gemini' ? 'Google AI Studio' : 'Claude Console › Usage' ?>.</p>
 
 <?php if (!$pdo): ?>
     <div class="alert alert-warning">No existe la tabla <code>asistente_consultas</code> y no se pudo crear. Ejecute <code>database/migrations/048_asistente_consultas.sql</code>. Mientras tanto la IA queda apagada (modo sin IA).</div>
@@ -88,7 +90,7 @@ require __DIR__ . '/includes/header.php';
         <div><strong>Estado:</strong>
             <?php if (($cfg['modo'] ?? 'api') !== 'api'): ?>
                 <span class="badge text-bg-secondary">modo <?= $h($cfg['modo']) ?></span>
-            <?php elseif ($hayClave && asis_sdk_disponible()): ?>
+            <?php elseif ($proveedor === 'gemini' || ($hayClave && asis_sdk_disponible())): ?>
                 <span class="badge text-bg-success"><i class="fa-solid fa-circle-check me-1"></i>IA activa</span>
             <?php elseif (!$hayClave): ?>
                 <span class="badge text-bg-warning"><i class="fa-solid fa-key me-1"></i>Sin clave · modo sin IA (buscador)</span>
@@ -96,7 +98,7 @@ require __DIR__ . '/includes/header.php';
                 <span class="badge text-bg-danger">Falta el SDK en lib/vendor</span>
             <?php endif; ?>
         </div>
-        <div><strong>Modelo:</strong> <?= $h($cfg['modelo']) ?> · esfuerzo <?= $h($cfg['esfuerzo']) ?></div>
+        <div><strong>Modelo:</strong> <?= $h($modelo) ?> · esfuerzo <?= $h($cfg['esfuerzo']) ?></div>
         <div><strong>Topes:</strong> <?= $n($cfg['limite_diario_consultas']) ?> consultas con IA por día · <?= $n($cfg['limite_por_ip_hora']) ?> por persona y hora · presupuesto <?= $usd($presu, 2) ?>/mes</div>
         <div><strong>Índice:</strong> <?= $indice ? $n($indice['n']) . ' fragmentos · generado ' . $h(substr((string) $indice['generado'], 0, 10)) : '<span class="text-danger">no encontrado</span>' ?></div>
     </div>

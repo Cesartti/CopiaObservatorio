@@ -5,7 +5,11 @@
  *
  * Valores por defecto, versionados. La clave y los ajustes de cada servidor van
  * en asistente_ia.local.php (NO versionado; plantilla: asistente_ia.local.php.example).
- * La clave también se puede dar con la variable de entorno ANTHROPIC_API_KEY.
+ * La clave también se puede dar con la variable de entorno ANTHROPIC_API_KEY
+ * o GEMINI_API_KEY.
+ *
+ * Dos proveedores: Claude (de pago por uso) o Gemini (tiene nivel gratuito, con
+ * condiciones: ver docs/asistente-ia.md antes de usarlo con el público).
  *
  * Sin clave el chat funciona igual, en «modo sin IA»: devuelve los fragmentos
  * más relevantes del índice de conocimiento con sus enlaces (un buscador).
@@ -23,6 +27,18 @@ $defaults = [
 
     /** Clave de la API de Anthropic. Vacía = modo sin IA. Nunca se imprime ni se registra. */
     'anthropic_api_key' => '',
+
+    /** Clave de Gemini (Google AI Studio). Alternativa a la de Claude. */
+    'gemini_api_key' => '',
+
+    /** claude | gemini. Vacío = automático: Claude si tiene clave; si no, Gemini. */
+    'proveedor' => '',
+
+    /** Modelo cuando el proveedor es Gemini. */
+    'modelo_gemini' => 'gemini-3.5-flash-lite',
+
+    /** Precios de Gemini en USD por millón de tokens (0 en el nivel gratuito). */
+    'precios_gemini' => ['entrada' => 0.0, 'salida' => 0.0, 'cache_escritura' => 0.0, 'cache_lectura' => 0.0],
 
     /** Modelo: Claude Haiku 5.5 (el más económico). */
     'modelo' => 'claude-haiku-5-5',
@@ -85,6 +101,13 @@ if (($defaults['anthropic_api_key'] ?? '') === '') {
     $env = getenv('ANTHROPIC_API_KEY');
     if (is_string($env) && $env !== '') {
         $defaults['anthropic_api_key'] = $env;
+    }
+}
+
+if (($defaults['gemini_api_key'] ?? '') === '') {
+    $env = getenv('GEMINI_API_KEY');
+    if (is_string($env) && $env !== '') {
+        $defaults['gemini_api_key'] = $env;
     }
 }
 
