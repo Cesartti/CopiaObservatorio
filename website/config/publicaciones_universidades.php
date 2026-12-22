@@ -16,12 +16,26 @@
  */
 return [
     'universities' => [
+        'planeacion' => ['name' => 'Planeación Boyacá', 'full' => 'Gobernación de Boyacá · Secretaría de Planeación', 'color' => '#1b7a43'],
         'uptc' => ['name' => 'UPTC', 'full' => 'Universidad Pedagógica y Tecnológica de Colombia', 'color' => '#f2a900'],
         'uniboyaca' => ['name' => 'U. de Boyacá', 'full' => 'Universidad de Boyacá', 'color' => '#00529b'],
         'santoto' => ['name' => 'Santo Tomás', 'full' => 'Universidad Santo Tomás — Tunja', 'color' => '#1d3c34'],
         'juandecastellanos' => ['name' => 'Juan de Castellanos', 'full' => 'Fundación Universitaria Juan de Castellanos', 'color' => '#7a1f2b'],
     ],
     'items' => [
+        // Informes de la Secretaría de Planeación ('oficial' => no salen en la pestaña de universidades).
+        [
+            'title' => 'Informe Índice de Desempeño Fiscal 2025 · municipios de Boyacá',
+            'authors' => 'Secretaría de Planeación · Dirección de Seguimiento y Planeación Territorial',
+            'university' => 'planeacion',
+            'type' => 'Informe',
+            'year' => 2026,
+            'summary' => 'Resultados del IDF 2025 del DNP para los 123 municipios: comparación con el país y con su tipología, análisis de los ocho indicadores y líneas de acción. Boyacá promedia 57,19 puntos (Colombia, 57,25).',
+            'url' => 'assets/publicaciones/informe-idf-2025-municipios-boyaca.pdf',
+            'line' => 'Política Fiscal',
+            'obs' => ['economico'],
+            'oficial' => true,
+        ],
         [
             'title' => 'Dinámica del empleo formal en Boyacá: un análisis territorial 2020–2025',
             'authors' => 'Grupo de investigación OIKOS',

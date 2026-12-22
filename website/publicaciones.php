@@ -44,7 +44,7 @@ $hasDemo = (bool) array_filter($pubs, static fn ($p) => $p['demo']);
 $preDim = isset($_GET['dim']) && isset($dimMeta[$_GET['dim']]) ? $_GET['dim'] : '';
 
 $pageTitle = 'Publicaciones · Red de Observatorios de Boyacá';
-$pageDescription = 'Publicaciones y productos académicos de las universidades aliadas, por dimensión, universidad y tipo.';
+$pageDescription = 'Informes de la Secretaría de Planeación y productos académicos de las universidades aliadas, por dimensión, entidad y tipo.';
 $themeColor = '#0b2744';
 $themeAccent = '#23a9b8';
 include 'include/site-header.php';
@@ -88,7 +88,7 @@ include 'include/site-header.php';
     <section class="pub-hero">
         <div class="container">
             <h1>Publicaciones y productos</h1>
-            <p>Artículos, informes, tesis y boletines de las universidades aliadas de la Red de Observatorios. Filtre por dimensión, universidad o tipo para encontrar lo que busca.</p>
+            <p>Informes de la Secretaría de Planeación y artículos, tesis y boletines de las universidades aliadas de la Red de Observatorios. Filtre por dimensión, entidad o tipo para encontrar lo que busca.</p>
         </div>
     </section>
 
@@ -108,8 +108,8 @@ include 'include/site-header.php';
                 <div class="row g-2">
                     <div class="col-md-5"><input id="pubSearch" class="form-control" type="search" placeholder="Buscar por título, autor o tema…" aria-label="Buscar publicación"></div>
                     <div class="col-md-4">
-                        <select id="pubUni" class="form-select" aria-label="Universidad">
-                            <option value="">Todas las universidades</option>
+                        <select id="pubUni" class="form-select" aria-label="Entidad">
+                            <option value="">Todas las entidades</option>
                             <?php foreach ($puUniversities as $u): ?>
                                 <option value="<?= htmlspecialchars($u['name']) ?>"><?= htmlspecialchars($u['name']) ?></option>
                             <?php endforeach; ?>
