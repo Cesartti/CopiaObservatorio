@@ -215,17 +215,6 @@ Datos: Inversión del proyecto Última Milla.
 - Inversión por departamento y año (2024) — de mayor a menor (5 en total): 2024 → Bogotá D.C.: 61.545 M; Cundinamarca: 32.854 M; Boyacá: 9.896 M; Norte de Santander: 8.012 M; Santander: 7.498 M.
 - Boyacá por año: 2021: 9.859 M, 2022: 9.896 M, 2023: 9.896 M, 2024: 9.896 M.
 
-## Acceso y conectividad digital · Internet fijo: Boyacá frente al país (API MinTIC)
-
-Fuente: MinTIC · datos.gov.co (conjunto tvzi-ba2g). Se actualiza solo cada mes por API. Penetración = accesos fijos ÷ población DANE × 100.
-
-Datos: Accesos fijos a Internet por departamento (API MinTIC).
-- [2026-T2] Boyacá: accesos por cada 100 habitantes: 15,9.
-- [2026-T2] Colombia: accesos por cada 100 habitantes: 20,2.
-- [2026-T2] Accesos fijos en Boyacá: 212.114.
-- [2026-T2] Penetración por departamento (Boyacá resaltado) — de mayor a menor (33 en total): BOGOTÁ D.C.: 32,8; ANTIOQUIA: 26,6; ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA: 26,6; RISARALDA: 26,2; VALLE DEL CAUCA: 25,9; QUINDÍO: 25,7; BOYACÁ: 15,9.
-- Boyacá y la región, trimestre a trimestre: BOYACÁ → 2025-T3: 14,8, 2025-T4: 15,2, 2026-T1: 15,4, 2026-T2: 15,9.
-
 ## Infraestructura y servicios TIC · Televisión por suscripción
 
 Fuente: MinTIC · ColombiaTIC, primer trimestre de 2021 a segundo de 2026. La hoja trae las conexiones de cada mes: se toma el tercer mes del trimestre (cierre). Sumar los tres meses triplica las conexiones.

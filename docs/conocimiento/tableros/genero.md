@@ -183,9 +183,9 @@ Datos: Mortalidad por VIH/sida en mujeres; Mortalidad prematura por enfermedades
 - Muertes prematuras por enfermedad respiratoria crónica: 140.
 - VIH: muertes por año: 2023: 6, 2024: 8, 2025: 3, 2026: 1.
 - Respiratorias: muertes por año: 2022: 24, 2023: 16, 2024: 17, 2025: 40.
-- VIH: grupo de edad (2026) — de mayor a menor (1 en total): 35 a 39 años: 1.
+- VIH: grupo de edad — de mayor a menor (12 en total): 45 a 49 años: 4; 40 a 44 años: 3; 30 a 34 años: 3; 20 a 24 años: 3; 60 a 64 años: 3; 35 a 39 años: 3.
 - Respiratorias: grupo de edad (2025) — de mayor a menor (8 en total): 65 a 69 años: 18; 60 a 64 años: 9; 45 a 49 años: 4; 70 años: 3; 50 a 54 años: 3; 40 a 44 años: 1.
-- VIH: municipio de residencia (2026) — de mayor a menor (1 en total): Villa de Leyva: 1.
+- VIH: municipio de residencia — de mayor a menor (17 en total): Puerto Boyacá: 7; Tunja: 4; Duitama: 2; San Pablo de Borbur: 2; Campohermoso: 1; Sáchica: 1.
 - Respiratorias: municipio de residencia (2025) — de mayor a menor (27 en total): Tunja: 6; Duitama: 5; Sogamoso: 3; Puerto Boyacá: 2; Chiquinquirá: 2; Guayatá: 1.
 
 ## Empoderamiento económico · Pobreza monetaria
@@ -254,10 +254,10 @@ Datos: Feminicidios · Fiscalía General de la Nación.
 - Por pareja o expareja: 25.
 - En la residencia: 13.
 - Feminicidios por año: 2023: 4, 2024: 8, 2025: 5, 2026: 1.
-- Relación con el victimario (2026) — de mayor a menor (1 en total): COMPAÑERO SENTIMENTAL: 1.
-- Municipios de residencia (2026) — de mayor a menor (1 en total): Ventaquemada: 1.
-- Lugar de ocurrencia (2026) — de mayor a menor (1 en total): Residencia: 1.
-- Ciclo de vida de la víctima (2026) — de mayor a menor (1 en total): Juventud (18 a 28 años): 1.
+- Relación con el victimario — de mayor a menor (8 en total): COMPAÑERO SENTIMENTAL: 19; EX COMPAÑERO SENTIMENTAL: 3; NOVIO: 2; EX NOVIO: 1; TIO: 1; CONOCIDO: 1.
+- Municipios de residencia — de mayor a menor (20 en total): Chiquinquirá: 3; Sogamoso: 3; Puerto Boyacá: 3; Tunja: 2; Toca: 2; Santana: 2.
+- Lugar de ocurrencia — de mayor a menor (10 en total): Residencia: 13; Sin dato: 6; Vivienda rural o finca: 2; Vía pública: 2; Vehículo: 1; Edificio público: 1.
+- Ciclo de vida de la víctima — de mayor a menor (4 en total): Adultez (29 a 59 años): 20; Juventud (18 a 28 años): 7; Adolescencia (12 a 17 años): 1; Infancia (6 a 11 años): 1.
 
 ## Vida libre de violencias · Violencia no letal · Medicina Legal
 

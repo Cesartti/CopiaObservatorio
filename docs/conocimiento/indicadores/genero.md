@@ -102,12 +102,12 @@ Hojas de vida: 26.
 - Periodicidad: Anual
 - Periodo con datos: 2020-2024
 
-## 5301 · Matriculados por nivel y sexo
+## 5301 · Tasa de repitencia
 
-- Categoría: Asuntos de Género / Educación
-- Qué mide: Indicador derivado de la hoja 'MATRICULADOS NIVEL' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
+- Categoría: Educación y TIC / Educación
+- Qué mide: Indicador derivado de la hoja 'REPITENCIA' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Número de estudiantes
+- Unidad: Porcentaje
 - Fuente: Ministerio de Educación Nacional (SIMAT)
 - Periodicidad: Anual
 - Periodo con datos: 2020-2024
@@ -132,25 +132,25 @@ Hojas de vida: 26.
 - Periodicidad: Anual
 - Periodo con datos: 2021-2025
 
-## 5500 · Participación de mujeres en juntas de acción comunal
+## 5500 · Pobreza Monetaria
 
-- Categoría: Asuntos de Género / Participación política
-- Qué mide: Indicador derivado de la hoja 'Participacion Juntas' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
+- Categoría: Empoderamiento económico / Demografía y población
+- Qué mide: Indicador derivado de la hoja 'Pob Monetario sexo' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Número / Porcentaje
-- Fuente: Secretaría de Participación – Departamento de Boyacá
+- Unidad: Porcentaje
+- Fuente: DANE – GEIH
 - Periodicidad: Anual
-- Periodo con datos: Por validar
+- Periodo con datos: 2021-2024
 
-## 5501 · Mujeres concejalas electas
+## 5501 · Pobreza Multidimensional
 
-- Categoría: Asuntos de Género / Participación política
-- Qué mide: Indicador derivado de la hoja 'Consejalas' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
+- Categoría: Empoderamiento económico / Demografía y población
+- Qué mide: Indicador derivado de la hoja 'Pob Multidimensional sexo' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Número
-- Fuente: Registraduría Nacional / Secretaría de la Mujer
+- Unidad: Porcentaje
+- Fuente: DANE – ECV / Censo
 - Periodicidad: Anual
-- Periodo con datos: Por validar
+- Periodo con datos: 2018-2024
 
 ## 5502 · Mujeres alcaldesas electas
 
@@ -192,10 +192,10 @@ Hojas de vida: 26.
 - Periodicidad: Anual
 - Periodo con datos: Por validar
 
-## 5701 · Mujeres en proceso de reincorporación
+## 5701 · Número de mujeres desmovilizadas que han ingresado al proceso de reintegración
 
-- Categoría: Asuntos de Género / Reintegración y conflicto
-- Qué mide: Indicador derivado de la hoja 'Reincorporación' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
+- Categoría: Construcción de paz / Reintegración y conflicto
+- Qué mide: Indicador derivado de la hoja 'Desmovilizadas' del archivo 'BASE DX OBS ASUNTOS DE GÉNERO.xlsx', con enfoque de género para el departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
 - Unidad: Número
 - Fuente: Agencia para la Reincorporación y la Normalización (ARN)

@@ -1,6 +1,6 @@
 # Indicadores · Observatorio Social
 
-Hojas de vida: 69.
+Hojas de vida: 80.
 
 ## 2000 · Estadísticas y proyecciones demográficas
 
@@ -11,6 +11,26 @@ Hojas de vida: 69.
 - Fuente: Departamento Administrativo Nacional de Estadística (DANE) – Proyecciones de Población
 - Periodicidad: Anual
 - Periodo con datos: 2020-2030
+
+## 2015 · Atenciones médicas por violencia
+
+- Categoría: Violencia / Violencia
+- Qué mide: Indicador derivado de la hoja 'ATENCIONES MED VIOL' del archivo 'BASE DX OBS SOCIAL - VIOLENCIA.xlsx', utilizado por la línea Violencia del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Número / Tasa
+- Fuente: Instituto Nacional de Medicina Legal y Ciencias Forenses / Unidad de Víctimas / Policía Nacional
+- Periodicidad: Anual
+- Periodo con datos: 2020-2025
+
+## 2016 · Intentos de suicidio
+
+- Categoría: Violencia / Discapacidad
+- Qué mide: Indicador derivado de la hoja 'Intento Suicidios' del archivo 'BASE DX OBS SOCIAL - LINEA DISCAPACIDAD.xlsx', utilizado por la línea Discapacidad del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Número / Porcentaje
+- Fuente: Registro de Localización y Caracterización de Personas con Discapacidad (RLCPD) – Ministerio de Salud
+- Periodicidad: Anual
+- Periodo con datos: 2024-2025
 
 ## 2100 · Cobertura del Programa de Alimentación Escolar (PAE)
 
@@ -52,25 +72,25 @@ Hojas de vida: 69.
 - Periodicidad: Anual
 - Periodo con datos: 2020-2024
 
-## 2104 · Matriculados por discapacidad y etnia
+## 2104 · Número de casos de cáncer infantil
 
-- Categoría: Social / Educación
-- Qué mide: Indicador derivado de la hoja 'MATRICULADOS DISC ETNIA' del archivo 'BASE DX OBS SOCIAL - EDUCACIÓN.xlsx', utilizado por la línea Educación del Observatorio Social del departamento de Boyacá.
+- Categoría: Salud / Salud
+- Qué mide: Indicador derivado de la hoja 'Cancer Infantil' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Número / Porcentaje
-- Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
+- Unidad: Tasa / Número de casos
+- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
 - Periodicidad: Anual
-- Periodo con datos: 2020-2024
+- Periodo con datos: 2020-2025
 
-## 2105 · Matriculados por nivel educativo
+## 2105 · Número de casos de Leucemia Linfoide Aguda en Boyacá
 
-- Categoría: Social / Educación
-- Qué mide: Indicador derivado de la hoja 'MATRICULADOS NIVEL' del archivo 'BASE DX OBS SOCIAL - EDUCACIÓN.xlsx', utilizado por la línea Educación del Observatorio Social del departamento de Boyacá.
+- Categoría: Salud / Salud
+- Qué mide: Indicador derivado de la hoja 'Leucemia' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Número / Porcentaje
-- Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
+- Unidad: Tasa / Número de casos
+- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
 - Periodicidad: Anual
-- Periodo con datos: 2020-2024
+- Periodo con datos: 2020-2025
 
 ## 2106 · Repitencia por discapacidad y etnia
 
@@ -131,6 +151,46 @@ Hojas de vida: 69.
 - Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
 - Periodicidad: Anual
 - Periodo con datos: 2020-2024
+
+## 2121 · Partos atendidos por personal calificado
+
+- Categoría: Salud / Salud
+- Qué mide: Indicador derivado de la hoja 'Partos atend perso calif' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Tasa / Número de casos
+- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Periodicidad: Anual
+- Periodo con datos: 2020-2025
+
+## 2131 · Casos de mortalidad por desnutrición en menores de 5 años
+
+- Categoría: Salud / Salud
+- Qué mide: Indicador derivado de la hoja 'Mortalidad x Desnut' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Tasa / Número de casos
+- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Periodicidad: Anual
+- Periodo con datos: 2020-2025
+
+## 2132 · Casos de mortalidad en menores de 5 años
+
+- Categoría: Salud / Salud
+- Qué mide: Indicador derivado de la hoja 'Mortalidad
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Tasa / Número de casos
+- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Periodicidad: Anual
+- Periodo con datos: 2020-2025
+
+## 2140 · Casos de mortalidad prematura de las enfermedades crónicas de las vías respiratorias inferiores
+
+- Categoría: Salud / Salud
+- Qué mide: Indicador derivado de la hoja 'Mortalidad Prematura' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Tasa / Número de casos
+- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Periodicidad: Anual
+- Periodo con datos: 2020-2025
 
 ## 2200 · Morbilidad Materna Extrema (MME)
 
@@ -202,35 +262,35 @@ Hojas de vida: 69.
 - Periodicidad: Anual
 - Periodo con datos: 2020-2025
 
-## 2207 · Mortalidad perinatal y neonatal
+## 2207 · Tasa de aprobacion escolar en todos los niveles
 
-- Categoría: Social / Salud
-- Qué mide: Indicador derivado de la hoja 'Mort Perinatal y Neonatal' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Categoría: Educación / Educación
+- Qué mide: Indicador derivado de la hoja 'D APROBACIÓN' del archivo 'BASE DX OBS SOCIAL - EDUCACIÓN.xlsx', utilizado por la línea Educación del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Tasa / Número de casos
-- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Unidad: Número / Porcentaje
+- Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
 - Periodicidad: Anual
-- Periodo con datos: 2020-2025
+- Periodo con datos: 2020-2024
 
-## 2208 · Mortalidad reportada en SIVIGILA
+## 2208 · Tasa de reprobacion escolar en todos los niveles
 
-- Categoría: Social / Salud
-- Qué mide: Indicador derivado de la hoja 'Mortalidad SIVIGILA' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Categoría: Educación / Educación
+- Qué mide: Indicador derivado de la hoja 'REPROBACION' del archivo 'BASE DX OBS SOCIAL - EDUCACIÓN.xlsx', utilizado por la línea Educación del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Tasa / Número de casos
-- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Unidad: Número / Porcentaje
+- Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
 - Periodicidad: Anual
-- Periodo con datos: 2020-2025
+- Periodo con datos: 2020-2024
 
-## 2209 · Mortalidad en menores de 5 años
+## 2209 · Tasa de repitencia escolar en todos los niveles
 
-- Categoría: Social / Salud
-- Qué mide: Indicador derivado de la hoja 'Mortalidad
+- Categoría: Educación / Educación
+- Qué mide: Indicador derivado de la hoja 'REPITENCIA' del archivo 'BASE DX OBS SOCIAL - EDUCACIÓN.xlsx', utilizado por la línea Educación del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Tasa / Número de casos
-- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Unidad: Número / Porcentaje
+- Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
 - Periodicidad: Anual
-- Periodo con datos: 2020-2025
+- Periodo con datos: 2020-2024
 
 ## 2210 · Enfermedades transmitidas por vector
 
@@ -252,25 +312,25 @@ Hojas de vida: 69.
 - Periodicidad: Anual
 - Periodo con datos: 2020-2025
 
-## 2212 · Indicadores de salud materno-infantil
+## 2212 · Resultados Pruebas Saber 11
 
-- Categoría: Social / Salud
-- Qué mide: Indicador derivado de la hoja 'Materno inf' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Categoría: Educación / Educación
+- Qué mide: Indicador derivado de la hoja 'PRUEBAS SABER' del archivo 'BASE DX OBS SOCIAL - EDUCACIÓN.xlsx', utilizado por la línea Educación del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Tasa / Número de casos
-- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Unidad: Número / Porcentaje
+- Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
 - Periodicidad: Anual
-- Periodo con datos: 2020-2025
+- Periodo con datos: 2020-2024
 
-## 2213 · Tasa de fecundidad
+## 2213 · infraestructura educativa del departamento
 
-- Categoría: Social / Salud
-- Qué mide: Indicador derivado de la hoja 'Fecundidad' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Categoría: Educación / Educación
+- Qué mide: Indicador derivado de la hoja 'INFRAESTRUCTURA' del archivo 'BASE DX OBS SOCIAL - EDUCACIÓN.xlsx', utilizado por la línea Educación del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Tasa / Número de casos
-- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Unidad: Número / Porcentaje
+- Fuente: Ministerio de Educación Nacional (MEN) / Secretaría de Educación de Boyacá / ICFES
 - Periodicidad: Anual
-- Periodo con datos: 2020-2025
+- Periodo con datos: 2020-2024
 
 ## 2214 · Cobertura de afiliación al SGSSS
 
@@ -332,15 +392,15 @@ Hojas de vida: 69.
 - Periodicidad: Anual
 - Periodo con datos: Por validar
 
-## 2302 · Certificados de discapacidad emitidos
+## 2302 · Ejecición de sanciones ICBF
 
-- Categoría: Social / Discapacidad
-- Qué mide: Indicador derivado de la hoja 'Certificados Discap' del archivo 'BASE DX OBS SOCIAL - LINEA DISCAPACIDAD.xlsx', utilizado por la línea Discapacidad del Observatorio Social del departamento de Boyacá.
+- Categoría: Responsabilidad Penal / Juventud
+- Qué mide: Indicador derivado de la hoja 'Ejecución Sanciones ICBF' del archivo 'BASE DX OBS SOCIAL - LINEA JUVENTUD.xlsx', utilizado por la línea Juventud del Observatorio Social del departamento de Boyacá.
 - Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
-- Unidad: Número / Porcentaje
-- Fuente: Registro de Localización y Caracterización de Personas con Discapacidad (RLCPD) – Ministerio de Salud
+- Unidad: Número / Tasa
+- Fuente: Fuentes integradas: DANE, Medicina Legal, ICBF, Secretaría de Salud, Unidad de Víctimas
 - Periodicidad: Anual
-- Periodo con datos: 2021-2025
+- Periodo con datos: Por validar
 
 ## 2303 · Enfermedades infecciosas
 
@@ -592,6 +652,26 @@ Hojas de vida: 69.
 - Periodicidad: Anual
 - Periodo con datos: 2018-2024
 
+## 2531 · Adolescentes aprehendidos de 14 a 17 años
+
+- Categoría: Juventud / Juventud
+- Qué mide: Indicador derivado de la hoja 'Adolescentes Aprendidos' del archivo 'BASE DX OBS SOCIAL - LINEA JUVENTUD.xlsx', utilizado por la línea Juventud del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Número / Tasa
+- Fuente: Fuentes integradas: DANE, Medicina Legal, ICBF, Secretaría de Salud, Unidad de Víctimas
+- Periodicidad: Anual
+- Periodo con datos: Por validar
+
+## 2533 · Ejecución de sanciones ICBF en población de 14 a 28 años
+
+- Categoría: Juventud / Responsabilidad Penal
+- Qué mide: Indicador derivado de la hoja 'Ejecución Sanciones ICBF' del archivo 'BASE DX OBS SOCIAL - RESPONSABILIDAD PENAL.xlsx', utilizado por la línea Responsabilidad Penal del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Número de casos
+- Fuente: Instituto Colombiano de Bienestar Familiar (ICBF) / Policía Nacional
+- Periodicidad: Anual
+- Periodo con datos: Por validar
+
 ## 2600 · Ejecución de sanciones ICBF
 
 - Categoría: Social / Responsabilidad Penal
@@ -691,3 +771,33 @@ Hojas de vida: 69.
 - Fuente: Instituto Nacional de Medicina Legal y Ciencias Forenses / Unidad de Víctimas / Policía Nacional
 - Periodicidad: Anual
 - Periodo con datos: Por validar
+
+## 2712 · Pobreza Multidimensional
+
+- Categoría: Familia / Familia
+- Qué mide: Indicador derivado de la hoja 'Pob Multidimensional sexo' del archivo 'BASE DX OBS SOCIAL - LINEA FAMILIA.xlsx', utilizado por la línea Familia del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Número / Porcentaje
+- Fuente: Departamento Administrativo Nacional de Estadística (DANE) – ECV
+- Periodicidad: Anual
+- Periodo con datos: 2018-2024
+
+## 2801 · Intento de suicidios
+
+- Categoría: Salud / Juventud
+- Qué mide: Indicador derivado de la hoja 'Intento Suicidios' del archivo 'BASE DX OBS SOCIAL - LINEA JUVENTUD.xlsx', utilizado por la línea Juventud del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Número / Tasa
+- Fuente: Fuentes integradas: DANE, Medicina Legal, ICBF, Secretaría de Salud, Unidad de Víctimas
+- Periodicidad: Anual
+- Periodo con datos: 2020-2025
+
+## 2914 · Mortalidad perinatal y neonatal en población indígena
+
+- Categoría: Pueblos indígenas / Salud
+- Qué mide: Indicador derivado de la hoja 'Mort Perinatal y Neonatal' del archivo 'BASE DX OBS SOCIAL - SALUD.xlsx', utilizado por la línea Salud del Observatorio Social del departamento de Boyacá.
+- Fórmula: Cálculo realizado por la entidad fuente según su metodología oficial. Para detalle ver fuentes de información.
+- Unidad: Tasa / Número de casos
+- Fuente: Ministerio de Salud y Protección Social – SISPRO / SIVIGILA / Secretaría de Salud de Boyacá
+- Periodicidad: Anual
+- Periodo con datos: 2020-2025

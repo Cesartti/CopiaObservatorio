@@ -46,14 +46,14 @@ Datos: Feminicidios · Fiscalía General de la Nación; Presuntos feminicidios �
 - Presuntos feminicidios · Policía: 32.
 - Fiscalía: feminicidios por año: 2023: 4, 2024: 8, 2025: 5, 2026: 1.
 - Policía: presuntos feminicidios por año: 2023: 4, 2024: 10, 2025: 6, 2026: 1.
-- Fiscalía: municipio de residencia (2026) — de mayor a menor (1 en total): Ventaquemada: 1.
-- Policía: municipio (2026) — de mayor a menor (1 en total): Ventaquemada: 1.
-- Fiscalía: relación con el victimario (2026) — de mayor a menor (1 en total): COMPAÑERO SENTIMENTAL: 1.
-- Policía: provincia (2026) — de mayor a menor (1 en total): Centro: 1.
-- Fiscalía: lugar de ocurrencia (2026) — de mayor a menor (1 en total): RESIDENCIA: 1.
-- Policía: arma o medio (2026) — de mayor a menor (1 en total): ARMA DE FUEGO: 1.
-- Fiscalía: ciclo de vida de la víctima (2026) — de mayor a menor (1 en total): Juventud (18 a 28 años): 1.
-- Policía: presunta modalidad (2026) — de mayor a menor (1 en total): VIOLENCIA INTRAFAMILIAR: 1.
+- Fiscalía: municipio de residencia — de mayor a menor (20 en total): Chiquinquirá: 3; Sogamoso: 3; Puerto Boyacá: 3; Tunja: 2; Toca: 2; Santana: 2.
+- Policía: municipio — de mayor a menor (20 en total): Sogamoso: 5; Puerto Boyacá: 3; Chiquinquirá: 3; Tunja: 3; Toca: 2; Santana: 2.
+- Fiscalía: relación con el victimario — de mayor a menor (8 en total): COMPAÑERO SENTIMENTAL: 19; EX COMPAÑERO SENTIMENTAL: 3; NOVIO: 2; EX NOVIO: 1; TIO: 1; CONOCIDO: 1.
+- Policía: provincia — de mayor a menor (12 en total): Centro: 8; Sugamuxi: 6; Occidente: 4; Manejo especial: 3; Ricaurte: 3; Tundama: 2.
+- Fiscalía: lugar de ocurrencia — de mayor a menor (12 en total): RESIDENCIA: 13; NO REPORTA: 5; VIA PUBLICA: 2; EN SU VEHICULO: 1; EN VIVIENDA - FINCA: 1; SECRETARIA DE GOBIERNO: 1.
+- Policía: arma o medio — de mayor a menor (3 en total): ARMA BLANCA / CORTOPUNZANTE: 18; CONTUNDENTES: 9; ARMA DE FUEGO: 5.
+- Fiscalía: ciclo de vida de la víctima — de mayor a menor (4 en total): Adultez (29 a 59 años): 20; Juventud (18 a 28 años): 7; Adolescencia (12 a 17 años): 1; Infancia (6 a 11 años): 1.
+- Policía: presunta modalidad — de mayor a menor (6 en total): VIOLENCIA INTRAFAMILIAR: 25; SIGNOS DE VIOLENCIA FÍSICA (TORTURA): 2; RIÑAS: 2; RIÑA ENTRE COMPAÑEROS PERMANENTES: 1; POR ESTABLECER: 1; VIOLENCIA SEXUAL: 1.
 
 ## Muertes violentas · Presuntos homicidios · Policía
 
