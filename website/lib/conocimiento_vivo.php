@@ -516,7 +516,7 @@ function cv_enriquecer(?PDO $pdo, array $resultados, string $pregunta, array $ex
         $resultados = array_values(array_filter($resultados, static fn ($r) => $r['frag']['id'] !== $id));
         array_unshift($resultados, ['score' => 50.0, 'frag' => [
             'id' => $id, 'grupo' => 'td:' . $p['observatorio'] . '/' . $p['cat'], 'tipo' => 'tablero', 'obs' => (string) $p['observatorio'], 'peso' => 1.0,
-            'titulo' => 'Tablero ' . $p['tablero'] . ' · ' . $p['titulo'],
+            'titulo' => $p['tablero'] . ' · ' . $p['titulo'],
             'fuente' => (string) $p['nota_fuente'],
             'corte' => substr((string) $p['actualizado'], 0, 10),
             'enlace' => 'tablero.php?obs=' . rawurlencode((string) $p['observatorio']) . '&cat=' . rawurlencode((string) $p['cat']) . '&pag=' . rawurlencode((string) $p['slug']),
