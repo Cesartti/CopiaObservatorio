@@ -14,7 +14,7 @@ $puUniversities = $puCatalog['universities'] ?? [];
 $puItems = [];
 foreach ($puCatalog['items'] ?? [] as $it) {
     $obsList = $it['obs'] ?? [];
-    if (in_array('*', $obsList, true) || in_array($slug, $obsList, true)) {
+    if (empty($it['oficial']) && (in_array('*', $obsList, true) || in_array($slug, $obsList, true))) {
         $puItems[] = $it;
     }
 }
