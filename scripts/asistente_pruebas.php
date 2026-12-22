@@ -86,6 +86,8 @@ if ($que === 'todo' || $que === 'conversacion' || $que === 'simulado') {
     $c = $pdo ? cv_cifras_pagina($pdo, 'social', 'muertes-violentas', 'feminicidios', 7, 'Ventaquemada') : null;
     if ($c) {
         $ver('con menos de 5 casos no se describe a la víctima', !preg_match('/relaci[oó]n|lugar|ciclo|edad|compa[nñ]ero|residencia|arma|modalidad/iu', $c['texto']) && str_contains($c['texto'], 'menos de 5'));
+        $s_ = cv_cifras_pagina($pdo, 'social', 'muertes-violentas', 'feminicidios', 7, 'Sogamoso');
+        $ver('si una fuente tiene menos de 5, no se describe con la otra', $s_ && !preg_match('/relaci[oó]n|lugar|ciclo|edad|arma|modalidad/iu', $s_['texto']));
     } else {
         echo "(sin tablero de feminicidios en la base: no se prueba la regla de pocos casos)\n";
     }

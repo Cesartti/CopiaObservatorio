@@ -551,6 +551,7 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
     $avisos = [];
     $pocos = false;
     $hayMunicipio = false;
+    $descriptivas = []; // líneas que dicen algo de las víctimas
     foreach ($visuales as $v) {
         if (count($lineas) >= $maxLineas) {
             break;
@@ -576,15 +577,7 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
                     }
                     continue;
                 }
-                // Con pocos casos solo se da el total y los años: nada que describa a las víctimas.
-                if ($sensible && cv_casos($d, $filas, $m) < CV_MINIMO_CASOS) {
-                    $porAno = preg_match('/^(a[nñ]o|anio|periodo|vigencia)$/iu', (string) ($v['x'] ?? '')) && empty($v['serie']);
-                    if (!empty($v['fijos']) || (($v['tipo'] ?? '') !== 'kpi' && !$porAno)) {
-                        $pocos = true;
-                        continue;
-                    }
-                    $pocos = true;
-                }
+                $pocos = $pocos || ($sensible && empty($v['fijos']) && cv_casos($d, $filas, $m) < CV_MINIMO_CASOS);
                 $sel[$colM] = [$valM];
                 $v['ignorar'] = array_values(array_diff((array) ($v['ignorar'] ?? []), [$colM]));
             }
@@ -604,6 +597,10 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
                 }
             }
             $lineas[] = '- ' . ($fijos ? '[' . implode(', ', $fijos) . '] ' : '') . $linea . '.';
+            $porAno = preg_match('/^(a[nñ]o|anio|periodo|vigencia)$/iu', (string) ($v['x'] ?? '')) && empty($v['serie']);
+            if (!empty($v['fijos']) || (($v['tipo'] ?? '') !== 'kpi' && !$porAno)) {
+                $descriptivas[count($lineas) - 1] = true;
+            }
         }
     }
 
@@ -618,7 +615,9 @@ function cv_cifras_pagina(PDO $pdo, string $obs, string $cat, string $pag, int $
             return $cache[$k] = $general ? ['texto' => $encabezado . $general['texto']] + $general : null;
         }
         if ($pocos) {
-            $avisos['pocos'] = 'Son menos de ' . CV_MINIMO_CASOS . ' casos: no se dan características de las víctimas, para que nadie pueda ser identificado.';
+            // Basta que una fuente tenga menos casos: las dos hablan de las mismas personas.
+            $lineas = array_values(array_diff_key($lineas, $descriptivas));
+            $avisos['pocos'] = 'Hay menos de ' . CV_MINIMO_CASOS . ' casos: no se dan características de las víctimas, para que nadie pueda ser identificado.';
         }
         if ($avisos) {
             $lineas = array_merge($lineas, array_map(static fn ($a) => '- ' . $a, array_values($avisos)));
