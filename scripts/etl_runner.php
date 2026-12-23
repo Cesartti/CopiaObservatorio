@@ -10,6 +10,7 @@
  *   php scripts/etl_runner.php --sin-correo    # no avisa por correo las alertas
  *   php scripts/etl_runner.php --sin-focos     # no guarda los focos de calor nuevos de FIRMS
  *   php scripts/etl_runner.php --probar-correo # solo manda un correo de prueba y termina
+ *   php scripts/etl_runner.php --solo-indicadores # solo actualiza las fichas con fuente en línea
  *
  * En las corridas generales también refresca los conjuntos de los tableros
  * de datos que vienen de una URL o del motor ETL (td_refrescar_vencidos) y
@@ -66,7 +67,7 @@ $todas = in_array('--todas', $args, true);
 $semilla = in_array('--semilla', $args, true);
 $nombres = array_values(array_filter($args, fn ($a) => !str_starts_with($a, '--')));
 
-$fuentes = $nombres ?: array_keys(etl_fuentes_codigo());
+$fuentes = in_array('--solo-indicadores', $args, true) ? [] : ($nombres ?: array_keys(etl_fuentes_codigo()));
 $falla = false;
 foreach ($fuentes as $f) {
     $forzar = $todas || $nombres !== [];
@@ -100,7 +101,7 @@ foreach ($fuentes as $f) {
 }
 // Conjuntos de los tableros de datos con origen URL o ETL (solo en corridas
 // generales: después de las fuentes, para tomar las capas recién descargadas).
-if ($nombres === [] && is_file(dirname($lib) . '/tableros.php')) {
+if ($nombres === [] && !in_array('--solo-indicadores', $args, true) && is_file(dirname($lib) . '/tableros.php')) {
     require_once dirname($lib) . '/tableros.php';
     $pdo = cms_pdo();
     if ($pdo && td_tablas_listas($pdo)) {
@@ -113,7 +114,7 @@ if ($nombres === [] && is_file(dirname($lib) . '/tableros.php')) {
 // fen_focos_historico (y el archivo SP cuando FIRMS lo publica). Solo en las
 // corridas generales; --sin-focos lo omite. La carga histórica completa es
 // otro script: scripts/fenomenos_historico.php.
-if ($nombres === [] && !in_array('--sin-focos', $args, true) && is_file(dirname($lib) . '/focos_historico.php')) {
+if ($nombres === [] && !in_array('--solo-indicadores', $args, true) && !in_array('--sin-focos', $args, true) && is_file(dirname($lib) . '/focos_historico.php')) {
     require_once dirname($lib) . '/focos_historico.php';
     try {
         $rf = fh_actualizar_diario(cms_pdo());
@@ -123,6 +124,19 @@ if ($nombres === [] && !in_array('--sin-focos', $args, true) && is_file(dirname(
         }
     } catch (Throwable $e) {
         echo date('c') . '  focos de calor (FIRMS): ERROR · ' . $e->getMessage() . "\n";
+        $falla = true;
+    }
+}
+// Fichas de indicadores con fuente en línea (lib/indicadores_auto.php): se
+// actualizan al final, con las fuentes, tableros y focos ya refrescados.
+$soloIndicadores = in_array('--solo-indicadores', $args, true);
+if (($nombres === [] || $soloIndicadores) && is_file(dirname($lib) . '/indicadores_auto.php')) {
+    require_once dirname($lib) . '/indicadores_auto.php';
+    $ri = ia_actualizar(cms_pdo());
+    foreach ($ri['lineas'] as $linea) {
+        echo date('c') . '  indicador ' . $linea . "\n";
+    }
+    if ($ri['errores'] > 0) {
         $falla = true;
     }
 }

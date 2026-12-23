@@ -84,3 +84,6 @@ website/data/tableros/semilla/social.json.php
 website/data/tableros/semilla/genero.json.php
 website/data/tableros/semilla/datasets/soc_*
 website/data/tableros/semilla/datasets/gen_*
+
+# Cifras actualizadas en el servidor (lib/indicadores_auto.php)
+website/data/indicadores_auto/

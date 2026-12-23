@@ -26,7 +26,8 @@ if (!inf_id_visible((string) $id)) {
     http_response_code(404);
     exit;
 }
-$ruta = __DIR__ . '/indicador/' . $id . '/' . $n . '.csv';
+require_once __DIR__ . '/lib/indicadores_auto.php';
+$ruta = ia_csv((string) $id, (int) $n); // la cifra actualizada, si la hay
 if (!is_file($ruta)) {
     http_response_code(404);
     exit('Archivo no encontrado.');

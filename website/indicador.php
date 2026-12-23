@@ -1,5 +1,6 @@
 <?php
 require_once 'functions.php';
+require_once __DIR__ . '/lib/indicadores_auto.php';
 
 $title = 'Observatorio';
 $error = null;
@@ -208,8 +209,9 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
                 unset($jsInfo['fuentes'], $jsInfo['fuente']);
                 echo 'info.push(' . json_encode($jsInfo) . ');';
             }
-            if (file_exists('indicador/' . $id . '/' . $ci . '.csv')) {
-                $csvArr = array_map('str_getcsv', file('indicador/' . $id . '/' . $ci . '.csv'));
+            $csvRuta = ia_csv((string) $id, $ci);
+            if (file_exists($csvRuta)) {
+                $csvArr = array_map('str_getcsv', file($csvRuta));
                 // Las celdas vacías (series sin dato en un año) deben viajar como null:
                 // Google Charts rompe la columna si recibe "" donde espera un número.
                 foreach ($csvArr as $ri => $row) {
@@ -274,6 +276,9 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
             <?php endif; ?>
             <span class="meta-pill"><i class="fa-solid fa-hashtag"></i> ID: <?= htmlspecialchars($id) ?></span>
             <span class="meta-pill"><i class="fa-solid fa-chart-area"></i> <?= count($indicador['charts']) ?> visualizaciones</span>
+            <?php if ($auto = ia_estado((string) $id)): ?>
+                <span class="meta-pill" title="Se actualiza solo desde <?= htmlspecialchars($auto['fuente']) ?>"><i class="fa-solid fa-rotate"></i> Actualizado <?= htmlspecialchars(date('d/m/Y', strtotime((string) $auto['corte']))) ?> · <?= htmlspecialchars($auto['fuente']) ?></span>
+            <?php endif; ?>
             <?php if (!empty($indicador['ficha'])): ?>
                 <a class="meta-pill" href="<?= htmlspecialchars($indicador['ficha']) ?>" target="_blank" rel="noopener" style="text-decoration:none"><i class="fa-solid fa-file-pdf"></i> Descargar ficha (PDF)</a>
             <?php endif; ?>
