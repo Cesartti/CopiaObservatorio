@@ -640,9 +640,22 @@ def como_texto(filas):
 
 
 def borrar_graficas(carpeta):
+    """Quita las gráficas anteriores y devuelve cuántas había."""
+    antes = 0
     for n in os.listdir(carpeta):
+        m = re.fullmatch(r'(\d+)\.csv', n)
+        if m:
+            antes = max(antes, int(m.group(1)))
         if re.fullmatch(r'\d+\.(csv|info)|display\.js', n):
             os.remove(os.path.join(carpeta, n))
+    return antes
+
+
+def tapar(carpeta, desde, hasta):
+    """El despliegue no borra archivos: un CSV que sobra se sobrescribe vacío."""
+    for n in range(desde, hasta + 1):
+        with io.open(os.path.join(carpeta, '%d.csv' % n), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('Año,Valor\n')
 
 
 def escribir(cod, pagina, motivo=None):
@@ -654,9 +667,13 @@ def escribir(cod, pagina, motivo=None):
         info['Descripción'] = (pagina.definicion + ' ' + pagina.aviso).strip()
     with io.open(os.path.join(carpeta, 'indicador.info'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(''.join('%s:%s\n' % kv for kv in info.items()))
-    borrar_graficas(carpeta)
+    antes = borrar_graficas(carpeta)
     if motivo:
+        tapar(carpeta, 1, antes)
+        with io.open(os.path.join(carpeta, 'display.js'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('// sin-graficas\n')
         return
+    tapar(carpeta, len(pagina.graficas) + 1, antes)
     clases = []
     for n, g in enumerate(pagina.graficas, 1):
         with io.open(os.path.join(carpeta, '%d.csv' % n), 'w', encoding='utf-8', newline='') as f:

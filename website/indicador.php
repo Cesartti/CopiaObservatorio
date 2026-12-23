@@ -64,6 +64,9 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
             return null;
         }
         $js = (string) @file_get_contents($path);
+        if (strpos($js, '// sin-graficas') !== false) {
+            return 0; // en revisión: los N.info viejos siguen en el servidor
+        }
         if (preg_match_all('/class\s+Chart(\d+)\s+extends/i', $js, $m)) {
             return count(array_unique($m[1]));
         }
