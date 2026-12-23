@@ -224,7 +224,7 @@ def promedio_municipal(nombre, columna, definicion, filtros=(), niveles='NIVEL')
     acum = collections.defaultdict(list)
     for f in hoja('E', nombre):
         a, v = anio(f, 'AÑO'), col(f, columna)
-        if (a in ANIOS and isinstance(v, (int, float)) and norma(col(f, 'MUNICIPIO')) != 'boyaca'
+        if (a in ANIOS and isinstance(v, (int, float))
                 and all(x(f) for x in filtros)):
             acum[(a, str(col(f, niveles)).strip().capitalize())].append(float(v))
     anios = sorted({a for a, _ in acum})
@@ -374,8 +374,54 @@ CONFLICTO = ('Víctimas registradas en Boyacá según el año en que declararon;
              'en otro año o departamento.')
 
 
+# ------------------------------------- confirmadas por el equipo (dic 2026)
+
+def muertes_maternas(anuales, total, definicion):
+    """Cifras de Salud entregadas por el equipo, ya con la regla de menos de 5 (el repositorio es público)."""
+    p = Pagina(definicion, 'Las cifras de 1 a 4 casos no se publican.')
+    p.grafica('Table', 'Boyacá por año', [['Periodo', 'Muertes']]
+              + [['Año %d' % (2020 + i), v] for i, v in enumerate(anuales[:-1])]
+              + [['Enero a junio de 2026', anuales[-1]], ['Total 2020 a 2025', total]], 'Muertes', 'Periodo')
+    return p
+
+
+def tasa_publicada(nombre, series, definicion):
+    """Tasas que publican las secretarías de educación: promedio simple de los municipios.
+    No se suman grupos ni se publica por municipio."""
+    filas = hoja('E', nombre)
+    anios = sorted({a for a in (anio(f, 'AÑO') for f in filas) if a in ANIOS})
+
+    def media(a, columna, tipo):
+        v = [float(col(f, columna)) for f in filas if anio(f, 'AÑO') == a
+             and (tipo is None or norma(col(f, 'TIPO COBERTURA')) == tipo)
+             and isinstance(col(f, columna), (int, float))]
+        return round(100 * sum(v) / len(v), 2) if v else ''
+
+    p = Pagina(definicion, 'Cada año es el promedio simple de las tasas municipales; como no se tiene el '
+                           'denominador, no es la tasa departamental oficial.')
+    p.grafica('LineChart', 'Promedio de los municipios',
+              [['Año'] + [t for t, _, _ in series]]
+              + [[a] + [media(a, c, tipo) for _, c, tipo in series] for a in anios], 'Porcentaje')
+    return p
+
+
 def fichas():
     f = {}
+    m5 = 'Menos de 5'
+    f[2136] = lambda: muertes_maternas(['5 casos', m5, '6 casos', m5, m5, m5, m5], '24 casos',
+                                       'Muertes maternas en Boyacá según la Secretaría de Salud.')
+    f[2530] = lambda: muertes_maternas([m5, m5, m5, m5, m5, m5, '0 casos'], '12 casos',
+                                       'Muertes maternas de mujeres de 14 a 28 años según la Secretaría de Salud.')
+    cet, ret = 'COBERTURA ETNIA DISCAP', 'REPITENCIA DISC ETN'
+    for cod, tipo in ((2203, 'neta'), (2204, 'bruta')):
+        f[cod] = lambda t=tipo: tasa_publicada(cet, [('Con discapacidad', 'DISCAPACIDAD', t), ('Grupos étnicos', 'ETNIA', t)],
+                                               'Tasa de cobertura %s publicada por las secretarías de educación, por discapacidad y grupo étnico.' % t)
+    f[2602] = lambda: tasa_publicada(cet, [('Cobertura neta', 'DISCAPACIDAD', 'neta'), ('Cobertura bruta', 'DISCAPACIDAD', 'bruta')],
+                                     'Tasa de cobertura de la población con discapacidad publicada por las secretarías de educación.')
+    f[2210] = lambda: tasa_publicada(ret, [('Con discapacidad', 'DISCAPACIDAD', None), ('Grupos étnicos', 'ETNIA', None)],
+                                     'Tasa de repitencia publicada por las secretarías de educación, por discapacidad y grupo étnico.')
+    f[2603] = lambda: tasa_publicada(ret, [('Con discapacidad', 'DISCAPACIDAD', None)],
+                                     'Tasa de repitencia de la población con discapacidad publicada por las secretarías de educación.')
     ml = 'MEDICINA LEGAL MUERTES'
     muertes = [(2002, 2503, 'ACCIDENTE DE TRANSPORTE', 'ACCIDENTE DE TRANSPORTE', 'Muertes por accidente de transporte'),
                (2003, 2502, 'PRESUNTOS HOMICIDIOS', 'HOMICIDIO', 'Presuntos homicidios'),
@@ -602,15 +648,7 @@ def aprehendidos():
 
 
 # Fichas sin una forma clara de calcularlas con lo que hay en los libros.
-EN_REVISION = {
-    2136: 'El libro del equipo no tiene una hoja de mortalidad materna (la que se usaba es de morbilidad extrema).',
-    2530: 'El libro del equipo no tiene una hoja de mortalidad materna (la que se usaba es de morbilidad extrema).',
-    2203: 'La hoja no explica qué miden sus valores por discapacidad y etnia.',
-    2204: 'La hoja no explica qué miden sus valores por discapacidad y etnia.',
-    2602: 'La hoja no explica qué miden sus valores por discapacidad y etnia.',
-    2210: 'La hoja no explica qué miden sus valores por discapacidad y etnia.',
-    2603: 'La hoja no explica qué miden sus valores por discapacidad y etnia.',
-}
+EN_REVISION = {}
 
 
 # ------------------------------------------------------------------ escritura
@@ -661,6 +699,8 @@ def tapar(carpeta, desde, hasta):
 def escribir(cod, pagina, motivo=None):
     carpeta = os.path.join(IND, str(cod))
     info = leer_info(cod)
+    if cod in (2136, 2530):
+        info['Fuentes'] = 'Secretaría de Salud Departamental'
     if motivo:
         info['Descripción'] = 'En revisión: la cifra publicada antes estaba mal calculada. ' + motivo
     else:
@@ -689,6 +729,8 @@ def escribir(cod, pagina, motivo=None):
 
 
 NOTAS = {
+    2204: 'En 2022 la base repite el mismo valor para mujeres y hombres; está por confirmar.',
+    2602: 'En la cobertura bruta de 2022 la base repite el mismo valor para mujeres y hombres; está por confirmar.',
     2109: 'La base trae muy pocos registros de 2022: ese año parece incompleto.',
     2522: 'La base trae muy pocos registros de 2022: ese año parece incompleto.',
     2902: 'La base trae muy pocos registros de 2022: ese año parece incompleto.',
