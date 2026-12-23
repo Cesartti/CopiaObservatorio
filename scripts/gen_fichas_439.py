@@ -7,7 +7,10 @@ migración.
 No toca carpetas que ya existan.
 
 Uso:
-    python scripts/gen_fichas_439.py <Indicadores_Red_conciliacion_439.xlsx>
+    python scripts/gen_fichas_439.py <Indicadores_Red_conciliacion_439.xlsx> [carpeta database/seeds]
+
+Con la carpeta de semillas se agregan las cifras que el Excel no tiene
+(hojas de la Policía, MinDefensa y Sivigila de los libros del equipo).
 """
 import collections
 import csv
@@ -54,6 +57,53 @@ POLICIA = {
     'Violencia intrafamiliar reportados a Policía nacional':
         ('Violencia intrafamiliar reportada a la Policía Nacional', 'casos de violencia intrafamiliar'),
 }
+# Cifras que están en los libros del equipo y no en el Excel de conciliación.
+# código: (libro, hoja, columna de filtro, valor del filtro)
+# La extorsión (2097) no entra: el libro del equipo y datos.gov.co no coinciden.
+DEL_EQUIPO = {
+    '2096': ('BASE DX OBS SOCIAL - VIOLENCIA.xlsx', 'AMENAZAS_POLICIA', None, None),
+    '2098': ('BASE DX OBS SOCIAL - VIOLENCIA.xlsx', 'SECUESTRO_MINDEFENSA', None, None),
+    '2099': ('BASE DX OBS SOCIAL - VIOLENCIA.xlsx', 'DELITO SEXUAL_POLICIA', None, None),
+    '2082': ('BASE DX OBS SOCIAL - LINEA DISCAPACIDAD.xlsx', 'Enf infecciosas', 'Tipo', 'Varicela'),
+}
+# nombre en la matriz: (título, categoría, subcategoría, fuente, definición)
+FICHAS_EQUIPO = {
+    'Amenzas Policía Nacional': ('Amenazas reportadas a la Policía Nacional', 'Violencia', 'Registros policiales',
+        'Policía Nacional', 'Número de amenazas en Boyacá según los registros de la Policía Nacional. '
+        'La base del equipo llega a marzo de 2026.'),
+    'Secuestros Policía Nacional': ('Secuestros registrados', 'Violencia', 'Registros policiales',
+        'Ministerio de Defensa Nacional', 'Número de secuestros extorsivos y simples en Boyacá según el Ministerio de Defensa.'),
+    'Presunto delito sexual reportado a Policía Nacional': (
+        'Presuntos delitos sexuales reportados a la Policía Nacional', 'Violencia', 'Registros policiales',
+        'Policía Nacional', 'Número de presuntos delitos sexuales en Boyacá según los registros de la Policía Nacional. '
+        'No se suma con las cifras de Fiscalía o Medicina Legal. 2026 es parcial.'),
+    'Varicela en población con discapacidad': ('Varicela en población con discapacidad', 'Salud', 'Enfermedades infecciosas',
+        'Sivigila · Secretaría de Salud de Boyacá', 'Casos de varicela notificados en personas con discapacidad.'),
+}
+
+
+def del_equipo(semillas):
+    """Filas por año, de todo el departamento, con las cifras menores de 5 reservadas."""
+    salida, libros = {}, {}
+    for codigo, (libro, hoja, col, valor) in DEL_EQUIPO.items():
+        if libro not in libros:
+            libros[libro] = openpyxl.load_workbook(os.path.join(semillas, libro), read_only=True, data_only=True)
+        filas = list(libros[libro][hoja].iter_rows(values_only=True))
+        cab = [str(x).strip().upper() for x in filas[0]]
+        anio = cab.index('AÑO')
+        cant = cab.index('CANTIDAD') if 'CANTIDAD' in cab else None
+        suma = collections.Counter()
+        for f in filas[1:]:
+            if not any(f) or not f[anio] or (col and f[cab.index(col.upper())] != valor):
+                continue
+            suma[int(f[anio])] += int(f[cant] or 0) if cant is not None else 1
+        salida[int(codigo)] = [{
+            'anio': a, 'nivel': 'Departamento', 'dane': '15', 'territorio': 'Boyacá', 'desag': '', 'vdesag': '',
+            'valor': v if v >= 5 else None, 'unidad': 'casos', 'estado': '' if v >= 5 else 'Reservado',
+            'nota': 'Año en curso: cifra parcial' if a >= 2026 else ''} for a, v in sorted(suma.items())]
+    return salida
+
+
 # nombre en la matriz: (título corregido, categoría, subcategoría, definición)
 ECONOMIA = {
     'Índice departamental de competitividad (IDC)': (
@@ -405,6 +455,8 @@ def main():
     for r in list(libro['Datos nuevos'].iter_rows(values_only=True))[1:]:
         datos[r[0]].append({'anio': r[1], 'nivel': r[3], 'dane': r[4], 'territorio': r[5], 'desag': r[6] or '',
                             'vdesag': r[7] or '', 'valor': r[10], 'unidad': r[11], 'estado': r[14], 'nota': r[15] or ''})
+    if len(sys.argv) > 2:
+        datos.update(del_equipo(sys.argv[2]))
     creadas, saltadas, hoja = [], [], []
     for r in list(libro['Por crear'].iter_rows(values_only=True))[1:]:
         codigo, obs, nombre, grupo, fuente = r[:5]
@@ -416,7 +468,10 @@ def main():
         if os.path.exists(carpeta):
             saltadas.append((codigo, nombre, 'la carpeta ya existe'))
             continue
-        titulo, categoria, sub, definicion = ficha_de(nombre, grupo)
+        if nombre in FICHAS_EQUIPO:
+            titulo, categoria, sub, fuente, definicion = FICHAS_EQUIPO[nombre]
+        else:
+            titulo, categoria, sub, definicion = ficha_de(nombre, grupo)
         unidad = filas[0]['unidad']
         avisos = []
         if any(f['estado'] == 'Reservado' for f in filas):
@@ -449,9 +504,14 @@ def main():
                 'geographic_breakdown, definition, calculation_formula, periodicity, baseline_date, delivery_form, '
                 'source, source_link, actors, responsible_entity, observations, availability_status, content_status')
     if hoja:
-        with io.open(MIGRACION, 'w', encoding='utf-8', newline='\n') as f:
-            f.write('-- 051: hoja de vida de los indicadores creados para completar la lista de 439.\n'
-                    '-- INSERT IGNORE: no pisa lo que se edite después en el CMS.\n\nSET NAMES utf8mb4;\n\n')
+        # una migración ya publicada no se reescribe
+        destino, n = MIGRACION, 51
+        while os.path.exists(destino):
+            n += 1
+            destino = MIGRACION.replace('051_', '%03d_' % n)
+        with io.open(destino, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('-- %03d: hoja de vida de los indicadores creados para completar la lista de 439.\n'
+                    '-- INSERT IGNORE: no pisa lo que se edite después en el CMS.\n\nSET NAMES utf8mb4;\n\n' % n)
             for h in hoja:
                 f.write('INSERT IGNORE INTO indicators (%s) VALUES (%s);\n'
                         % (columnas, ', '.join(str(v) if isinstance(v, int) else sql(v) for v in h)))
