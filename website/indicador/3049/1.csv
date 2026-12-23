@@ -1,0 +1,590 @@
+geo,Municipio,Año,Emergencias
+15001,Tunja,2019,7
+15001,Tunja,2020,21
+15001,Tunja,2021,38
+15001,Tunja,2022,38
+15001,Tunja,2023,3
+15001,Tunja,2024,26
+15001,Tunja,2025,4
+15022,Almeida,2019,4
+15022,Almeida,2020,5
+15022,Almeida,2021,6
+15022,Almeida,2022,2
+15022,Almeida,2023,2
+15022,Almeida,2024,6
+15047,Aquitania,2019,5
+15047,Aquitania,2020,21
+15047,Aquitania,2021,18
+15047,Aquitania,2022,10
+15047,Aquitania,2023,4
+15047,Aquitania,2024,18
+15047,Aquitania,2025,2
+15051,Arcabuco,2019,3
+15051,Arcabuco,2020,3
+15051,Arcabuco,2023,2
+15051,Arcabuco,2024,1
+15051,Arcabuco,2025,1
+15087,Belén,2019,2
+15087,Belén,2020,4
+15087,Belén,2021,3
+15087,Belén,2024,1
+15087,Belén,2025,1
+15090,Berbeo,2020,2
+15090,Berbeo,2021,1
+15092,Betéitiva,2022,4
+15092,Betéitiva,2023,2
+15092,Betéitiva,2024,6
+15092,Betéitiva,2025,1
+15097,Boavita,2019,3
+15097,Boavita,2020,7
+15097,Boavita,2022,5
+15097,Boavita,2023,3
+15097,Boavita,2024,3
+15104,Boyacá,2019,1
+15104,Boyacá,2020,3
+15104,Boyacá,2021,3
+15104,Boyacá,2022,4
+15104,Boyacá,2023,2
+15104,Boyacá,2024,6
+15106,Briceño,2022,3
+15106,Briceño,2023,1
+15109,Buenavista,2021,3
+15109,Buenavista,2022,3
+15109,Buenavista,2024,2
+15114,Busbanzá,2024,1
+15131,Caldas,2019,1
+15131,Caldas,2020,2
+15131,Caldas,2021,4
+15131,Caldas,2022,1
+15131,Caldas,2024,1
+15135,Campohermoso,2019,2
+15135,Campohermoso,2022,4
+15162,Cerinza,2019,1
+15162,Cerinza,2024,2
+15172,Chinavita,2020,7
+15172,Chinavita,2021,3
+15172,Chinavita,2022,4
+15172,Chinavita,2023,1
+15172,Chinavita,2024,5
+15172,Chinavita,2025,1
+15176,Chiquinquirá,2020,6
+15176,Chiquinquirá,2021,4
+15176,Chiquinquirá,2022,6
+15176,Chiquinquirá,2024,6
+15176,Chiquinquirá,2025,1
+15180,Chiscas,2019,3
+15180,Chiscas,2020,1
+15180,Chiscas,2023,1
+15180,Chiscas,2024,2
+15180,Chiscas,2025,1
+15183,Chita,2019,1
+15183,Chita,2020,12
+15183,Chita,2021,4
+15183,Chita,2022,5
+15183,Chita,2024,4
+15183,Chita,2025,1
+15185,Chitaraque,2021,1
+15185,Chitaraque,2022,2
+15187,Chivatá,2019,3
+15187,Chivatá,2020,4
+15187,Chivatá,2021,5
+15187,Chivatá,2022,1
+15187,Chivatá,2024,5
+15189,Ciénega,2019,1
+15189,Ciénega,2020,4
+15189,Ciénega,2022,2
+15189,Ciénega,2024,1
+15189,Ciénega,2025,1
+15204,Combita,2019,3
+15204,Combita,2023,1
+15204,Combita,2024,9
+15212,Coper,2020,1
+15212,Coper,2021,2
+15212,Coper,2022,3
+15212,Coper,2025,1
+15215,Corrales,2019,1
+15215,Corrales,2023,1
+15215,Corrales,2024,4
+15215,Corrales,2025,3
+15218,Covarachia,2020,3
+15218,Covarachia,2022,2
+15218,Covarachia,2024,3
+15223,Cubará,2020,2
+15223,Cubará,2021,2
+15223,Cubará,2023,1
+15223,Cubará,2024,4
+15224,Cucaita,2019,1
+15224,Cucaita,2020,1
+15224,Cucaita,2021,45
+15224,Cucaita,2024,3
+15226,Cuìtiva,2020,7
+15226,Cuìtiva,2021,5
+15226,Cuìtiva,2022,4
+15226,Cuìtiva,2023,2
+15226,Cuìtiva,2024,3
+15232,Chíquiza,2019,3
+15232,Chíquiza,2020,3
+15232,Chíquiza,2022,2
+15232,Chíquiza,2023,2
+15232,Chíquiza,2024,10
+15232,Chíquiza,2025,3
+15236,Chivor,2019,2
+15236,Chivor,2020,2
+15236,Chivor,2021,2
+15236,Chivor,2022,1
+15236,Chivor,2023,1
+15236,Chivor,2024,3
+15238,Duitama,2019,3
+15238,Duitama,2020,16
+15238,Duitama,2021,70
+15238,Duitama,2022,29
+15238,Duitama,2023,4
+15238,Duitama,2024,9
+15238,Duitama,2025,6
+15244,El Cocuy,2022,5
+15244,El Cocuy,2025,1
+15248,El Espino,2019,1
+15248,El Espino,2020,4
+15248,El Espino,2021,1
+15248,El Espino,2022,7
+15248,El Espino,2023,2
+15248,El Espino,2024,7
+15248,El Espino,2025,1
+15272,Firavitoba,2019,2
+15272,Firavitoba,2020,8
+15272,Firavitoba,2021,406
+15272,Firavitoba,2022,9
+15272,Firavitoba,2023,1
+15272,Firavitoba,2024,8
+15272,Firavitoba,2025,2
+15276,Floresta,2019,1
+15276,Floresta,2020,4
+15276,Floresta,2021,60
+15276,Floresta,2022,1
+15276,Floresta,2023,2
+15276,Floresta,2024,2
+15293,Gachantivá,2024,2
+15296,Gameza,2019,4
+15296,Gameza,2020,6
+15296,Gameza,2022,2
+15296,Gameza,2023,4
+15296,Gameza,2024,1
+15299,Garagoa,2019,2
+15299,Garagoa,2020,2
+15299,Garagoa,2021,1
+15299,Garagoa,2022,2
+15299,Garagoa,2023,2
+15299,Garagoa,2024,6
+15317,Guacamayas,2019,1
+15317,Guacamayas,2020,5
+15317,Guacamayas,2021,3
+15317,Guacamayas,2022,1
+15322,Guateque,2019,12
+15322,Guateque,2020,8
+15322,Guateque,2021,13
+15322,Guateque,2022,8
+15322,Guateque,2023,6
+15322,Guateque,2024,6
+15325,Guayatá,2020,9
+15325,Guayatá,2023,1
+15325,Guayatá,2024,5
+15332,Güicán,2019,4
+15332,Güicán,2023,1
+15332,Güicán,2024,3
+15332,Güicán,2025,2
+15362,Iza,2020,6
+15362,Iza,2021,8
+15362,Iza,2022,2
+15362,Iza,2023,2
+15362,Iza,2024,3
+15367,Jenesano,2019,9
+15367,Jenesano,2020,4
+15367,Jenesano,2022,5
+15367,Jenesano,2023,6
+15367,Jenesano,2024,6
+15368,Jericó,2019,2
+15368,Jericó,2020,9
+15368,Jericó,2021,3
+15368,Jericó,2024,1
+15368,Jericó,2025,3
+15377,Labranza Grande,2019,3
+15377,Labranza Grande,2020,6
+15377,Labranza Grande,2021,5
+15377,Labranza Grande,2022,1
+15377,Labranza Grande,2023,3
+15377,Labranza Grande,2024,6
+15377,Labranza Grande,2025,2
+15380,La Capilla,2024,2
+15401,La Victoria,2021,1
+15401,La Victoria,2022,3
+15401,La Victoria,2023,1
+15401,La Victoria,2024,1
+15403,La Uvita,2020,2
+15403,La Uvita,2024,2
+15407,Villa De Leyva,2019,3
+15407,Villa De Leyva,2021,3
+15407,Villa De Leyva,2022,1
+15407,Villa De Leyva,2023,3
+15407,Villa De Leyva,2024,6
+15425,Macanal,2019,1
+15425,Macanal,2020,4
+15425,Macanal,2021,5
+15425,Macanal,2022,2
+15425,Macanal,2023,1
+15425,Macanal,2024,4
+15442,Maripí,2021,3
+15442,Maripí,2022,7
+15442,Maripí,2024,1
+15442,Maripí,2025,1
+15455,Miraflores,2019,2
+15455,Miraflores,2021,1
+15455,Miraflores,2022,1
+15455,Miraflores,2024,2
+15464,Mongua,2020,12
+15464,Mongua,2021,2
+15464,Mongua,2022,4
+15464,Mongua,2023,1
+15464,Mongua,2024,1
+15466,Monguì,2019,1
+15466,Monguì,2020,5
+15466,Monguì,2021,2
+15466,Monguì,2022,1
+15466,Monguì,2023,1
+15466,Monguì,2024,2
+15469,Moniquira,2019,1
+15469,Moniquira,2020,8
+15469,Moniquira,2022,1
+15469,Moniquira,2023,1
+15469,Moniquira,2024,15
+15469,Moniquira,2025,2
+15476,Motavita,2019,2
+15476,Motavita,2020,4
+15476,Motavita,2024,4
+15480,Muzo,2021,3
+15480,Muzo,2022,8
+15480,Muzo,2023,2
+15480,Muzo,2024,5
+15480,Muzo,2025,4
+15491,Nobsa,2021,2
+15491,Nobsa,2022,8
+15491,Nobsa,2023,1
+15491,Nobsa,2024,2
+15491,Nobsa,2025,6
+15494,Nuevo Colón,2019,3
+15494,Nuevo Colón,2020,2
+15494,Nuevo Colón,2022,7
+15494,Nuevo Colón,2023,5
+15494,Nuevo Colón,2024,9
+15494,Nuevo Colón,2025,3
+15500,Oicata,2020,4
+15500,Oicata,2021,2
+15500,Oicata,2024,3
+15507,Otanche,2019,4
+15507,Otanche,2020,2
+15507,Otanche,2021,6
+15507,Otanche,2022,2
+15507,Otanche,2023,1
+15507,Otanche,2024,3
+15511,Pachavita,2024,1
+15514,Páez,2019,2
+15514,Páez,2020,2
+15514,Páez,2022,2
+15514,Páez,2023,2
+15514,Páez,2025,1
+15516,Paipa,2019,4
+15516,Paipa,2020,14
+15516,Paipa,2021,3
+15516,Paipa,2022,4
+15516,Paipa,2023,6
+15516,Paipa,2024,13
+15518,Pajarito,2021,4
+15518,Pajarito,2022,3
+15518,Pajarito,2023,4
+15518,Pajarito,2024,3
+15522,Panqueba,2019,1
+15522,Panqueba,2020,3
+15522,Panqueba,2021,2
+15522,Panqueba,2022,1
+15522,Panqueba,2024,4
+15531,Pauna,2019,2
+15531,Pauna,2020,2
+15531,Pauna,2022,5
+15531,Pauna,2023,1
+15531,Pauna,2024,6
+15533,Paya,2019,3
+15533,Paya,2023,2
+15533,Paya,2024,1
+15533,Paya,2025,4
+15537,Paz De Río,2019,1
+15537,Paz De Río,2020,6
+15537,Paz De Río,2022,2
+15537,Paz De Río,2023,3
+15537,Paz De Río,2024,6
+15537,Paz De Río,2025,1
+15542,Pesca,2019,2
+15542,Pesca,2020,19
+15542,Pesca,2021,6
+15542,Pesca,2022,5
+15542,Pesca,2023,3
+15542,Pesca,2024,22
+15542,Pesca,2025,11
+15550,Pisba,2019,1
+15550,Pisba,2021,1
+15550,Pisba,2022,2
+15550,Pisba,2023,1
+15550,Pisba,2025,2
+15572,Puerto Boyacá,2019,4
+15572,Puerto Boyacá,2020,8
+15572,Puerto Boyacá,2021,6
+15572,Puerto Boyacá,2022,15
+15572,Puerto Boyacá,2023,9
+15572,Puerto Boyacá,2024,5
+15572,Puerto Boyacá,2025,2
+15580,Quípama,2020,2
+15580,Quípama,2021,7
+15580,Quípama,2022,8
+15580,Quípama,2023,1
+15580,Quípama,2024,2
+15580,Quípama,2025,1
+15599,Ramiriquí,2019,2
+15599,Ramiriquí,2020,2
+15599,Ramiriquí,2022,2
+15599,Ramiriquí,2023,1
+15599,Ramiriquí,2024,7
+15599,Ramiriquí,2025,2
+15600,Ráquira,2019,2
+15600,Ráquira,2020,4
+15600,Ráquira,2021,2
+15600,Ráquira,2022,10
+15600,Ráquira,2023,7
+15600,Ráquira,2024,5
+15600,Ráquira,2025,4
+15621,Rondón,2020,1
+15621,Rondón,2021,2
+15621,Rondón,2023,1
+15621,Rondón,2024,2
+15621,Rondón,2025,1
+15632,Saboyá,2020,4
+15632,Saboyá,2021,1
+15632,Saboyá,2022,2
+15632,Saboyá,2023,4
+15632,Saboyá,2024,10
+15638,Sáchica,2024,3
+15638,Sáchica,2025,3
+15646,Samacá,2019,3
+15646,Samacá,2020,14
+15646,Samacá,2021,54
+15646,Samacá,2022,2
+15646,Samacá,2023,2
+15646,Samacá,2024,8
+15646,Samacá,2025,4
+15660,San Eduardo,2020,4
+15660,San Eduardo,2021,1
+15660,San Eduardo,2023,1
+15664,San José De Pare,2020,4
+15664,San José De Pare,2023,2
+15664,San José De Pare,2024,1
+15664,San José De Pare,2025,1
+15667,San Luis De Gaceno,2022,2
+15667,San Luis De Gaceno,2023,1
+15667,San Luis De Gaceno,2024,1
+15667,San Luis De Gaceno,2025,1
+15673,San Mateo,2019,1
+15673,San Mateo,2020,6
+15673,San Mateo,2021,1
+15673,San Mateo,2022,3
+15673,San Mateo,2023,3
+15673,San Mateo,2024,3
+15673,San Mateo,2025,1
+15676,San Miguel De Sema,2020,2
+15676,San Miguel De Sema,2021,3
+15676,San Miguel De Sema,2022,2
+15676,San Miguel De Sema,2023,1
+15676,San Miguel De Sema,2024,5
+15681,San Pablo De Borbur,2020,4
+15681,San Pablo De Borbur,2021,4
+15681,San Pablo De Borbur,2022,1
+15681,San Pablo De Borbur,2023,1
+15681,San Pablo De Borbur,2024,2
+15681,San Pablo De Borbur,2025,3
+15686,Santana,2020,2
+15686,Santana,2021,2
+15686,Santana,2023,1
+15686,Santana,2024,1
+15690,Santa María,2019,2
+15690,Santa María,2020,4
+15690,Santa María,2021,1
+15690,Santa María,2022,8
+15690,Santa María,2023,2
+15690,Santa María,2024,1
+15690,Santa María,2025,2
+15693,Santa Rosa De Viterbo,2021,80
+15693,Santa Rosa De Viterbo,2022,2
+15693,Santa Rosa De Viterbo,2024,2
+15696,Santa Sofía,2019,2
+15696,Santa Sofía,2020,1
+15696,Santa Sofía,2022,1
+15696,Santa Sofía,2023,1
+15696,Santa Sofía,2024,7
+15720,Sativanorte,2019,1
+15720,Sativanorte,2020,6
+15720,Sativanorte,2021,2
+15720,Sativanorte,2022,6
+15720,Sativanorte,2023,3
+15720,Sativanorte,2024,1
+15720,Sativanorte,2025,1
+15723,Sativasur,2019,1
+15723,Sativasur,2020,2
+15723,Sativasur,2022,3
+15723,Sativasur,2023,1
+15723,Sativasur,2025,1
+15740,Siachoque,2020,5
+15740,Siachoque,2023,1
+15740,Siachoque,2024,1
+15753,Soatá,2019,3
+15753,Soatá,2020,3
+15753,Soatá,2021,2
+15753,Soatá,2023,1
+15753,Soatá,2024,2
+15755,Socotá,2019,2
+15755,Socotá,2020,8
+15755,Socotá,2022,3
+15755,Socotá,2023,1
+15755,Socotá,2024,3
+15755,Socotá,2025,2
+15757,Socha,2019,1
+15757,Socha,2020,3
+15757,Socha,2022,1
+15757,Socha,2023,2
+15757,Socha,2024,7
+15757,Socha,2025,1
+15759,Sogamoso,2019,1
+15759,Sogamoso,2020,16
+15759,Sogamoso,2021,14
+15759,Sogamoso,2022,15
+15759,Sogamoso,2023,2
+15759,Sogamoso,2024,35
+15759,Sogamoso,2025,3
+15761,Somondoco,2019,2
+15761,Somondoco,2020,8
+15761,Somondoco,2023,5
+15761,Somondoco,2024,3
+15762,Sora,2020,2
+15762,Sora,2021,3
+15762,Sora,2024,3
+15763,Sotaquirá,2019,3
+15763,Sotaquirá,2020,10
+15763,Sotaquirá,2021,104
+15763,Sotaquirá,2022,4
+15763,Sotaquirá,2023,3
+15763,Sotaquirá,2024,9
+15763,Sotaquirá,2025,1
+15764,Soracá,2019,1
+15764,Soracá,2022,2
+15764,Soracá,2024,3
+15774,Susacón,2019,1
+15774,Susacón,2020,2
+15774,Susacón,2021,2
+15774,Susacón,2022,2
+15774,Susacón,2023,1
+15774,Susacón,2024,3
+15776,Sutamarchàn,2020,4
+15776,Sutamarchàn,2022,5
+15776,Sutamarchàn,2023,2
+15776,Sutamarchàn,2024,6
+15778,Sutatenza,2019,6
+15778,Sutatenza,2020,11
+15778,Sutatenza,2021,5
+15778,Sutatenza,2022,1
+15778,Sutatenza,2023,2
+15778,Sutatenza,2024,7
+15790,Tasco,2019,1
+15790,Tasco,2020,5
+15790,Tasco,2021,2
+15790,Tasco,2024,9
+15798,Tenza,2021,2
+15798,Tenza,2022,1
+15798,Tenza,2023,1
+15798,Tenza,2024,5
+15798,Tenza,2025,1
+15804,Tibana,2019,3
+15804,Tibana,2020,5
+15804,Tibana,2021,3
+15804,Tibana,2022,5
+15804,Tibana,2023,1
+15804,Tibana,2024,13
+15804,Tibana,2025,2
+15806,Tibasosa,2020,9
+15806,Tibasosa,2021,2
+15806,Tibasosa,2022,9
+15806,Tibasosa,2023,1
+15806,Tibasosa,2024,10
+15806,Tibasosa,2025,8
+15808,Tinjacá,2019,2
+15808,Tinjacá,2020,2
+15808,Tinjacá,2022,1
+15808,Tinjacá,2023,4
+15808,Tinjacá,2024,4
+15808,Tinjacá,2025,1
+15810,Tipacoque,2019,1
+15810,Tipacoque,2020,1
+15810,Tipacoque,2023,1
+15810,Tipacoque,2024,4
+15810,Tipacoque,2025,1
+15814,Toca,2019,1
+15814,Toca,2020,4
+15814,Toca,2024,4
+15814,Toca,2025,2
+15816,Togüí,2020,2
+15816,Togüí,2022,4
+15816,Togüí,2024,1
+15820,Tópaga,2019,1
+15820,Tópaga,2020,9
+15820,Tópaga,2021,4
+15820,Tópaga,2022,4
+15820,Tópaga,2023,1
+15820,Tópaga,2024,5
+15820,Tópaga,2025,1
+15822,Tota,2019,6
+15822,Tota,2020,7
+15822,Tota,2021,14
+15822,Tota,2022,4
+15822,Tota,2023,4
+15822,Tota,2024,5
+15822,Tota,2025,3
+15832,Tununguá,2022,1
+15835,Turmequé,2020,6
+15835,Turmequé,2021,5
+15835,Turmequé,2022,4
+15835,Turmequé,2024,4
+15835,Turmequé,2025,1
+15837,Tuta,2019,4
+15837,Tuta,2020,13
+15837,Tuta,2021,2
+15837,Tuta,2022,1
+15837,Tuta,2023,3
+15837,Tuta,2024,8
+15837,Tuta,2025,2
+15839,Tutazá,2021,4
+15839,Tutazá,2023,2
+15839,Tutazá,2024,2
+15842,Umbita,2020,3
+15842,Umbita,2021,1
+15842,Umbita,2022,4
+15842,Umbita,2023,2
+15842,Umbita,2024,4
+15842,Umbita,2025,1
+15861,Ventaquemada,2019,3
+15861,Ventaquemada,2020,3
+15861,Ventaquemada,2022,6
+15861,Ventaquemada,2023,2
+15861,Ventaquemada,2024,1
+15861,Ventaquemada,2025,2
+15879,Viracachá,2019,3
+15879,Viracachá,2023,1
+15879,Viracachá,2024,3
+15897,Zetaquirá,2019,1
+15897,Zetaquirá,2020,4
+15897,Zetaquirá,2021,2
+15897,Zetaquirá,2023,2
+15897,Zetaquirá,2024,3

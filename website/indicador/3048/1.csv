@@ -1,0 +1,362 @@
+geo,Municipio,Año,Focos
+15022,Almeida,2020,7
+15047,Aquitania,2020,58
+15176,Chiquinquirá,2020,5
+15180,Chiscas,2020,14
+15183,Chita,2020,20
+15185,Chitaraque,2020,11
+15223,Cubará,2020,21
+15226,Cuìtiva,2020,3
+15236,Chivor,2020,1
+15248,El Espino,2020,1
+15296,Gameza,2020,3
+15299,Garagoa,2020,3
+15325,Guayatá,2020,4
+15332,Güicán,2020,40
+15362,Iza,2020,4
+15368,Jericó,2020,2
+15377,Labranza Grande,2020,17
+15403,La Uvita,2020,1
+15407,Villa De Leyva,2020,1
+15425,Macanal,2020,7
+15442,Maripí,2020,8
+15464,Mongua,2020,15
+15466,Monguì,2020,1
+15469,Moniquira,2020,2
+15480,Muzo,2020,8
+15507,Otanche,2020,22
+15516,Paipa,2020,1
+15518,Pajarito,2020,2
+15531,Pauna,2020,11
+15533,Paya,2020,80
+15537,Paz De Río,2020,2
+15542,Pesca,2020,2
+15550,Pisba,2020,38
+15572,Puerto Boyacá,2020,83
+15580,Quípama,2020,2
+15599,Ramiriquí,2020,2
+15600,Ráquira,2020,2
+15621,Rondón,2020,1
+15664,San José De Pare,2020,2
+15667,San Luis De Gaceno,2020,5
+15673,San Mateo,2020,1
+15681,San Pablo De Borbur,2020,17
+15686,Santana,2020,10
+15690,Santa María,2020,2
+15740,Siachoque,2020,4
+15753,Soatá,2020,1
+15755,Socotá,2020,29
+15759,Sogamoso,2020,2
+15761,Somondoco,2020,2
+15763,Sotaquirá,2020,1
+15774,Susacón,2020,2
+15776,Sutamarchàn,2020,3
+15778,Sutatenza,2020,4
+15806,Tibasosa,2020,2
+15808,Tinjacá,2020,2
+15816,Togüí,2020,4
+15822,Tota,2020,3
+15835,Turmequé,2020,3
+15837,Tuta,2020,2
+15842,Umbita,2020,1
+15047,Aquitania,2021,22
+15135,Campohermoso,2021,1
+15180,Chiscas,2021,8
+15183,Chita,2021,9
+15185,Chitaraque,2021,3
+15223,Cubará,2021,15
+15272,Firavitoba,2021,2
+15276,Floresta,2021,6
+15322,Guateque,2021,1
+15332,Güicán,2021,17
+15368,Jericó,2021,1
+15377,Labranza Grande,2021,2
+15425,Macanal,2021,1
+15442,Maripí,2021,2
+15455,Miraflores,2021,1
+15464,Mongua,2021,1
+15469,Moniquira,2021,1
+15480,Muzo,2021,1
+15491,Nobsa,2021,1
+15500,Oicata,2021,1
+15507,Otanche,2021,9
+15516,Paipa,2021,1
+15518,Pajarito,2021,2
+15531,Pauna,2021,12
+15533,Paya,2021,37
+15542,Pesca,2021,1
+15550,Pisba,2021,20
+15572,Puerto Boyacá,2021,37
+15580,Quípama,2021,1
+15600,Ráquira,2021,1
+15664,San José De Pare,2021,3
+15667,San Luis De Gaceno,2021,2
+15673,San Mateo,2021,2
+15681,San Pablo De Borbur,2021,4
+15686,Santana,2021,3
+15755,Socotá,2021,5
+15759,Sogamoso,2021,23
+15763,Sotaquirá,2021,3
+15778,Sutatenza,2021,2
+15790,Tasco,2021,1
+15798,Tenza,2021,1
+15804,Tibana,2021,2
+15806,Tibasosa,2021,1
+15808,Tinjacá,2021,2
+15820,Tópaga,2021,2
+15822,Tota,2021,6
+15837,Tuta,2021,1
+15842,Umbita,2021,1
+15022,Almeida,2022,4
+15047,Aquitania,2022,22
+15104,Boyacá,2022,2
+15180,Chiscas,2022,23
+15183,Chita,2022,14
+15185,Chitaraque,2022,3
+15212,Coper,2022,1
+15218,Covarachia,2022,1
+15223,Cubará,2022,7
+15226,Cuìtiva,2022,7
+15236,Chivor,2022,2
+15299,Garagoa,2022,1
+15322,Guateque,2022,1
+15332,Güicán,2022,30
+15377,Labranza Grande,2022,15
+15425,Macanal,2022,1
+15442,Maripí,2022,2
+15455,Miraflores,2022,1
+15464,Mongua,2022,20
+15480,Muzo,2022,5
+15507,Otanche,2022,8
+15518,Pajarito,2022,1
+15531,Pauna,2022,12
+15533,Paya,2022,33
+15542,Pesca,2022,1
+15550,Pisba,2022,25
+15572,Puerto Boyacá,2022,46
+15646,Samacá,2022,1
+15667,San Luis De Gaceno,2022,10
+15673,San Mateo,2022,1
+15681,San Pablo De Borbur,2022,6
+15686,Santana,2022,12
+15690,Santa María,2022,1
+15720,Sativanorte,2022,1
+15755,Socotá,2022,6
+15759,Sogamoso,2022,1
+15761,Somondoco,2022,1
+15798,Tenza,2022,1
+15804,Tibana,2022,2
+15810,Tipacoque,2022,1
+15816,Togüí,2022,3
+15842,Umbita,2022,1
+15022,Almeida,2023,1
+15047,Aquitania,2023,31
+15051,Arcabuco,2023,2
+15097,Boavita,2023,3
+15106,Briceño,2023,1
+15135,Campohermoso,2023,2
+15176,Chiquinquirá,2023,1
+15180,Chiscas,2023,32
+15183,Chita,2023,17
+15185,Chitaraque,2023,8
+15204,Combita,2023,1
+15212,Coper,2023,1
+15218,Covarachia,2023,1
+15223,Cubará,2023,18
+15226,Cuìtiva,2023,1
+15248,El Espino,2023,1
+15272,Firavitoba,2023,1
+15322,Guateque,2023,3
+15332,Güicán,2023,22
+15377,Labranza Grande,2023,17
+15407,Villa De Leyva,2023,2
+15425,Macanal,2023,3
+15442,Maripí,2023,7
+15455,Miraflores,2023,1
+15464,Mongua,2023,21
+15469,Moniquira,2023,2
+15480,Muzo,2023,2
+15494,Nuevo Colón,2023,2
+15507,Otanche,2023,19
+15518,Pajarito,2023,1
+15531,Pauna,2023,12
+15533,Paya,2023,68
+15542,Pesca,2023,3
+15550,Pisba,2023,41
+15572,Puerto Boyacá,2023,47
+15580,Quípama,2023,1
+15600,Ráquira,2023,5
+15632,Saboyá,2023,1
+15664,San José De Pare,2023,2
+15667,San Luis De Gaceno,2023,6
+15673,San Mateo,2023,1
+15681,San Pablo De Borbur,2023,10
+15686,Santana,2023,2
+15690,Santa María,2023,4
+15720,Sativanorte,2023,2
+15753,Soatá,2023,3
+15755,Socotá,2023,12
+15757,Socha,2023,1
+15761,Somondoco,2023,2
+15763,Sotaquirá,2023,2
+15774,Susacón,2023,2
+15790,Tasco,2023,2
+15798,Tenza,2023,1
+15804,Tibana,2023,1
+15808,Tinjacá,2023,3
+15816,Togüí,2023,2
+15822,Tota,2023,32
+15837,Tuta,2023,1
+15001,Tunja,2024,3
+15022,Almeida,2024,3
+15047,Aquitania,2024,37
+15051,Arcabuco,2024,1
+15092,Betéitiva,2024,4
+15109,Buenavista,2024,1
+15135,Campohermoso,2024,2
+15162,Cerinza,2024,2
+15172,Chinavita,2024,2
+15176,Chiquinquirá,2024,1
+15180,Chiscas,2024,27
+15183,Chita,2024,13
+15185,Chitaraque,2024,2
+15189,Ciénega,2024,2
+15215,Corrales,2024,18
+15223,Cubará,2024,26
+15232,Chíquiza,2024,1
+15272,Firavitoba,2024,6
+15293,Gachantivá,2024,2
+15296,Gameza,2024,1
+15322,Guateque,2024,1
+15325,Guayatá,2024,2
+15332,Güicán,2024,57
+15377,Labranza Grande,2024,18
+15407,Villa De Leyva,2024,3
+15442,Maripí,2024,2
+15464,Mongua,2024,36
+15466,Monguì,2024,1
+15469,Moniquira,2024,2
+15480,Muzo,2024,1
+15500,Oicata,2024,2
+15507,Otanche,2024,25
+15514,Páez,2024,1
+15516,Paipa,2024,2
+15518,Pajarito,2024,1
+15522,Panqueba,2024,3
+15531,Pauna,2024,6
+15533,Paya,2024,40
+15537,Paz De Río,2024,2
+15542,Pesca,2024,7
+15550,Pisba,2024,21
+15572,Puerto Boyacá,2024,79
+15646,Samacá,2024,1
+15667,San Luis De Gaceno,2024,5
+15673,San Mateo,2024,4
+15681,San Pablo De Borbur,2024,4
+15686,Santana,2024,2
+15690,Santa María,2024,2
+15693,Santa Rosa De Viterbo,2024,1
+15720,Sativanorte,2024,1
+15755,Socotá,2024,5
+15757,Socha,2024,4
+15759,Sogamoso,2024,5
+15762,Sora,2024,13
+15763,Sotaquirá,2024,6
+15774,Susacón,2024,13
+15776,Sutamarchàn,2024,1
+15790,Tasco,2024,2
+15798,Tenza,2024,1
+15808,Tinjacá,2024,2
+15816,Togüí,2024,1
+15822,Tota,2024,6
+15842,Umbita,2024,1
+15879,Viracachá,2024,6
+15897,Zetaquirá,2024,3
+15047,Aquitania,2025,13
+15092,Betéitiva,2025,1
+15104,Boyacá,2025,2
+15183,Chita,2025,4
+15185,Chitaraque,2025,4
+15204,Combita,2025,1
+15223,Cubará,2025,9
+15232,Chíquiza,2025,1
+15238,Duitama,2025,1
+15248,El Espino,2025,1
+15332,Güicán,2025,2
+15368,Jericó,2025,2
+15377,Labranza Grande,2025,7
+15407,Villa De Leyva,2025,1
+15442,Maripí,2025,1
+15464,Mongua,2025,5
+15480,Muzo,2025,3
+15507,Otanche,2025,9
+15531,Pauna,2025,2
+15533,Paya,2025,28
+15542,Pesca,2025,11
+15550,Pisba,2025,16
+15572,Puerto Boyacá,2025,44
+15580,Quípama,2025,2
+15600,Ráquira,2025,1
+15621,Rondón,2025,19
+15667,San Luis De Gaceno,2025,2
+15681,San Pablo De Borbur,2025,2
+15686,Santana,2025,2
+15740,Siachoque,2025,20
+15753,Soatá,2025,1
+15755,Socotá,2025,1
+15757,Socha,2025,3
+15759,Sogamoso,2025,2
+15763,Sotaquirá,2025,2
+15776,Sutamarchàn,2025,2
+15790,Tasco,2025,1
+15806,Tibasosa,2025,3
+15816,Togüí,2025,5
+15822,Tota,2025,2
+15861,Ventaquemada,2025,2
+15047,Aquitania,2026,8
+15109,Buenavista,2026,2
+15183,Chita,2026,12
+15185,Chitaraque,2026,2
+15215,Corrales,2026,1
+15223,Cubará,2026,2
+15226,Cuìtiva,2026,1
+15232,Chíquiza,2026,21
+15272,Firavitoba,2026,1
+15317,Guacamayas,2026,4
+15332,Güicán,2026,5
+15362,Iza,2026,2
+15368,Jericó,2026,2
+15377,Labranza Grande,2026,12
+15407,Villa De Leyva,2026,46
+15442,Maripí,2026,2
+15464,Mongua,2026,8
+15469,Moniquira,2026,1
+15480,Muzo,2026,2
+15491,Nobsa,2026,1
+15500,Oicata,2026,1
+15507,Otanche,2026,11
+15516,Paipa,2026,4
+15518,Pajarito,2026,1
+15531,Pauna,2026,10
+15533,Paya,2026,35
+15542,Pesca,2026,4
+15550,Pisba,2026,18
+15572,Puerto Boyacá,2026,70
+15580,Quípama,2026,3
+15600,Ráquira,2026,6
+15638,Sáchica,2026,4
+15646,Samacá,2026,2
+15667,San Luis De Gaceno,2026,5
+15681,San Pablo De Borbur,2026,5
+15686,Santana,2026,1
+15690,Santa María,2026,1
+15753,Soatá,2026,3
+15755,Socotá,2026,1
+15757,Socha,2026,4
+15763,Sotaquirá,2026,1
+15778,Sutatenza,2026,2
+15790,Tasco,2026,2
+15806,Tibasosa,2026,1
+15810,Tipacoque,2026,5
+15816,Togüí,2026,2
+15842,Umbita,2026,2
