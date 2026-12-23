@@ -116,7 +116,8 @@ $hcOpNombre = $hcOperadorTop ? (string) array_key_first($hcOperadorTop) : '';
 
 <?php if ($hcRes): ?>
 <?php if (empty($GLOBALS['etl_mapa_js'])): $GLOBALS['etl_mapa_js'] = true; ?>
-<script src="assets/js/etl-mapa.js?v=2" defer></script>
+<script src="assets/js/etl-explorar.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-explorar.js') ?>" defer></script>
+<script src="assets/js/etl-mapa.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-mapa.js') ?>" defer></script>
 <?php endif; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -129,6 +130,35 @@ document.addEventListener('DOMContentLoaded', function () {
     EtlMapa({
         mapa: 'hcMapa', boton: '[data-bs-target="#p-hidrocarburos"]', hash: 'hidrocarburos',
         fuente: 'anh_geovisor', atribucion: 'ANH', interruptores: '#hcCapas',
+        explorar: { capas: {
+            pozos: {
+                titulo: 'Pozos', uno: 'pozo', varios: 'pozos',
+                explica: 'Pozos de petróleo o gas que registra la ANH, con el municipio donde están. La fuente no publica la fecha de perforación.',
+                columnas: [['Pozo', 'pozo'], ['Municipio', function (p) { return titulo(p.municipio); }], ['Cuenca', function (p) { return titulo(p.cuenca); }], ['Identificador', 'uwi']]
+            },
+            areas: {
+                titulo: 'Bloques y áreas', uno: 'área o bloque', varios: 'áreas o bloques',
+                explica: 'Porciones del territorio que la ANH delimita para administrar el petróleo y el gas. Que exista un bloque no quiere decir que se esté perforando: mire su estado. Las hectáreas son las del bloque completo, que puede salirse del municipio o del departamento.',
+                columnas: [['Contrato', 'contrato'], ['Estado', function (p) { return (ESTADOS[p.estado] || {}).n || titulo(p.estado); }], ['Tipo de contrato', function (p) { return titulo(p.tipo_contrato); }], ['Operador', function (p) { return titulo(p.operador); }], ['Cuenca', 'cuenca'], ['Hectáreas', 'hectareas']]
+            },
+            sismica3d: {
+                titulo: 'Sísmica 3D', uno: 'programa 3D', varios: 'programas 3D',
+                explica: 'Estudios que usan ondas para dibujar el subsuelo en tres dimensiones. El año es el que trae el nombre del programa.',
+                fecha: function (p) { return (String(p.programa).match(/(19|20)\d\d/) || [null])[0]; },
+                columnas: [['Programa', 'programa'], ['Empresa', function (p) { return titulo(p.empresa); }], ['Cuenca', function (p) { return titulo(p.cuenca); }], ['Área km²', 'area_km2']]
+            },
+            sismica2d: {
+                titulo: 'Sísmica 2D', uno: 'línea 2D', varios: 'líneas 2D',
+                explica: 'Líneas sobre las que se estudió el subsuelo con ondas. Cada fila es una línea de un programa; el año es el del estudio.',
+                fecha: function (p) { return (String(p.anio).match(/(19|20)\d\d/) || [null])[0]; },
+                columnas: [['Programa', 'programa'], ['Empresa', function (p) { return titulo(p.empresa); }], ['Cuenca', function (p) { return titulo(p.cuenca); }], ['Longitud km', 'longitud_km'], ['Año', function (p) { return (String(p.anio).match(/(19|20)\d\d/) || ['—'])[0]; }]]
+            },
+            rezumaderos: {
+                titulo: 'Rezumaderos', uno: 'rezumadero', varios: 'rezumaderos',
+                explica: 'Sitios donde el petróleo o el gas brotan solos a la superficie. Para los geólogos son una pista de lo que hay abajo.',
+                columnas: [['Nombre', function (p) { return titulo(p.nombre); }], ['Tipo', 'tipo'], ['Litología', 'litologia'], ['Municipio', function (p) { return titulo(p.municipio); }]]
+            }
+        } },
         orden: ['areas', 'sismica3d', 'sismica2d', 'pozos', 'rezumaderos'],
         capas: {
             areas: {

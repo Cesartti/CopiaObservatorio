@@ -23,6 +23,8 @@ $recurso = isset($_GET['recurso']) ? (string) $_GET['recurso'] : 'historico';
 $archivos = [
     'historico' => 'historico_agua.json',   // VHI semanal + embalse diario
     'calor' => 'historico_calor.json',      // focos de calor diarios
+    'emergencias' => 'emergencias.json',    // emergencias por municipio 2019-2025
+    'sismos' => 'sismos_boyaca.geojson',   // sismos con epicentro en Boyacá desde 1970
 ];
 if (!isset($archivos[$recurso])) {
     http_response_code(400);

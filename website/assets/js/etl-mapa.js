@@ -40,13 +40,14 @@
     function numero(v) { return Number(v || 0).toLocaleString('es-CO'); }
 
     function EtlMapa(cfg) {
-        var st = { mapa: null, capas: {}, cargando: {} };
+        var st = { mapa: null, capas: {}, cargando: {}, datos: {}, espera: {}, filtro: null };
         var api = 'api/v1/capas.php?fuente=' + encodeURIComponent(cfg.fuente) + '&capa=';
         var orden = cfg.orden || Object.keys(cfg.capas);
 
         function capaLeaflet(nombre, geo) {
             var def = cfg.capas[nombre];
             var op = {
+                filter: function (f) { return !st.filtro || st.filtro(nombre, f); },
                 onEachFeature: function (f, l) {
                     if (def.popup) { l.bindPopup('<div class="etl-pop">' + def.popup(f.properties) + '</div>'); }
                 }
@@ -67,6 +68,33 @@
             return cfg.interruptores ? document.querySelector(cfg.interruptores + ' input[data-capa="' + nombre + '"]') : null;
         }
 
+        function direccion(nombre) {
+            var def = cfg.capas[nombre] || {};
+            if (def.url) { return def.url; }
+            return def.fuente || def.capa
+                ? 'api/v1/capas.php?fuente=' + encodeURIComponent(def.fuente || cfg.fuente) + '&capa=' + encodeURIComponent(def.capa || nombre)
+                : api + encodeURIComponent(nombre);
+        }
+
+        function pedir(nombre, listo) {
+            if (st.datos[nombre]) { listo(st.datos[nombre]); return; }
+            (st.espera[nombre] = st.espera[nombre] || []).push(listo);
+            if (st.cargando[nombre]) { return; }
+            st.cargando[nombre] = true;
+            fetch(direccion(nombre))
+                .then(function (r) { return r.json(); })
+                .then(function (j) { return j.data || (j.features ? j : null); })
+                .catch(function () { return null; })
+                .then(function (geo) {
+                    st.cargando[nombre] = false;
+                    var cola = st.espera[nombre] || [];
+                    st.espera[nombre] = [];
+                    if (geo) { st.datos[nombre] = geo; }
+                    cola.forEach(function (fn) { fn(geo || { type: 'FeatureCollection', features: [] }); });
+                });
+        }
+        st.pedir = pedir;
+
         function mostrar(nombre, visible) {
             if (!st.mapa) { return; }
             if (!visible) {
@@ -74,22 +102,25 @@
                 return;
             }
             if (st.capas[nombre]) { st.capas[nombre].addTo(st.mapa); reordenar(); return; }
-            if (st.cargando[nombre]) { return; }
-            st.cargando[nombre] = true;
-            var def = cfg.capas[nombre] || {};
-            fetch(def.fuente || def.capa
-                ? 'api/v1/capas.php?fuente=' + encodeURIComponent(def.fuente || cfg.fuente) + '&capa=' + encodeURIComponent(def.capa || nombre)
-                : api + encodeURIComponent(nombre))
-                .then(function (r) { return r.json(); })
-                .then(function (j) {
-                    st.cargando[nombre] = false;
-                    if (!j.data) { return; }
-                    st.capas[nombre] = capaLeaflet(nombre, j.data);
-                    var chk = casilla(nombre);
-                    if (!chk || chk.checked) { st.capas[nombre].addTo(st.mapa); reordenar(); }
-                })
-                .catch(function () { st.cargando[nombre] = false; });
+            pedir(nombre, function (geo) {
+                if (!geo.features && geo.type === 'FeatureCollection') { return; }
+                if (!st.capas[nombre]) { st.capas[nombre] = capaLeaflet(nombre, geo); }
+                var chk = casilla(nombre);
+                if (!chk || chk.checked) { st.capas[nombre].addTo(st.mapa); reordenar(); }
+            });
         }
+
+        // Vuelve a dibujar las capas que ya están cargadas con un filtro nuevo.
+        st.refiltrar = function (filtro) {
+            st.filtro = filtro;
+            Object.keys(st.capas).forEach(function (n) {
+                var vieja = st.capas[n], puesta = st.mapa.hasLayer(vieja);
+                if (puesta) { st.mapa.removeLayer(vieja); }
+                st.capas[n] = capaLeaflet(n, st.datos[n]);
+                if (puesta) { st.capas[n].addTo(st.mapa); }
+            });
+            reordenar();
+        };
 
         function mascara() {
             st.mapa.createPane('etlMascara');
@@ -146,6 +177,7 @@
                     mostrar(n, true);
                 }
             });
+            if (cfg.explorar && window.EtlExplorar) { new window.EtlExplorar(cfg, st).iniciar(); }
         }
 
         function iniciar() {

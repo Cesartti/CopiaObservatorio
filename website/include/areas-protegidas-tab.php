@@ -219,7 +219,8 @@ $apCruceP = $apRes['cruce_paramos'] ?? [];
 
 <?php if ($apRes): ?>
 <?php if (empty($GLOBALS['etl_mapa_js'])): $GLOBALS['etl_mapa_js'] = true; ?>
-<script src="assets/js/etl-mapa.js?v=2" defer></script>
+<script src="assets/js/etl-explorar.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-explorar.js') ?>" defer></script>
+<script src="assets/js/etl-mapa.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-mapa.js') ?>" defer></script>
 <?php endif; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -229,6 +230,21 @@ document.addEventListener('DOMContentLoaded', function () {
     EtlMapa({
         mapa: 'apMapa', boton: '[data-bs-target="#p-areas-protegidas"]', hash: 'areas-protegidas',
         fuente: 'pnn_runap', atribucion: 'RUNAP · PNN, ANM, ANH', interruptores: '#apCapas',
+        explorar: { capas: {
+            areas: {
+                titulo: 'Áreas protegidas', uno: 'área protegida', varios: 'áreas protegidas',
+                explica: 'Territorios con protección legal inscritos en el Registro Único Nacional de Áreas Protegidas (RUNAP). La fecha es la de registro y las hectáreas son la parte que queda dentro de Boyacá.',
+                fecha: function (p) { return p.inscrita; }, ha: function (p) { return p.hectareas_boyaca; },
+                columnas: [['Nombre', 'nombre'], ['Categoría', 'categoria'], ['Autoridad', 'autoridad'], ['Ha en Boyacá', 'hectareas_boyaca'], ['Títulos mineros encima', 'titulos_mineros'], ['Bloques de hidrocarburos', 'bloques_hidrocarburos'], ['Registrada', function (p) { return String(p.inscrita || '').split('-').reverse().join('/'); }]]
+            },
+            paramos: {
+                titulo: 'Páramos delimitados', uno: 'páramo', varios: 'páramos',
+                explica: 'Páramos con límites oficiales. Son fábricas de agua y en ellos la ley prohíbe la minería (Ley 1930 de 2018). El año es el de la resolución que los delimitó.',
+                fecha: function (p) { var a = String(p.acto).match(/(19|20)\d\d/g); return a ? a[a.length - 1] : null; },
+                ha: function (p) { return p.hectareas_boyaca; },
+                columnas: [['Páramo', 'nombre'], ['Resolución', 'acto'], ['Ha en Boyacá', 'hectareas_boyaca'], ['Títulos mineros encima', 'titulos_mineros'], ['Municipios', function (p) { return EtlMapa.titulo(p.municipios); }]]
+            }
+        } },
         orden: ['areas', 'paramos', 'bloques', 'titulos'],
         capas: {
             areas: {

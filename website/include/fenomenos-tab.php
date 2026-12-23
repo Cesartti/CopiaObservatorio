@@ -214,6 +214,36 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
     .fen-aviso{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:.7rem .9rem;font-size:.84rem}
     @media (max-width:575.98px){#fenMapaAgua{height:420px}}
     /* Modo del mapa: en vivo (últimos días) o histórico (cualquier periodo desde 2020). */
+    .fen-rec__resumen{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem;align-items:stretch}
+    .fen-rec__fechas[hidden]{display:none!important}
+    .fen-rec .form-select{min-width:8rem;padding-right:2rem}
+    .fen-rec .form-range{flex:1 1 220px;width:auto;min-width:200px}
+    .fen-rec__periodo{display:flex;align-items:center;font-weight:800;font-size:1.05rem;color:#132033;min-width:13rem}
+    .fen-rec__dato{background:#f6f9ff;border:1px solid #e3ebfa;border-radius:10px;padding:.35rem .7rem;min-width:8rem}
+    .fen-rec__dato b{display:block;font-size:1.25rem;font-weight:800;color:#9a3412;line-height:1.2}
+    .fen-rec__dato span{font-size:.75rem;color:#4b5768}
+    .fen-rec__fig{margin:.6rem 0 0}
+    .fen-rec__fig figcaption{font-size:.78rem;font-weight:700;color:#374151;margin-bottom:.15rem}
+    .fen-rec__fig svg{width:100%;height:72px;display:block;background:#fff;border:1px solid #e6ecf6;border-radius:8px;cursor:pointer}
+    .fen-rec__eje{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.72rem;color:#6b7280;margin-top:.15rem}
+    .fen-rec__ficha{border:1px solid #cfe3d6;background:#f7fbf8;border-radius:12px;padding:.8rem .9rem;margin-top:.8rem}
+    .fen-rec__cab{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:flex-start}
+    .fen-rec__cab h5{font-weight:800;margin:0;color:#132033}
+    .fen-rec__cab span{font-size:.8rem;color:#5d6b80}
+    .fen-rec__bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;margin-top:.6rem}
+    .fen-rec__bloques>div{background:#fff;border:1px solid #e6ecf6;border-radius:10px;padding:.55rem .7rem;font-size:.83rem}
+    .fen-rec__bloques h6{font-size:.72rem;font-weight:800;text-transform:uppercase;color:#5d6b80;margin-bottom:.3rem}
+    .fen-rec__bloques ul{margin:.3rem 0;padding-left:1.1rem}
+    .fen-cat{border:1px solid #e6ecf6;border-radius:10px;padding:.5rem .75rem;margin-bottom:.4rem;background:#fff}
+    .fen-cat summary{cursor:pointer;display:flex;justify-content:space-between;gap:.75rem;font-size:.9rem}
+    .fen-cat summary::before{content:'▸';color:#5d6b80}
+    .fen-cat[open] summary::before{content:'▾'}
+    .fen-cat summary span{flex:1}
+    .fen-cat p{margin-top:.4rem;color:#4b5768}
+    .fen-cat__prov{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;padding:.3rem 0;border-top:1px dashed #eef2f7}
+    .fen-cat__prov span{font-size:.72rem;font-weight:800;text-transform:uppercase;color:#5d6b80;min-width:8rem}
+    .fen-cat__prov button{border:1px solid #cfe3d6;background:#f7fbf8;border-radius:999px;font-size:.78rem;padding:.1rem .6rem;cursor:pointer;color:#14532d}
+    .fen-cat__prov button:hover,.fen-cat__prov button:focus-visible{background:#dcfce7}
     .fen-modo{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;margin-bottom:.6rem}
     .fen-modo .btn-group .btn{font-weight:600}
     .fen-modo .btn-check:checked+.btn{background:var(--obs-color,#1f6b45);border-color:var(--obs-color,#1f6b45);color:#fff}
@@ -545,6 +575,11 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
                 <option value="">Todas</option>
             </select>
 
+            <label class="mb-0 small fw-semibold" for="aguaMunicipio">Municipio</label>
+            <select id="aguaMunicipio" class="form-select form-select-sm" style="width:auto">
+                <option value="">Todos (123)</option>
+            </select>
+
             <label class="mb-0 small fw-semibold" for="aguaSeveridad">Mostrar</label>
             <select id="aguaSeveridad" class="form-select form-select-sm" style="width:auto">
                 <option value="">Todos los municipios</option>
@@ -714,22 +749,57 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             detectados en departamentos vecinos.
         </p>
 
-        <div class="fen-map-tools" id="aguaTiempoWrap" hidden>
-            <label class="mb-0 small fw-semibold" for="aguaPaso">Recorrer por</label>
-            <select id="aguaPaso" class="form-select form-select-sm" style="width:auto">
-                <option value="dia">Día · últimos 30</option>
-                <option value="semana" selected>Semana · últimos 2 años</option>
-                <option value="mes">Mes · últimos 2 años</option>
-            </select>
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="aguaPlay"
-                    aria-label="Reproducir la secuencia en el tiempo">
-                <i class="fa-solid fa-play" aria-hidden="true"></i>
-            </button>
-            <input type="range" class="form-range flex-grow-1" id="aguaTiempo"
-                   min="0" max="0" value="0" style="min-width:160px"
-                   aria-label="Periodo que se muestra en el mapa">
-            <span class="small fw-semibold" id="aguaFecha" style="min-width:10rem"></span>
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="aguaHoy">Hoy</button>
+        <div class="fen-rec" id="aguaTiempoWrap" hidden>
+            <div class="fen-map-tools">
+                <label class="mb-0 small fw-semibold" for="aguaPaso">Avanzar por</label>
+                <select id="aguaPaso" class="form-select form-select-sm" style="width:auto">
+                    <option value="dia">Día</option>
+                    <option value="semana" selected>Semana</option>
+                    <option value="mes">Mes</option>
+                </select>
+                <label class="mb-0 small fw-semibold" for="aguaRango">Periodo</label>
+                <select id="aguaRango" class="form-select form-select-sm" style="width:auto">
+                    <option value="30">Último mes</option>
+                    <option value="91">Últimos 3 meses</option>
+                    <option value="182">Últimos 6 meses</option>
+                    <option value="365">Último año</option>
+                    <option value="730" selected>Últimos 2 años</option>
+                    <option value="1826">Últimos 5 años</option>
+                    <option value="3652">Últimos 10 años</option>
+                    <option value="todo">Todo el histórico (desde 2012)</option>
+                    <option value="fechas">Elegir fechas…</option>
+                </select>
+                <span id="aguaFechas" class="d-inline-flex flex-wrap gap-2 align-items-center fen-rec__fechas" hidden>
+                    <label class="mb-0 small" for="aguaDesde">Desde</label>
+                    <input type="date" id="aguaDesde" class="form-control form-control-sm" style="width:auto">
+                    <label class="mb-0 small" for="aguaHasta">Hasta</label>
+                    <input type="date" id="aguaHasta" class="form-control form-control-sm" style="width:auto">
+                </span>
+                <label class="mb-0 small fw-semibold" for="aguaVel">Velocidad</label>
+                <select id="aguaVel" class="form-select form-select-sm" style="width:auto">
+                    <option value="900">Lenta</option>
+                    <option value="450" selected>Normal</option>
+                    <option value="180">Rápida</option>
+                </select>
+            </div>
+            <div class="fen-map-tools">
+                <button type="button" class="btn btn-sm btn-success" id="aguaPlay">
+                    <i class="fa-solid fa-play me-1" aria-hidden="true"></i> Reproducir
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="aguaAntes" aria-label="Periodo anterior">
+                    <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+                </button>
+                <input type="range" class="form-range flex-grow-1" id="aguaTiempo"
+                       min="0" max="0" value="0"
+                       aria-label="Periodo que se muestra en el mapa">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="aguaDespues" aria-label="Periodo siguiente">
+                    <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                </button>
+                <span class="visually-hidden" id="aguaFecha" aria-live="off"></span>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="aguaHoy">Último dato</button>
+            </div>
+            <p class="small text-muted mb-2" id="aguaAviso" hidden></p>
+            <div class="fen-rec__resumen" id="aguaResumen"></div>
         </div>
         <p class="small text-muted mb-2" id="aguaCargando" hidden>
             <i class="fa-solid fa-circle-notch fa-spin me-1" aria-hidden="true"></i>
@@ -771,6 +841,8 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             <span><i style="background:#0ea5e9;border-radius:50%"></i> Cuerpo de bomberos</span>
         </div>
         <p class="small fw-semibold mb-0 mt-1" id="aguaCalorTotal"></p>
+        <div class="fen-rec__graf" id="aguaGraf"></div>
+        <div class="fen-rec__ficha" id="aguaDetalle" hidden></div>
         <p class="small text-muted mt-2 mb-0" id="fenFuentes"></p>
 
         <div class="mt-3" id="fenFormWrap" hidden>
@@ -928,11 +1000,40 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
 
         <?php if ($aguaCategorias): ?>
             <h5 class="h6 fw-bold mt-4">Municipios según el riesgo de desabastecimiento</h5>
-            <ul class="fen-lista">
-                <?php foreach ($aguaCategorias as $cat => $n): ?>
-                    <li><span><?= htmlspecialchars($cat) ?></span><b><?= (int) $n ?></b></li>
-                <?php endforeach; ?>
-            </ul>
+            <p class="small text-muted mb-2">
+                Toque una categoría para ver cuáles son los municipios, y un municipio para ver su ficha en el mapa.
+                Es un estudio del IDEAM con registros de 1998 a 2021: no cambia día a día.
+            </p>
+            <?php
+            $aguaNombres = agua_provincias();
+            $aguaExplica = [
+                'Cond Seca - Húmeda' => 'Puede faltar agua tanto en temporada seca como en temporada de lluvias.',
+                'Condición Seca'     => 'El riesgo de que falte agua aparece en la temporada seca.',
+                'Condición Húmeda'   => 'El riesgo de que falte agua aparece en la temporada de lluvias.',
+                'Sin afectación'     => 'El estudio no registra afectación por desabastecimiento.',
+            ];
+            foreach ($aguaCategorias as $cat => $n):
+                $porProv = [];
+                foreach ($agua['desabastecimiento'] as $dane => $d) {
+                    if ($d['categoria'] !== $cat) { continue; }
+                    $prov = $aguaNombres[$dane]['provincia'] ?? 'Sin provincia';
+                    $porProv[$prov][(string) $dane] = $aguaNombres[$dane]['municipio'] ?? $d['nombre'];
+                }
+                ksort($porProv, SORT_LOCALE_STRING);
+            ?>
+                <details class="fen-cat">
+                    <summary><span><?= htmlspecialchars($cat) ?></span><b><?= (int) $n ?> municipios</b></summary>
+                    <p class="small mb-2"><?= htmlspecialchars($aguaExplica[$cat] ?? '') ?></p>
+                    <?php foreach ($porProv as $prov => $lista): asort($lista, SORT_LOCALE_STRING); ?>
+                        <div class="fen-cat__prov">
+                            <span><?= htmlspecialchars($prov) ?></span>
+                            <?php foreach ($lista as $dane => $nombre): ?>
+                                <button type="button" data-ver-municipio="<?= htmlspecialchars((string) $dane) ?>"><?= htmlspecialchars($nombre) ?></button>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </details>
+            <?php endforeach; ?>
         <?php endif; ?>
 
         <?php endif; ?>
@@ -1009,6 +1110,7 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
     </section>
 </article>
 
+<script src="assets/js/fen-recorrido.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/fen-recorrido.js') ?>"></script>
 <script>
 (function () {
     var API = 'api/fenomenos.php';
@@ -1115,19 +1217,19 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
         agua.vista = 'desabastecimiento';
         agua.provincia = '';
         agua.soloAlerta = false;
-        agua.semana = null;   // índice en el histórico; null = la foto de hoy
+        agua.paso = null;     // índice del periodo elegido; null = el último dato
 
-        // Valor del VHI que debe pintarse: el de hoy o el de la semana elegida.
+        // Valor del VHI que debe pintarse: el de hoy o el del periodo elegido.
         function vhiDe(dane) {
-            if (agua.semana !== null && agua.hist && agua.hist.vhi) {
-                var s = agua.hist.vhi.municipios[dane];
-                return (s && s[agua.semana] !== undefined) ? s[agua.semana] : null;
+            if (agua.paso !== null && agua.hist && agua.pasos && agua.pasos[agua.paso]) {
+                return FenRecorrido.vhi(agua.pasos[agua.paso], dane);
             }
             var v = vhi[dane];
             return v ? v.vhi : null;
         }
 
         function visible(dane) {
+            if (agua.municipio) { return dane === agua.municipio; }
             if (agua.provincia) {
                 var p = provincias[dane];
                 if (!p || p.provincia !== agua.provincia) { return false; }
@@ -1161,7 +1263,9 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
                 var m = municipios[dane];
                 color = aguaColor(m ? m.categoria : '');
             }
-            return { fillColor: color, fillOpacity: 0.78, color: '#ffffff', weight: 1 };
+            var elegido = (dane === agua.municipio);
+            return { fillColor: color, fillOpacity: 0.78,
+                     color: elegido ? '#111827' : '#ffffff', weight: elegido ? 3 : 1 };
         }
 
         if (typeof boyacaData !== 'undefined') {
@@ -1186,11 +1290,12 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             if (v !== null && v !== undefined) {
                 html += '<br>Vegetación: VHI ' + v
                     + (v < 20 ? ' · sequía severa' : (v < 40 ? ' · estrés moderado' : ' · favorable'));
-                if (agua.semana !== null && agua.hist) {
-                    html += '<br><span class="text-muted">Semana del '
-                        + agua.hist.vhi.fechas[agua.semana] + '</span>';
+                if (agua.paso !== null && agua.pasos && agua.pasos[agua.paso]) {
+                    html += '<br><span class="text-muted">' + agua.pasos[agua.paso].etiqueta + '</span>';
                 }
             }
+            html += '<br><button type="button" class="btn btn-sm btn-success mt-1" data-ver-municipio="'
+                + f.properties.id + '">Ver todo sobre este municipio</button>';
             return html;
         }
 
@@ -1242,6 +1347,7 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             var suma = focosDelPeriodo();
             var total = 0;
             Object.keys(suma).forEach(function (dane) {
+                if (agua.municipio && dane !== agua.municipio) { return; }
                 if (agua.provincia) {
                     var p = provincias[dane];
                     if (!p || p.provincia !== agua.provincia) { return; }
@@ -1294,7 +1400,11 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
         });
         selProv.addEventListener('change', function () {
             agua.provincia = selProv.value;
+            agua.municipio = '';
+            document.getElementById('aguaMunicipio').value = '';
+            document.getElementById('aguaDetalle').hidden = true;
             repintar();
+            FenRecorrido.filtrosCambiaron();
             if (typeof pintarCalor === 'function' && estado.historico) { pintarCalor(); }
         });
 
@@ -1398,12 +1508,9 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             });
         }
 
-        /* ---- línea de tiempo ---- */
-        var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
-                     'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-
+        /* ---- línea de tiempo (assets/js/fen-recorrido.js) ---- */
         function cargarHistorico() {
-            if (agua.hist || agua.cargando) { prepararTiempo(); return; }
+            if (agua.hist || agua.cargando) { return; }
             agua.cargando = true;
             document.getElementById('aguaCargando').hidden = false;
             // Las dos series viajan aparte: el agua es semanal y el calor diario.
@@ -1415,7 +1522,7 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
                 var h = res[0];
                 agua.hist = (h && h.vhi && h.vhi.fechas && h.vhi.fechas.length) ? h : null;
                 agua.calor = (res[1] && res[1].dias) ? res[1] : null;
-                prepararTiempo();
+                FenRecorrido.preparar();
             }).catch(function () {
                 agua.hist = null;
             }).finally(function () {
@@ -1424,136 +1531,22 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
             });
         }
 
-        // Arma la lista de periodos según la granularidad elegida. Cada periodo
-        // sabe qué semana de VHI le corresponde y qué días de calor abarca.
-        function construirPasos(granularidad) {
-            var pasos = [];
-            var fechas = agua.hist ? agua.hist.vhi.fechas : [];
-            if (!fechas.length) { return pasos; }
-
-            function semanaDe(iso) {
-                // Última semana publicada que no sea posterior al día pedido.
-                var idx = 0;
-                for (var i = 0; i < fechas.length; i++) {
-                    if (fechas[i] <= iso) { idx = i; } else { break; }
-                }
-                return idx;
-            }
-
-            if (granularidad === 'dia') {
-                var fin = new Date(fechas[fechas.length - 1] + 'T12:00:00');
-                var hoyISO = new Date().toISOString().slice(0, 10);
-                var tope = new Date(hoyISO + 'T12:00:00');
-                if (tope > fin) { fin = tope; }
-                for (var d = 29; d >= 0; d--) {
-                    var f = new Date(fin.getTime() - d * 86400000);
-                    var iso = f.toISOString().slice(0, 10);
-                    pasos.push({
-                        clave: iso, dias: [iso], vhiIdx: semanaDe(iso),
-                        etiqueta: f.getDate() + ' ' + MESES[f.getMonth()].slice(0, 3)
-                                  + ' ' + f.getFullYear()
-                    });
-                }
-            } else if (granularidad === 'mes') {
-                var meses = {};
-                fechas.forEach(function (iso, i) {
-                    var m = iso.slice(0, 7);
-                    if (!meses[m]) { meses[m] = { semanas: [], dias: [] }; }
-                    meses[m].semanas.push(i);
-                });
-                Object.keys(meses).sort().forEach(function (m) {
-                    var y = parseInt(m.slice(0, 4), 10), mm = parseInt(m.slice(5, 7), 10);
-                    var ultimo = new Date(y, mm, 0).getDate();
-                    var dias = [];
-                    for (var k = 1; k <= ultimo; k++) {
-                        dias.push(m + '-' + (k < 10 ? '0' + k : k));
+        FenRecorrido.init({
+            agua: agua,
+            provincias: provincias,
+            municipios: municipios,
+            repintar: repintar,
+            enHistorico: function () { return !!hist.activo; },
+            enfocar: function (dane) {
+                if (!agua.capaMun) { return; }
+                if (!dane) { agua.mapa.setView([5.62, -73.35], 8); return; }
+                agua.capaMun.eachLayer(function (c) {
+                    if (c.feature.properties.id === dane) {
+                        agua.mapa.fitBounds(c.getBounds(), { maxZoom: 11, padding: [20, 20] });
+                        c.bringToFront();
                     }
-                    pasos.push({
-                        clave: m, dias: dias,
-                        // Se pinta la última semana del mes, que es la que lo cierra.
-                        vhiIdx: meses[m].semanas[meses[m].semanas.length - 1],
-                        etiqueta: MESES[mm - 1] + ' de ' + y
-                    });
-                });
-            } else {
-                fechas.forEach(function (iso, i) {
-                    var f = new Date(iso + 'T12:00:00');
-                    var dias = [];
-                    for (var k = 6; k >= 0; k--) {
-                        dias.push(new Date(f.getTime() - k * 86400000).toISOString().slice(0, 10));
-                    }
-                    pasos.push({
-                        clave: iso, dias: dias, vhiIdx: i,
-                        etiqueta: 'Semana del ' + f.getDate() + ' ' + MESES[f.getMonth()].slice(0, 3)
-                                  + ' ' + f.getFullYear()
-                    });
                 });
             }
-            return pasos;
-        }
-
-        function prepararTiempo() {
-            var wrap = document.getElementById('aguaTiempoWrap');
-            if (!agua.hist) { wrap.hidden = true; return; }
-            agua.pasos = construirPasos(document.getElementById('aguaPaso').value);
-            var r = document.getElementById('aguaTiempo');
-            r.max = Math.max(agua.pasos.length - 1, 0);
-            r.value = r.max;
-            agua.paso = null;             // al abrir se muestra la foto de hoy
-            agua.semana = null;
-            document.getElementById('aguaFecha').textContent = 'Hoy';
-            wrap.hidden = !!hist.activo; // en modo histórico manda el panel de fechas
-            repintar();
-        }
-
-        function aplicarPaso(i) {
-            agua.paso = i;
-            var p = agua.pasos[i];
-            agua.semana = p ? p.vhiIdx : null;
-            document.getElementById('aguaFecha').textContent = p ? p.etiqueta : 'Hoy';
-            repintar();
-        }
-
-        document.getElementById('aguaPaso').addEventListener('change', function () {
-            detenerReproduccion();
-            prepararTiempo();
-        });
-
-        document.getElementById('aguaTiempo').addEventListener('input', function () {
-            if (!agua.pasos || !agua.pasos.length) { return; }
-            aplicarPaso(parseInt(this.value, 10));
-        });
-
-        document.getElementById('aguaHoy').addEventListener('click', function () {
-            detenerReproduccion();
-            agua.paso = null;
-            agua.semana = null;
-            var r = document.getElementById('aguaTiempo');
-            r.value = r.max;
-            document.getElementById('aguaFecha').textContent = 'Hoy';
-            repintar();
-        });
-
-        function detenerReproduccion() {
-            if (agua.timer) { clearInterval(agua.timer); agua.timer = null; }
-            var b = document.getElementById('aguaPlay');
-            if (b) { b.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>'; }
-        }
-
-        document.getElementById('aguaPlay').addEventListener('click', function () {
-            if (!agua.pasos || !agua.pasos.length) { return; }
-            if (agua.timer) { detenerReproduccion(); return; }
-            var r = document.getElementById('aguaTiempo');
-            this.innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i>';
-            var i = 0;
-            r.value = 0;
-            aplicarPaso(0);
-            agua.timer = setInterval(function () {
-                i++;
-                if (i > parseInt(r.max, 10)) { detenerReproduccion(); return; }
-                r.value = i;
-                aplicarPaso(i);
-            }, 480);
         });
 
         // Las estaciones van en su propia capa para poder filtrarlas y ocultarlas.
@@ -1923,6 +1916,7 @@ function fen_grafica(array $serie, string $color, array $oniAnual, string $titul
         var nomR = document.getElementById('aguaVerReportesNombre');
         if (nomR) { nomR.textContent = esHist ? 'Reportes del periodo' : 'Reportes'; }
         document.getElementById('aguaTiempoWrap').hidden = esHist || !agua.hist;
+        document.getElementById('aguaGraf').hidden = esHist;
         document.getElementById('aguaCalorTotal').hidden = esHist;
         var avSin = document.getElementById('fenSinFocos');
         if (avSin) { avSin.style.display = (!esHist && estado.focosEnBoyaca === 0) ? '' : 'none'; }

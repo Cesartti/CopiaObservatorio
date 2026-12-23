@@ -122,7 +122,8 @@ $mnTitulo = static function (string $s): string {
 
 <?php if ($mnRes): ?>
 <?php if (empty($GLOBALS['etl_mapa_js'])): $GLOBALS['etl_mapa_js'] = true; ?>
-<script src="assets/js/etl-mapa.js?v=2" defer></script>
+<script src="assets/js/etl-explorar.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-explorar.js') ?>" defer></script>
+<script src="assets/js/etl-mapa.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-mapa.js') ?>" defer></script>
 <?php endif; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -133,6 +134,22 @@ document.addEventListener('DOMContentLoaded', function () {
     EtlMapa({
         mapa: 'mnMapa', boton: '[data-bs-target="#p-mineria"]', hash: 'mineria',
         fuente: 'anm_mineria', atribucion: 'ANM', interruptores: '#mnCapas',
+        explorar: { capas: {
+            titulos: {
+                titulo: 'Títulos mineros vigentes', uno: 'título vigente', varios: 'títulos vigentes',
+                explica: 'Permisos ya otorgados para explorar o explotar un mineral. La fecha es la de inscripción en el Registro Minero y solo aparecen los que siguen vigentes hoy. Las hectáreas son las del título completo, aunque toque varios municipios. Algunos muestran una fecha de vencimiento ya pasada y la ANM aún los lista como vigentes: confírmelo en AnnA Minería.',
+                fecha: function (p) { return p.inscripcion; }, ha: function (p) { return p.hectareas; },
+                columnas: [['Expediente', 'expediente'], ['Minerales', 'minerales'], ['Etapa', 'etapa'], ['Hectáreas', 'hectareas'], ['Titular', 'titular'],
+                    ['Municipios', function (p) { return titulo(p.municipios); }], ['Inscrito', function (p) { return fecha(p.inscripcion); }], ['Vence', function (p) { return fecha(p.terminacion); }]]
+            },
+            solicitudes: {
+                titulo: 'Solicitudes en trámite', uno: 'solicitud en trámite', varios: 'solicitudes en trámite',
+                explica: 'Peticiones que la Agencia Nacional de Minería todavía no ha resuelto: no autorizan explorar ni explotar. La fecha es la de radicación.',
+                fecha: function (p) { return p.radicada; }, ha: function (p) { return p.hectareas; },
+                columnas: [['Expediente', 'expediente'], ['Minerales', 'minerales'], ['Modalidad', 'modalidad'], ['Hectáreas', 'hectareas'], ['Solicitante', 'solicitante'],
+                    ['Municipios', function (p) { return titulo(p.municipios); }], ['Radicada', function (p) { return fecha(p.radicada); }]]
+            }
+        } },
         orden: ['solicitudes', 'titulos'],
         capas: {
             titulos: {

@@ -48,6 +48,7 @@ $smMun = $smRes['municipios'] ?? [];
         <strong class="me-1">Capas:</strong>
         <label><input type="checkbox" data-capa="amenaza" checked><span><i class="etl-sim etl-sim--area" style="background:#dc2626"></i> Amenaza por municipio <small>(<?= $smNum($smInd['municipios'] ?? 0) ?>)</small></span></label>
         <label><input type="checkbox" data-capa="fallas" checked><span><i class="etl-sim etl-sim--linea" style="background:#111827"></i> Fallas geológicas <small>(<?= $smNum($smInd['fallas'] ?? 0) ?>)</small></span></label>
+        <label><input type="checkbox" data-capa="sismos" checked><span><i class="etl-sim" style="background:#3b82f6"></i> Historial de sismos</span></label>
     </div>
     <div id="smMapa" class="etl-mapa" role="region" aria-label="Mapa de amenaza sísmica en Boyacá"></div>
     <div class="etl-leyenda" aria-label="Aceleración PGA en gal">
@@ -110,7 +111,8 @@ $smMun = $smRes['municipios'] ?? [];
 
 <?php if ($smRes): ?>
 <?php if (empty($GLOBALS['etl_mapa_js'])): $GLOBALS['etl_mapa_js'] = true; ?>
-<script src="assets/js/etl-mapa.js?v=2" defer></script>
+<script src="assets/js/etl-explorar.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-explorar.js') ?>" defer></script>
+<script src="assets/js/etl-mapa.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/etl-mapa.js') ?>" defer></script>
 <?php endif; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -121,7 +123,34 @@ document.addEventListener('DOMContentLoaded', function () {
     EtlMapa({
         mapa: 'smMapa', boton: '[data-bs-target="#p-amenaza-sismica"]', hash: 'amenaza-sismica',
         fuente: 'sgc_amenazas', atribucion: 'Servicio Geológico Colombiano', interruptores: '#smCapas',
-        orden: ['amenaza', 'fallas'],
+        explorar: {
+            ficha: function (dane, datos) {
+                var f = ((datos.amenaza || {}).features || []).filter(function (x) { return x.properties.dane === dane; })[0];
+                if (!f) { return 'Sin información de amenaza para este municipio.'; }
+                var p = f.properties;
+                return '<b>Amenaza sísmica ' + esc(String(p.nivel).toLowerCase()) + '</b> según la norma de construcción NSR-10 (Aa ' + dec(p.aa) + ', Av ' + dec(p.av) + ').<br>'
+                    + 'Aceleración del suelo con 10 % de probabilidad de superarse en 50 años: <b>' + esc(p.pga475) + ' gal</b>. Entre más alto, más fuerte puede moverse el terreno.';
+            },
+            capas: {
+                sismos: {
+                    titulo: 'Sismos registrados', uno: 'sismo', varios: 'sismos',
+                    explica: 'Temblores con epicentro en Boyacá. Hasta 2020 son del catálogo del Servicio Geológico Colombiano (desde 1644, magnitud 3,5 o más; los más antiguos se estimaron por sus daños) y desde 2021 del catálogo del Servicio Geológico de Estados Unidos. La magnitud mide la energía liberada y la profundidad qué tan abajo ocurrió.',
+                    fecha: function (p) { return p.fecha; },
+                    columnas: [['Fecha', function (p) { return p.fecha.split('-').reverse().join('/'); }], ['Hora', 'hora'], ['Magnitud', 'magnitud'], ['Profundidad km', 'profundidad'], ['Municipio', 'municipio'], ['Fuente', 'fuente']]
+                },
+                fallas: {
+                    titulo: 'Fallas geológicas', uno: 'tramo de falla', varios: 'tramos de falla',
+                    explica: 'Fracturas de la corteza por donde el terreno se ha desplazado. No todas están activas.',
+                    columnas: [['Nombre', 'nombre'], ['Tipo', 'tipo'], ['Km en Boyacá', 'km_boyaca']]
+                },
+                amenaza: {
+                    titulo: 'Amenaza por municipio', uno: 'municipio', varios: 'municipios',
+                    explica: 'Qué tan fuerte se espera que pueda moverse el suelo. PGA es la aceleración en gal con 10 % de probabilidad de superarse en 50 años (475 años) y en 2 % (2.475 años). Aa y Av son los coeficientes que usa la norma NSR-10.',
+                    columnas: [['Municipio', 'municipio'], ['Nivel', 'nivel'], ['PGA 475 años', 'pga475'], ['PGA 2.475 años', 'pga2475'], ['Aa', 'aa'], ['Av', 'av']]
+                }
+            }
+        },
+        orden: ['amenaza', 'fallas', 'sismos'],
         capas: {
             amenaza: {
                 estilo: function (f) { return { color: '#ffffff', weight: 0.8, fillColor: color(f.properties.pga475), fillOpacity: 0.75 }; },
@@ -129,6 +158,17 @@ document.addEventListener('DOMContentLoaded', function () {
                     return '<b>' + esc(p.municipio) + '</b>' + fila('Amenaza (NSR-10)', p.nivel) +
                         fila('PGA, retorno de 475 años', p.pga475 + ' gal') + fila('PGA, retorno de 2.475 años', p.pga2475 + ' gal') +
                         fila('Aa', dec(p.aa)) + fila('Av', dec(p.av));
+                }
+            },
+            sismos: {
+                url: 'api/agua.php?recurso=sismos',
+                punto: function (f, ll) {
+                    var m = Number(f.properties.magnitud) || 0;
+                    return L.circleMarker(ll, { radius: 3 + m * 1.6, color: '#1e3a8a', weight: 1.2, fillColor: '#3b82f6', fillOpacity: 0.55 });
+                },
+                popup: function (p) {
+                    return '<b>Sismo de magnitud ' + esc(p.magnitud) + '</b>' + fila('Fecha', p.fecha.split('-').reverse().join('/') + ' ' + p.hora) +
+                        fila('Municipio del epicentro', p.municipio) + fila('Profundidad', p.profundidad == null ? '' : p.profundidad + ' km') + fila('Fuente', p.fuente);
                 }
             },
             fallas: {
