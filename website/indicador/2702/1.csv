@@ -1,6 +1,35 @@
-Año,Valor
-2020,68054.3
-2021,39408.3
-2022,760190
-2023,756322
-2024,774412
+Indicador,2020,2021,2022,2023,2024
+"Viviendas, hogares y personas: Hogares por vivienda (porcentaje)",1.0,,,,
+"Viviendas, hogares y personas: Personas por hogar (porcentaje)",2.9,,,,
+Hogares por número de personas: % 1 persona (porcentaje),18.5,18.7,19.1,19.5,18.8
+Hogares por número de personas: % 2 personas (porcentaje),24.9,26.1,26.3,26.9,27.5
+Hogares por número de personas: % 3 personas (porcentaje),23.0,22.7,22.7,22.0,23.3
+Hogares por número de personas: % 4 personas (porcentaje),18.6,18.9,18.9,19.0,19.5
+Hogares por número de personas: % 5 personas (porcentaje),15.1,,,,
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Hogares por sexo del jefe: Hombre (porcentaje),64.8,62.0,60.1,57.1,
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Hogares por sexo del jefe: Mujer (porcentaje),35.2,38.0,39.9,42.9,
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Hogares con jefa mujer sin cónyuge (porcentaje),78.7,74.1,72.6,71.5,63.2
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Hogares con jefe hombre sin cónyuge (porcentaje),32.4,23.5,25.4,26.4,29.2
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Hogares con jefe hombre sin cónyuge y con hijos menores de 18 años (porcentaje),5.3,5.1,6.4,8.2,6.1
+"Viviendas, hogares y personas: Hogares por vivienda (promedio)",,1.0,1.0,1.0,1.0
+"Viviendas, hogares y personas: Personas por hogar (promedio)",,2.9,2.9,2.8,2.8
+Hogares por número de personas: % 5 personas o más (porcentaje),,13.6,,,
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Hogares con jefa mujer sin cónyuge y con hijos menores de 18 años (porcentaje),,33.2,34.2,34.1,34.8
+"Viviendas, hogares y personas: Total viviendas (total)",,,439.0,448.0,455.0
+"Viviendas, hogares y personas: Total hogares (total)",,,441.0,448.0,455.0
+"Viviendas, hogares y personas: Total personas (total)",,,1262.0,1270.0,1278.0
+Hogares por número de personas: Total hogares (total),,,441.0,448.0,455.0
+Hogares por número de personas: % 5 personas y más (porcentaje),,,13.0,12.6,11.0
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Total hogares (total),,,441.0,448.0,455.0
+Hogares según tipología de hogar: Total hogares (total),,,441.0,448.0,455.0
+Hogares según tipología de hogar: Biparental nuclear (porcentaje),,,48.7,46.9,48.2
+Hogares según tipología de hogar: Monoparental nuclear (porcentaje),,,17.2,17.5,18.1
+Hogares según tipología de hogar: Biparental amplio extenso (porcentaje),,,7.4,6.8,6.5
+Hogares según tipología de hogar: Monoparental amplio extenso (porcentaje),,,4.5,5.0,4.8
+Hogares según tipología de hogar: Biparental amplio compuesto (porcentaje),,,0.1,0.7,0.4
+Hogares según tipología de hogar: Monoparental amplio compuesto (porcentaje),,,0.2,0.2,0.0
+Hogares según tipología de hogar: Unipersonal (porcentaje),,,19.2,19.6,18.9
+Hogares según tipología de hogar: No familiar (porcentaje),,,0.3,0.1,0.5
+Hogares según tipología de hogar: Familiar sin núcleo (porcentaje),,,2.4,3.1,2.5
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Mujer (porcentaje),,,,,46.8
+Hogares por jefatura (masculina o femenina) sin cónyuge y con hijos menores de 18 años: Hombre (porcentaje),,,,,53.2

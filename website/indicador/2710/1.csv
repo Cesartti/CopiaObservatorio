@@ -1,7 +1,13 @@
-Año,Valor
-2019,70285.2
-2020,65356.7
-2021,64087.1
-2022,67562.7
-2023,69414.4
-2024,47259.4
+Indicador,2019,2020,2021,2022,2023,2024
+Inodoro conectado a alcantarillado (miles),134.0,97.0,104.0,118.0,108.0,99.0
+Inodoro conectado a pozo séptico (miles),133.0,130.0,130.0,123.0,127.0,123.0
+Inodoro sin conexión (miles),15.0,14.0,18.0,14.0,18.0,27.0
+Con letrina (miles),1.0,1.0,1.0,0.0,1.0,0.0
+Inodoro con descarga directa a Fuentes de Agua (miles),2.0,5.0,4.0,0.0,2.0,2.0
+Sin servicio sanitario (miles),18.0,4.0,6.0,10.0,2.0,4.0
+Inodoro conectado a alcantarillado (porcentaje),44.1,38.7,39.6,44.4,41.6,38.8
+Inodoro conectado a pozo séptico (porcentaje),43.9,52.0,49.5,46.3,49.3,48.4
+Inodoro sin conexión (porcentaje),5.1,5.6,6.7,5.3,7.1,10.4
+Con letrina (porcentaje),0.3,0.3,0.3,0.1,0.3,0.0
+Inodoro con descarga directa a Fuentes de Agua (porcentaje),0.7,2.0,1.5,0.2,0.8,0.7
+Sin servicio sanitario (porcentaje),6.0,1.4,2.4,3.7,0.9,1.7

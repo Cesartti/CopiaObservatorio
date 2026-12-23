@@ -1,7 +1,13 @@
-Año,Valor
-2019,70285.2
-2020,65356.7
-2021,64087.1
-2022,67562.7
-2023,69414.4
-2024,47259.4
+Indicador,2019,2020,2021,2022,2023,2024
+"Propia, totalmente pagada (miles)",139.0,120.0,109.0,103.0,108.0,125.0
+"Propia, la esta pagando (miles)",13.0,5.0,6.0,9.0,6.0,5.0
+En arriendo o subarriendo (miles),84.0,60.0,67.0,82.0,73.0,69.0
+Con permiso del propietario sin pago (miles),58.0,58.0,67.0,53.0,58.0,47.0
+Posesión sin título (miles),6.0,5.0,4.0,11.0,11.0,7.0
+Propiedad colectiva (miles),4.0,2.0,10.0,8.0,1.0,3.0
+"Propia, totalmente pagada (porcentaje)",45.8,47.9,41.3,38.8,41.8,49.0
+"Propia, la esta pagando (porcentaje)",4.2,2.0,2.4,3.6,2.4,1.9
+En arriendo o subarriendo (porcentaje),27.6,24.0,25.3,30.8,28.4,27.1
+Con permiso del propietario sin pago (porcentaje),19.1,23.2,25.7,19.9,22.6,18.4
+Posesión sin título (porcentaje),2.1,2.2,1.5,4.0,4.3,2.6
+Propiedad colectiva (porcentaje),1.4,0.6,3.8,3.0,0.5,1.0

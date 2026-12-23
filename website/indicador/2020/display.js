@@ -1,8 +1,15 @@
 class Chart1 extends AbstractChart{
-  getOptions(info){ return { hAxis:{title:info['horizontal']}, vAxis:{title:info['vertical']}, curveType:'function', pointSize:5 }; }
-  getType(div){ return new google.visualization.LineChart(div); }
+	format(){
+		if(this._data.getColumnType(0)=='number'){
+			new google.visualization.NumberFormat({pattern: Patterns.year}).format(this._data, 0);
+		}
+	}
+	getOptions(info){
+		return {width: '100%', height: '430px'};
+	}
+	getType(div){ return new google.visualization.Table(div); }
 }
 
 class Display extends AbstractDisplay{
-  constructor(){ super('corechart',[Chart1]); }
+	constructor(){ super(['corechart','table'],[Chart1]); }
 }

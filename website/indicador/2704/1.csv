@@ -1,6 +1,50 @@
-Año,Valor
-2020,68054.3
-2021,39408.3
-2022,760190
-2023,756322
-2024,774412
+Indicador,2020,2021,2022,2023,2024
+"Hogares por tipo de tenencia de la vivienda: Propia, totalmente pagada (porcentaje)",41.1,37.8,36.8,36.6,43.8
+"Hogares por tipo de tenencia de la vivienda: Propia, la están pagando (porcentaje)",4.2,3.1,4.1,3.7,2.6
+Hogares por tipo de tenencia de la vivienda: En arriendo o subarriendo (porcentaje),33.4,34.0,38.4,40.7,37.4
+"Hogares por tipo de tenencia de la vivienda: Con permiso del propietario/a, sin pago alguno (usufructuario/a) (porcentaje)",19.3,20.8,15.6,15.5,13.6
+Hogares por tipo de tenencia de la vivienda: Posesión sin título (Ocupante de hecho) (porcentaje),1.5,1.0,2.6,2.8,1.5
+Hogares por tipo de tenencia de la vivienda: Propiedad colectiva (porcentaje),0.6,3.4,2.5,0.6,1.0
+Hogares por los bienes y servicios que poseen: Hogares con internet (porcentaje),59.5,,,,
+Hogares por los bienes y servicios que poseen: Hogares con internet tipo de conexión fijo (porcentaje),53.5,,,,
+Hogares por los bienes y servicios que poseen: Hogares con internet tipo de conexión móvil (porcentaje),76.2,,,,
+Hogares por los bienes y servicios que poseen: Hogares con internet tipo de conexión fijo - móvil (porcentaje),29.6,,,,
+Hogares por los bienes y servicios que poseen: Máquina lavadora de ropa (porcentaje),,53.9,57.2,59.1,63.5
+Hogares por los bienes y servicios que poseen: Nevera o refrigerador (porcentaje),,79.1,82.9,85.4,83.8
+Hogares por los bienes y servicios que poseen: Estufa eléctrica o de gas (porcentaje),,85.1,88.8,89.7,87.7
+Hogares por los bienes y servicios que poseen: Horno eléctrico o a gas (porcentaje),,12.5,12.9,,
+Hogares por los bienes y servicios que poseen: Horno microondas (porcentaje),,11.9,11.1,,
+Hogares por los bienes y servicios que poseen: Calentador de agua eléctrico o de gas o ducha (porcentaje),,35.6,44.2,43.8,43.9
+Hogares por los bienes y servicios que poseen: Plancha (porcentaje),,47.7,50.9,46.5,39.7
+Hogares por los bienes y servicios que poseen: Tv a color convencional (porcentaje),,54.7,46.3,,
+"Hogares por los bienes y servicios que poseen: TV LCD, Plasma o LED (porcentaje)",,43.2,53.6,,
+"Hogares por los bienes y servicios que poseen: Reproductores de Video (DVD - BLUE RAY, Otros) (porcentaje)",,4.0,2.8,,
+Hogares por los bienes y servicios que poseen: Equipo de sonido (porcentaje),,33.4,31.0,39.6,47.5
+Hogares por los bienes y servicios que poseen: Aire acondicionado (porcentaje),,0.1,0.2,0.3,0.3
+Hogares por los bienes y servicios que poseen: Ventilador o abanico (porcentaje),,2.7,4.1,3.5,4.2
+"Hogares por los bienes y servicios que poseen: Reproductores digitales de música, video o imagen (MP3,MP4,IPOD) (porcentaje)",,1.1,1.4,,
+"Hogares por los bienes y servicios que poseen: Consolas para juegos electrónicos: Play Station, X- Box, Wii, Sps, Nintendos, Gameboy,etc (porcentaje)",,2.4,1.1,1.6,1.5
+Hogares por los bienes y servicios que poseen: Carro particular (porcentaje),,16.2,15.0,16.4,17.9
+Hogares por los bienes y servicios que poseen: Moto o motoneta (porcentaje),,15.8,18.4,,
+Hogares por los bienes y servicios que poseen: Bicicleta (porcentaje),,20.1,19.7,15.7,15.0
+"Hogares por los bienes y servicios que poseen: Casa, apartamento, o finca de recreo (porcentaje)",,5.9,9.4,10.1,5.1
+"Hogares por los bienes y servicios que poseen: Servicio de televisión por suscripción, cable, satelital, IPTV o antena parabólica (porcentaje)",,35.8,44.1,,
+Hogares por los bienes y servicios que poseen: Cámara fotográfica digital o de video (porcentaje),,1.1,0.9,,
+Hogares por los bienes y servicios que poseen: Computador de escritorio (porcentaje),,10.3,6.3,6.2,8.1
+Hogares por los bienes y servicios que poseen: Computador portátil (porcentaje),,27.6,24.9,27.8,27.1
+Hogares por los bienes y servicios que poseen: Tableta (porcentaje),,2.3,1.2,1.3,1.7
+"Hogares por los bienes y servicios que poseen: Televisor a color convencional, LCD, plasma o LED (porcentaje)",,91.7,93.1,92.3,89.8
+"Hogares por los bienes y servicios que poseen: Computador de escritorio, computador portátil o tableta (porcentaje)",,34.1,28.1,30.6,31.6
+Hogares por tipo de tenencia de la vivienda: Total hogares (total),,,441.0,448.0,455.0
+Hogares por los bienes y servicios que poseen: Total hogares (total),,,441.0,448.0,455.0
+Hogares que realizan alguna actividad productiva en la vivienda o lote según actividad realizada: Total hogares (total),,,441.0,448.0,455.0
+Hogares que realizan alguna actividad productiva en la vivienda o lote según actividad realizada: Hogares que desarrollan alguna actividad productiva en la vivienda (porcentaje),,,21.3,18.6,17.1
+Hogares que realizan alguna actividad productiva en la vivienda o lote según actividad realizada: De comercio (porcentaje),,,16.1,16.9,22.7
+Hogares que realizan alguna actividad productiva en la vivienda o lote según actividad realizada: Industriales (porcentaje),,,2.1,1.3,0.6
+Hogares que realizan alguna actividad productiva en la vivienda o lote según actividad realizada: De servicios (porcentaje),,,7.3,7.6,6.6
+Hogares que realizan alguna actividad productiva en la vivienda o lote según actividad realizada: Agropecuarias (porcentaje),,,75.2,77.3,70.8
+Hogares por los bienes y servicios que poseen: Suscripción a plataformas de transmisión de video o música por internet (porcentaje),,,,6.0,5.1
+Hogares por los bienes y servicios que poseen: Tv a color convencional (cuadrado o gordo) (porcentaje),,,,40.1,40.2
+"Hogares por los bienes y servicios que poseen: Tv LCD, plasma o LED (delgado o diseño plano) (porcentaje)",,,,57.9,54.2
+Hogares por los bienes y servicios que poseen: Moto (porcentaje),,,,16.5,24.7
+Hogares por los bienes y servicios que poseen: Patineta eléctrica (porcentaje),,,,0.1,0.2

@@ -1,8 +1,27 @@
 class Chart1 extends AbstractChart{
-  getOptions(info){ return { hAxis:{title:info['horizontal']}, vAxis:{title:info['vertical']}, curveType:'function', pointSize:5 }; }
-  getType(div){ return new google.visualization.LineChart(div); }
+	format(){
+		if(this._data.getColumnType(0)=='number'){
+			new google.visualization.NumberFormat({pattern: Patterns.year}).format(this._data, 0);
+		}
+	}
+	getOptions(info){
+		return {hAxis: {title: info['horizontal'], format: Patterns.year}, vAxis: {title: info['vertical']}, pointSize: 6, chartArea: {left: 90, right: 30, top: 60, bottom: 50}};
+	}
+	getType(div){ return new google.visualization.LineChart(div); }
+}
+
+class Chart2 extends AbstractChart{
+	format(){
+		if(this._data.getColumnType(0)=='number'){
+			new google.visualization.NumberFormat({pattern: Patterns.year}).format(this._data, 0);
+		}
+	}
+	getOptions(info){
+		return {hAxis: {title: info['horizontal'], format: Patterns.year}, vAxis: {title: info['vertical'], minValue: 0}, chartArea: {left: 90, right: 30, top: 60, bottom: 50}};
+	}
+	getType(div){ return new google.visualization.ColumnChart(div); }
 }
 
 class Display extends AbstractDisplay{
-  constructor(){ super('corechart',[Chart1]); }
+	constructor(){ super(['corechart','table'],[Chart1,Chart2]); }
 }
