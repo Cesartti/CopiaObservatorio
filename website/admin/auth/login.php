@@ -65,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($logged) {
-        header('Location: ' . app_url('website/cms/index.php'));
+        // Las cuentas de solo consulta llegan al sitio; las demás, al panel.
+        header('Location: ' . app_url($row['role_code'] === 'consulta' ? 'website/index.php' : 'website/cms/index.php'));
         exit;
     }
 
