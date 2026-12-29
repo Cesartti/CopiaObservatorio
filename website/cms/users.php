@@ -38,12 +38,13 @@ if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = trim($_POST['full_name'] ?? '');
             $pass = $_POST['password'] ?? '';
             $rid = (int) ($_POST['role_id'] ?? 0);
+            $saludo = mb_substr(trim($_POST['saludo'] ?? ''), 0, 60);
             if ($email === '' || $name === '' || strlen($pass) < 8 || $rid < 1) {
-                throw new RuntimeException('Correo, nombre, contraseña (8+) y rol son obligatorios.');
+                throw new RuntimeException('Usuario o correo, nombre, contraseña (8+) y rol son obligatorios.');
             }
             $hash = password_hash($pass, PASSWORD_DEFAULT);
-            $stmt = $pdo->prepare('INSERT INTO users (full_name, email, password_hash, role_id, is_active) VALUES (?,?,?,?,1)');
-            $stmt->execute([$name, $email, $hash, $rid]);
+            $stmt = $pdo->prepare('INSERT INTO users (full_name, email, password_hash, role_id, is_active, saludo) VALUES (?,?,?,?,1,?)');
+            $stmt->execute([$name, $email, $hash, $rid, $saludo !== '' ? $saludo : null]);
             $message = 'Usuario creado.';
         } elseif ($action === 'toggle') {
             if ($targetId === $myId) {
@@ -99,7 +100,7 @@ if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $msg = $e->getMessage();
         // Mensaje amigable para correo duplicado en alta.
         if ($action === 'add' && stripos($msg, 'Duplicate') !== false) {
-            $msg = 'Ya existe un usuario con ese correo.';
+            $msg = 'Ya existe ese usuario o correo.';
         }
         $error = $msg ?: 'No se pudo completar la operación.';
     }
@@ -129,16 +130,17 @@ require __DIR__ . '/includes/header.php';
                     <form method="post" class="row g-2">
                         <input type="hidden" name="action" value="add">
                         <div class="col-md-4"><label class="form-label">Nombre</label><input type="text" name="full_name" class="form-control" required></div>
-                        <div class="col-md-4"><label class="form-label">Correo</label><input type="email" name="email" class="form-control" required></div>
+                        <div class="col-md-4"><label class="form-label">Usuario o correo</label><input type="text" name="email" class="form-control" required autocapitalize="none" spellcheck="false"></div>
                         <div class="col-md-4"><label class="form-label">Contraseña</label><input type="password" name="password" class="form-control" required minlength="8" autocomplete="new-password"></div>
                         <div class="col-md-4">
                             <label class="form-label">Rol</label>
                             <select name="role_id" class="form-select" required>
                                 <?php foreach ($roles as $r): ?>
-                                    <option value="<?= (int) $r['id'] ?>"><?= htmlspecialchars($r['name'] . ' (' . $r['code'] . ')') ?></option>
+                                    <option value="<?= (int) $r['id'] ?>" <?= $r['code'] === 'consulta' ? 'selected' : '' ?>><?= htmlspecialchars($r['name'] . ' (' . $r['code'] . ')') ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
+                        <div class="col-md-8"><label class="form-label">Cómo saluda el asistente (opcional)</label><input type="text" name="saludo" class="form-control" maxlength="60"></div>
                         <div class="col-12"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-user-plus me-1"></i> Crear</button></div>
                     </form>
                 </div>
@@ -149,7 +151,7 @@ require __DIR__ . '/includes/header.php';
                     <thead>
                         <tr>
                             <th>Nombre</th>
-                            <th>Correo</th>
+                            <th>Usuario o correo</th>
                             <th style="min-width:210px">Rol</th>
                             <th>Estado</th>
                             <th>Último ingreso</th>

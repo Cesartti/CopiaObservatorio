@@ -139,7 +139,21 @@
     }
 
     // ------------------------------------------------------------------ abrir / cerrar
+    // Si quien abre el chat inició sesión y tiene saludo, se le saluda por ese nombre.
+    let saludado = false;
+    async function saludar() {
+        if (saludado) return;
+        saludado = true;
+        try {
+            const r = await fetch((cfg.api || 'api/asistente.php').replace('asistente.php', 'asistente-saludo.php'), { credentials: 'same-origin' });
+            const { saludo } = await r.json();
+            const p = log.querySelector('.obs-chat__msg--bienvenida p');
+            if (saludo && p) p.textContent = p.textContent.replace('¡Hola!', () => '¡Hola, ' + saludo + '!');
+        } catch (e) { /* queda el saludo general */ }
+    }
+
     function abrir() {
+        saludar();
         panel.hidden = false;
         raiz.classList.add('obs-chat--abierto');
         fab.setAttribute('aria-expanded', 'true');

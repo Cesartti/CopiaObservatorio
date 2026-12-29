@@ -21,6 +21,9 @@ function cms_demo_permissions(string $role): array
 {
     $modules = ['banners', 'social', 'contact', 'news', 'charts', 'tabs', 'rag', 'users'];
     $out = [];
+    if ($role === 'consulta') {
+        return $out;
+    }
     foreach ($modules as $m) {
         $out[$m] = ['read' => true, 'write' => $role === 'admin_general' || $m !== 'users'];
     }
@@ -86,8 +89,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
             <form method="post" novalidate>
                 <div class="mb-3">
-                    <label class="form-label" for="email">Correo</label>
-                    <input type="email" class="form-control" id="email" name="email" required autocomplete="username">
+                    <label class="form-label" for="email">Usuario o correo</label>
+                    <input type="text" autocapitalize="none" spellcheck="false" class="form-control" id="email" name="email" required autocomplete="username">
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password">Contraseña</label>
