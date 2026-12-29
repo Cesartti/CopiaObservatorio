@@ -111,7 +111,7 @@ $users = [];
 if ($pdo) {
     try {
         $roles = $pdo->query('SELECT id, code, name FROM roles ORDER BY id ASC')->fetchAll(PDO::FETCH_ASSOC);
-        $users = $pdo->query('SELECT u.id, u.full_name, u.email, u.is_active, u.role_id, u.last_login_at, r.code AS role FROM users u INNER JOIN roles r ON r.id = u.role_id ORDER BY u.id ASC')->fetchAll(PDO::FETCH_ASSOC);
+        $users = $pdo->query('SELECT u.id, u.full_name, u.email, u.is_active, u.role_id, u.last_login_at, u.saludo, r.code AS role FROM users u INNER JOIN roles r ON r.id = u.role_id ORDER BY u.id ASC')->fetchAll(PDO::FETCH_ASSOC);
     } catch (Throwable $e) {
         $error = 'No se pudieron cargar usuarios.';
     }
@@ -164,6 +164,7 @@ require __DIR__ . '/includes/header.php';
                             <td>
                                 <?= htmlspecialchars($u['full_name']) ?>
                                 <?php if ($isMe): ?><span class="badge text-bg-info ms-1">tú</span><?php endif; ?>
+                                <?php if (!empty($u['saludo'])): ?><div class="small text-muted">El chat saluda: <?= htmlspecialchars($u['saludo']) ?></div><?php endif; ?>
                             </td>
                             <td class="small"><?= htmlspecialchars($u['email']) ?></td>
                             <td>
